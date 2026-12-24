@@ -1,7 +1,7 @@
 {
-  "version": "12.4.1",
+  "version": "12.4.2",
   "notes": [
-    "Outline previews on the launcher's Look page move again.",
-    "New versions of Fatal now publish by themselves."
+    "The line above a reply shows its text again. The bubble style was covering it or cutting it in half.",
+    "Bigger text, wider lines, bigger emoji and the shade behind messages no longer cut off replies either."
   ]
 }

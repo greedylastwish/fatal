@@ -130,7 +130,8 @@ function apply() {
         if (s.lineGap !== 100 || s.textSize !== 100) message.push(`line-height: ${(1.375 * s.lineGap / 100).toFixed(3)} !important;`);
         if (s.letterGap) message.push(`letter-spacing: ${s.letterGap / 100}em !important;`);
         if (s.fontWeight) message.push(`font-weight: ${s.fontWeight} !important;`);
-        if (message.length) css.push(`[id^="message-content-"] { ${message.join(" ")} }`);
+        // The line above a reply has the same id, and only room for one small row
+        if (message.length) css.push(`[id^="message-content-"]:not([class*="repliedMessage"] *, [class*="repliedText"]) { ${message.join(" ")} }`);
 
         if (s.chatWidth) css.push(`li[id^="chat-messages-"], [class*="chatContent_"] > form { width: 100%; max-width: ${s.chatWidth}px; margin-inline: auto; box-sizing: border-box; }`);
 

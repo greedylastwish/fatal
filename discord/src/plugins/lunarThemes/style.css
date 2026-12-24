@@ -74,7 +74,7 @@
 [data-lunar~="ui-bubbles"] { --t-frame: inset 0 0 0 2px color-mix(in srgb, var(--lunar-a) 34%, transparent); }
 [data-lunar~="ui-bubbles"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], [class*="channelTextArea_"]) { border-radius: 26px !important; }
 [data-lunar~="ui-bubbles"] :is(section[class*="panels_"], .lunar-tile) { border-radius: 20px !important; }
-[data-lunar~="ui-bubbles"] li[id^="chat-messages-"] [id^="message-content-"]:not(:empty) { width: fit-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 7px 14px !important; margin: 3px 0 0 !important; border-radius: 6px 18px 18px; background-color: var(--t-bubble, var(--t-raised)); box-shadow: inset 0 0 0 1px var(--t-veil); }
+[data-lunar~="ui-bubbles"] li[id^="chat-messages-"] [id^="message-content-"]:not([class*="repliedMessage"] *, [class*="repliedText"]):not(:empty) { width: fit-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 7px 14px !important; margin: 3px 0 0 !important; border-radius: 6px 18px 18px; background-color: var(--t-bubble, var(--t-raised)); box-shadow: inset 0 0 0 1px var(--t-veil); }
 
 
 /* ---------- Clear panels: nothing but the outline between you and the background ---------- */
@@ -157,7 +157,7 @@ html[data-lunar~="ui-brutal"]:not(#_) [class*="interactiveSelected_"] { border-r
 html[data-lunar~="ui-terminal"]:not(#_):not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { background: color-mix(in srgb, var(--t-back) 93%, transparent) !important; border: 1px dashed var(--lunar-a) !important; border-radius: 0 !important; }
 html[data-lunar~="ui-terminal"]:not(#_):not(#_) :is([class*="channelTextArea_"], section[class*="panels_"]) { background: var(--t-back) !important; border: 1px dashed var(--lunar-a) !important; border-radius: 0 !important; box-shadow: none !important; }
 html[data-lunar~="ui-terminal"]:not(#_) :is(button[data-mana-component="button"], .lunar-tile, [role="menu"], [class*="interactiveSelected_"]) { border-radius: 0 !important; }
-[data-lunar~="ui-terminal"] li[id^="chat-messages-"] [id^="message-content-"]:not(:empty)::before { content: "> "; color: var(--lunar-a); }
+[data-lunar~="ui-terminal"] li[id^="chat-messages-"] [id^="message-content-"]:not([class*="repliedMessage"] *, [class*="repliedText"]):not(:empty)::before { content: "> "; color: var(--lunar-a); }
 html[data-lunar~="ui-chrome"] { --t-metal: linear-gradient(170deg, #fff, var(--lunar-a) 22%, var(--lunar-b) 48%, #fff 52%, var(--lunar-a) 74%, var(--lunar-b)); }
 html[data-lunar~="ui-chrome"]:not(#_):not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed], [class*="channelTextArea_"], section[class*="panels_"]) { border: 2.5px solid transparent !important; background: linear-gradient(color-mix(in srgb, var(--t-panel) 88%, transparent), color-mix(in srgb, var(--t-panel) 88%, transparent)) padding-box, var(--t-metal) border-box !important; border-radius: 16px !important; box-shadow: none !important; }
 html[data-lunar~="ui-chrome"]:not(#_) .lunar-button-main { color: #14161c; background: var(--t-metal); }

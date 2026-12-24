@@ -209,8 +209,8 @@ export const EXTRAS: Record<string, [string, [string, string, string, string][]]
         ["bars", "Hide scrollbars", "You can still scroll", "::-webkit-scrollbar { width: 0 !important; height: 0 !important; }"]
     ]],
     reading: ["Reading", [
-        ["backing", "Shade behind messages", "Easier to read over busy pictures", 'li[id^="chat-messages-"] [id^="message-content-"]:not(:empty) { width: fit-content; max-width: calc(100% - 16px); padding: 3px 10px; margin: 2px 0 2px -10px; border-radius: 10px; background: color-mix(in srgb, var(--t-back, #000) 62%, transparent) !important; }'],
-        ["emoji", "Bigger emoji", "In messages", '[id^="message-content-"] img[class*="emoji"] { width: 2.2em !important; height: 2.2em !important; }'],
+        ["backing", "Shade behind messages", "Easier to read over busy pictures", 'li[id^="chat-messages-"] [id^="message-content-"]:not([class*="repliedMessage"] *, [class*="repliedText"]):not(:empty) { width: fit-content; max-width: calc(100% - 16px); padding: 3px 10px; margin: 2px 0 2px -10px; border-radius: 10px; background: color-mix(in srgb, var(--t-back, #000) 62%, transparent) !important; }'],
+        ["emoji", "Bigger emoji", "In messages", '[id^="message-content-"]:not([class*="repliedMessage"] *, [class*="repliedText"]) img[class*="emoji"] { width: 2.2em !important; height: 2.2em !important; }'],
         ["avatars", "Bigger profile pictures", "In chat", 'li[id^="chat-messages-"] img[class*="avatar_"] { transform: scale(1.16); }'],
         ["links", "Underline links", "So they stand out", '[id^="message-content-"] a { text-decoration: underline; text-underline-offset: 2px; }'],
         ["dividers", "Lines between messages", "A thin one", 'li[id^="chat-messages-"] { border-bottom: 1px solid color-mix(in srgb, var(--lunar-a) 18%, transparent); }'],
