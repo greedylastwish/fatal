@@ -1,1 +1,7 @@
-{"version":"12.4.0"}
+{
+  "version": "12.4.1",
+  "notes": [
+    "Outline previews on the launcher's Look page move again.",
+    "New versions of Fatal now publish by themselves."
+  ]
+}
