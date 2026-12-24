@@ -4,11 +4,13 @@ A Discord mod for Windows with its own launcher: 739 themes, a full look editor,
 
 ## Install
 
-1. Download `Fatal.exe` from the latest release.
+1. Download `Fatal.exe` from the [latest release](https://github.com/greedylastwish/fatal/releases/latest).
 2. Close Discord, open `Fatal.exe` and press **Install**.
 3. In Discord, click the Fatal logo in the server list. Everything is in that window.
 
 Windows may warn you about the file, because it isn't signed. You can also build it yourself, see below.
+
+When a new version is out, Fatal says so when you open it. Press **Update now** and it updates itself and Discord. You keep the same `Fatal.exe`, and your settings stay.
 
 To remove it, open `Fatal.exe` and press **Uninstall**. Your settings stay on your PC in case you come back.
 
@@ -35,6 +37,10 @@ npm install -g esbuild
 ```
 
 You need Node 22 or later and Go 1.22 or later. `discord/` is the part that runs inside Discord, `launcher/` is the program that installs it.
+
+## Releasing
+
+Change `launcher/ui/version.json`, run `build.sh`, and attach `Fatal.exe`, `fatal.zip` and `update.json` to a new release. Everyone's launcher reads `update.json` from the latest release and downloads `fatal.zip`.
 
 ## License
 

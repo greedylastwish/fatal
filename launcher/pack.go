@@ -20,7 +20,7 @@ func themePictures() map[string]bool {
 			P string `json:"p"`
 		} `json:"themes"`
 	}
-	b, _ := embedded.ReadFile("ui/discord.json")
+	b := files().file("ui/discord.json")
 	json.Unmarshal(b, &c)
 	names := map[string]bool{}
 	for _, t := range c.Themes {

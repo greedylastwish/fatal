@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"net"
 	"net/http"
 	"os"
@@ -120,24 +121,13 @@ type picture struct {
 	Size int64  `json:"size"`
 }
 
-// blurry names the backgrounds Fatal used to have that were too small to look good. Discord's half moves them aside.
-var blurry = sync.OnceValue(func() map[string]bool {
-	b, _ := embedded.ReadFile("ui/blurry.txt")
-	names := map[string]bool{}
-	for _, n := range strings.Fields(string(b)) {
-		names[n] = true
-	}
-	return names
-})
-
 type small struct {
 	data []byte
 	at   map[string][2]int
 }
 
-// thumbs are small previews of every theme's background, in one file: a length, a JSON index, then the pictures.
-var thumbs = sync.OnceValue(func() (s small) {
-	b, _ := embedded.ReadFile("dist/thumbs.bin")
+// readThumbs reads small previews of every theme's background, in one file: a length, a JSON index, then the pictures.
+func readThumbs(b []byte) (s small) {
 	if len(b) < 4 {
 		return
 	}
@@ -147,21 +137,21 @@ var thumbs = sync.OnceValue(func() (s small) {
 	}
 	s.data = b[n:]
 	return
-})
+}
 
 // pictures lists the backgrounds. The downloads folder holds smaller originals.
 func (l *launcher) pictures() []picture {
 	list := []picture{}
 	for _, sub := range []string{"", "downloads"} {
-		files, _ := os.ReadDir(filepath.Join(l.data, "backgrounds", sub))
-		for _, f := range files {
+		found, _ := os.ReadDir(filepath.Join(l.data, "backgrounds", sub))
+		for _, f := range found {
 			ext := strings.ToLower(filepath.Ext(f.Name()))
 			i, err := f.Info()
 			if kinds[ext] == "" || f.IsDir() || err != nil {
 				continue
 			}
 			name := f.Name()[:len(f.Name())-len(ext)]
-			if blurry()[name] {
+			if files().blurry()[name] {
 				continue
 			}
 			if sub != "" {
@@ -197,8 +187,8 @@ type saved struct {
 
 func (l *launcher) backups() []saved {
 	list := []saved{}
-	files, _ := os.ReadDir(filepath.Join(l.data, "backups"))
-	for _, f := range files {
+	found, _ := os.ReadDir(filepath.Join(l.data, "backups"))
+	for _, f := range found {
 		if i, err := f.Info(); err == nil && filepath.Ext(f.Name()) == ".zip" {
 			list = append(list, saved{f.Name(), i.Size(), i.ModTime().UnixMilli()})
 		}
@@ -220,8 +210,8 @@ func (l *launcher) state() object {
 	look, _ := plugins["LunarThemes"].(object)
 	have := l.installed()
 	s := object{
-		"launcher": version, "update": l.newer(), "updates": l.source,
-		"version": discordVersion, "installed": have, "older": have != "" && compare(have, discordVersion) > 0,
+		"launcher": files().version, "update": l.newer(),
+		"version": files().discord, "installed": have, "older": have != "" && compare(have, files().discord) > 0,
 		"fresh": have == "", "off": set["lunarStart"] == "off" || !exists(l.settingsFile()), "status": "nodiscord", "discord": "",
 		"running": running("discord"), "memory": memory("discord"),
 		"theme": look["theme"], "backdrop": look["backdrop"], "plugins": on,
@@ -257,16 +247,16 @@ func (l *launcher) health() []object {
 		}
 		add("Discord", "Fatal's loader", st == "lunar", "Discord is set to start Fatal", why)
 		same := true
-		files, _ := embedded.ReadDir("dist")
-		for _, f := range files {
-			a, _ := embedded.ReadFile("dist/" + f.Name())
+		ours, _ := fs.ReadDir(files(), "dist")
+		for _, f := range ours {
+			a := files().file("dist/" + f.Name())
 			b, err := os.ReadFile(filepath.Join(l.data, "dist", f.Name()))
 			if filepath.Ext(f.Name()) == ".mp4" && len(b) > len(a)-1<<16 && len(b) < len(a)+1<<16 {
 				continue // Windows tools tag films, which changes them by a few bytes
 			}
 			same = same && err == nil && bytes.Equal(a, b)
 		}
-		add("Discord", "Fatal's files", same, "All of them match version "+discordVersion, "Some are missing or from another version")
+		add("Discord", "Fatal's files", same, "All of them match version "+files().discord, "Some are missing or from another version")
 		if st == "lunar" {
 			add("Discord", "Discord's own copy", exists(d.orig()), "The original is kept safe, so uninstalling works", "The original is missing. Reinstall Discord to fix it")
 		}
@@ -312,7 +302,7 @@ func (l *launcher) installDiscord() error {
 	if err != nil {
 		return err
 	}
-	l.say("Installing Fatal %s in Discord", discordVersion)
+	l.say("Installing Fatal %s in Discord", files().discord)
 	tidy()
 	if l.installed() != "" {
 		if name, err := l.backup(); err == nil {
@@ -371,8 +361,8 @@ type request struct {
 func (l *launcher) do(name string, r request) (string, error) {
 	switch name {
 	case "install":
-		if have := l.installed(); have != "" && compare(have, discordVersion) > 0 {
-			return "", fmt.Errorf("Your launcher is outdated. Fatal %s is installed in Discord and this launcher only has %s", have, discordVersion)
+		if have := l.installed(); have != "" && compare(have, files().discord) > 0 {
+			return "", fmt.Errorf("Your launcher is outdated. Fatal %s is installed in Discord and this launcher only has %s", have, files().discord)
 		}
 		return "Fatal is installed in Discord", l.quietly("discord", true, l.installDiscord)
 	case "uninstall":
@@ -439,8 +429,6 @@ func (l *launcher) do(name string, r request) (string, error) {
 			return l.uploadPack(r.file)
 		}
 		return "Added. It shows up in Discord after a restart", l.upload(r.Name, r.file)
-	case "source":
-		return l.setSource(r.Name)
 	case "check":
 		if err := l.check(); err != nil {
 			return "", err
@@ -448,15 +436,9 @@ func (l *launcher) do(name string, r request) (string, error) {
 		if u := l.newer(); u != nil {
 			return "Version " + u.Version + " is out", nil
 		}
-		return "You have the newest launcher", nil
+		return "You have the newest Fatal", nil
 	case "update":
-		return "Starting the new launcher", l.fetchUpdate()
-	case "release":
-		dir, err := l.release()
-		if err != nil {
-			return "", err
-		}
-		return "Ready. Upload both files from that folder", shell(dir)
+		return "Fatal is up to date", l.fetchUpdate()
 	}
 	return "", errors.New("Not something Fatal can do")
 }
@@ -641,15 +623,15 @@ func (l *launcher) addPictures() error {
 	for _, p := range l.pictures() {
 		have[p.Name] = true
 	}
-	files, err := embedded.ReadDir("ui/pictures")
+	ours, err := fs.ReadDir(files(), "ui/pictures")
 	if err != nil {
 		return err
 	}
-	for _, f := range files {
+	for _, f := range ours {
 		if have[strings.TrimSuffix(f.Name(), filepath.Ext(f.Name()))] {
 			continue
 		}
-		b, err := embedded.ReadFile("ui/pictures/" + f.Name())
+		b, err := fs.ReadFile(files(), "ui/pictures/"+f.Name())
 		if err != nil {
 			return err
 		}
@@ -662,7 +644,7 @@ func (l *launcher) addPictures() error {
 	file := filepath.Join(dir, "links.txt")
 	old, _ := os.ReadFile(file)
 	text := strings.TrimRight(string(old), "\r\n")
-	list, _ := embedded.ReadFile("ui/links.txt")
+	list := files().file("ui/links.txt")
 	for _, line := range strings.Split(strings.TrimSpace(string(list)), "\n") {
 		name := strings.Fields(line)[0]
 		if !have[name] && !regexp.MustCompile(`(?m)^`+regexp.QuoteMeta(name)+`\s`).MatchString(text) {
@@ -710,7 +692,8 @@ func newKey() string {
 
 func (l *launcher) load() {
 	l.clients = map[chan string]bool{}
-	l.source = l.where()
+	l.source = home
+	l.newest()
 }
 
 func (l *launcher) run() error {
@@ -721,7 +704,7 @@ func (l *launcher) run() error {
 	l.load()
 	l.key, l.host = newKey(), ln.Addr().String()
 	l.left = time.Now().Add(25 * time.Second) // time for the window to open
-	l.say("Fatal %s is ready", version)
+	l.say("Fatal %s is ready", files().version)
 	if musicLeft() && !running("spotify") {
 		if err := musicRestore(); err != nil {
 			l.say("Spotify couldn't be put back: %v", err)
@@ -730,10 +713,13 @@ func (l *launcher) run() error {
 		}
 	}
 	go func() {
-		time.Sleep(2 * time.Second)
-		if l.source != "" && l.check() == nil {
-			if u := l.newer(); u != nil {
-				l.say("Your launcher is outdated. %s is out", u.Version)
+		for told := ""; ; time.Sleep(30 * time.Minute) {
+			if l.check() != nil {
+				continue
+			}
+			if u := l.newer(); u != nil && u.Version != told {
+				told = u.Version
+				l.say("Your launcher is outdated. Fatal %s is out", u.Version)
 			}
 		}
 	}()
@@ -776,7 +762,7 @@ func (l *launcher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		json.NewEncoder(w).Encode(v)
 	}
 	page := func(name, kind string) {
-		b, _ := embedded.ReadFile("ui/" + name)
+		b := files().file("ui/" + name)
 		head.Set("Content-Type", kind)
 		head.Set("Cache-Control", "no-store")
 		w.Write(b)
@@ -785,7 +771,7 @@ func (l *launcher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case p == "/":
 		page("index.html", "text/html; charset=utf-8")
 	case p == "/fatal.mp4":
-		b, _ := embedded.ReadFile("ui/pictures/fatalmoon.mp4")
+		b := files().file("ui/pictures/fatalmoon.mp4")
 		head.Set("Content-Type", "video/mp4")
 		http.ServeContent(w, r, "fatal.mp4", time.Time{}, bytes.NewReader(b))
 	case p == "/catalog":
@@ -797,10 +783,10 @@ func (l *launcher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case p == "/events":
 		l.events(w, r)
 	case strings.HasPrefix(p, "/thumb/"):
-		if at, ok := thumbs().at[strings.TrimPrefix(p, "/thumb/")]; ok {
+		if at, ok := files().thumbs().at[strings.TrimPrefix(p, "/thumb/")]; ok {
 			head.Set("Content-Type", "image/webp")
 			head.Set("Cache-Control", "max-age=3600")
-			w.Write(thumbs().data[at[0] : at[0]+at[1]])
+			w.Write(files().thumbs().data[at[0] : at[0]+at[1]])
 			return
 		}
 		http.NotFound(w, r)

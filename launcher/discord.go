@@ -5,15 +5,12 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 )
-
-// discordVersion is the version of the Discord files in dist/, which say the same in
-// their first line.
-const discordVersion = "9.3.0"
 
 // discord is one install: res is Discord's resources folder, data is Fatal's folder.
 type discord struct{ res, data string }
@@ -81,12 +78,12 @@ func (d discord) install() error {
 	if err := os.MkdirAll(dist, 0o755); err != nil {
 		return err
 	}
-	files, err := embedded.ReadDir("dist")
+	ours, err := fs.ReadDir(files(), "dist")
 	if err != nil {
 		return err
 	}
-	for _, f := range files {
-		b, err := embedded.ReadFile("dist/" + f.Name())
+	for _, f := range ours {
+		b, err := fs.ReadFile(files(), "dist/"+f.Name())
 		if err != nil {
 			return err
 		}

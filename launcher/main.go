@@ -15,9 +15,6 @@ import (
 //go:embed dist ui
 var embedded embed.FS
 
-// version is the launcher's own. The Discord files have theirs.
-const version = "12.3.0"
-
 func main() {
 	l := &launcher{
 		discordRoot: filepath.Join(os.Getenv("LOCALAPPDATA"), "Discord"),
@@ -40,7 +37,7 @@ func main() {
 	}
 }
 
-const usage = `Fatal ` + version + `
+const usage = `Fatal
   install      puts Fatal in Discord
   uninstall
   launch       opens Discord, putting Fatal back first if an update removed it

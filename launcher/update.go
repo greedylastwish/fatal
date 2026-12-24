@@ -1,17 +1,13 @@
 package main
 
 import (
-	"bytes"
 	"crypto/sha256"
-	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
 	"net/url"
-	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -19,13 +15,15 @@ import (
 	"time"
 )
 
-// release is update.json. Launchers since 6.0 read the same file, so they can update to
-// this one.
+// home is where Fatal's own releases are.
+const home = "https://github.com/greedylastwish/fatal/releases/latest/download/update.json"
+
+// release is update.json. Needs is the engine an update wants, see bundle.go.
 type release struct {
 	Version string `json:"version"`
 	File    string `json:"file"`
 	Sum     string `json:"sha256"`
-	Notes   string `json:"notes,omitempty"`
+	Needs   int    `json:"needs,omitempty"`
 }
 
 func compare(a, b string) int {
@@ -45,79 +43,6 @@ func compare(a, b string) int {
 	return 0
 }
 
-// A copy made for friends carries its update address at the very end of the file:
-// the address, its length, then this mark.
-const mark = "LUNARSRC"
-
-func splitExe(b []byte) ([]byte, string) {
-	if len(b) < 12 || string(b[len(b)-8:]) != mark {
-		return b, ""
-	}
-	n := int(binary.LittleEndian.Uint32(b[len(b)-12:]))
-	if n > 2000 || n > len(b)-12 {
-		return b, ""
-	}
-	at := len(b) - 12 - n
-	return b[:at], string(b[at : at+n])
-}
-
-func joinExe(body []byte, source string) []byte {
-	out := append(bytes.Clone(body), source...)
-	out = binary.LittleEndian.AppendUint32(out, uint32(len(source)))
-	return append(out, mark...)
-}
-
-// where finds the update address: the person's own choice first, then the one in this exe.
-func (l *launcher) where() string {
-	me, err := os.Executable()
-	if err != nil {
-		return ""
-	}
-	os.Remove(me + ".old")
-	if s, ok := l.prefs()["updates"].(string); ok {
-		return s
-	}
-	b, err := os.ReadFile(me)
-	if err != nil {
-		return ""
-	}
-	_, s := splitExe(b)
-	return s
-}
-
-var github = regexp.MustCompile(`^https://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$`)
-
-func address(s string) (string, error) {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return "", nil
-	}
-	if m := github.FindStringSubmatch(s); m != nil {
-		return "https://github.com/" + m[1] + "/" + m[2] + "/releases/latest/download/update.json", nil
-	}
-	if u, err := url.Parse(s); err == nil && u.Scheme == "https" && u.Host != "" && strings.HasSuffix(u.Path, ".json") {
-		return s, nil
-	}
-	return "", errors.New("Paste your GitHub page, such as https://github.com/you/lunar, or a link to an update.json")
-}
-
-func (l *launcher) setSource(s string) (string, error) {
-	a, err := address(s)
-	if err != nil {
-		return "", err
-	}
-	l.mu.Lock()
-	l.source, l.update = a, nil
-	l.mu.Unlock()
-	if err := l.prefer("updates", a); err != nil {
-		return "", err
-	}
-	if a != "" && l.check() != nil {
-		return "Saved. Nothing is there yet, so make a copy for friends and upload it", nil
-	}
-	return "Saved", nil
-}
-
 var web = &http.Client{Timeout: 5 * time.Minute, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 	if r.URL.Scheme != "https" || len(via) > 9 {
 		return errors.New("that address isn't safe")
@@ -128,15 +53,15 @@ var web = &http.Client{Timeout: 5 * time.Minute, CheckRedirect: func(r *http.Req
 func fetch(addr string, most int64) ([]byte, error) {
 	r, err := web.Get(addr)
 	if err != nil {
-		return nil, errors.New("Couldn't reach the update page. Check your internet and try again")
+		return nil, errors.New("Couldn't reach GitHub. Check your internet and try again")
 	}
 	defer r.Body.Close()
 	if r.StatusCode != 200 {
-		return nil, errors.New("The update page has nothing there yet")
+		return nil, errors.New("There's no release on GitHub yet")
 	}
 	b, err := io.ReadAll(io.LimitReader(r.Body, most+1))
 	if err != nil {
-		return nil, errors.New("Couldn't reach the update page. Check your internet and try again")
+		return nil, errors.New("Couldn't reach GitHub. Check your internet and try again")
 	}
 	if int64(len(b)) > most {
 		return nil, errors.New("That download is far too big")
@@ -153,103 +78,55 @@ func (l *launcher) newer() *release {
 var plain = regexp.MustCompile(`^\d+\.\d+\.\d+$`)
 
 func (l *launcher) check() error {
-	l.mu.Lock()
-	from := l.source
-	l.mu.Unlock()
-	if from == "" {
-		return errors.New("No update address is set yet")
-	}
-	b, err := fetch(from, 64<<10)
+	b, err := fetch(l.source, 64<<10)
 	if err != nil {
 		return err
 	}
 	var u release
 	if json.Unmarshal(b, &u) != nil || !plain.MatchString(u.Version) || u.File == "" || len(u.Sum) != 64 {
-		return errors.New("The update page has something else on it")
+		return errors.New("The release on GitHub has something else in it")
 	}
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	l.update = nil
-	if compare(u.Version, version) > 0 {
+	if compare(u.Version, files().version) > 0 {
 		u.File = filepath.Base(filepath.FromSlash(u.File)) // always from the same place as update.json
 		l.update = &u
 	}
 	return nil
 }
 
+// fetchUpdate downloads the new bundle and switches to it, then puts its Discord half in
+// Discord if Fatal is there. This exe isn't touched.
 func (l *launcher) fetchUpdate() error {
 	u := l.newer()
 	if u == nil {
-		return errors.New("You already have the newest launcher")
+		return errors.New("You already have the newest Fatal")
+	}
+	if u.Needs > engine {
+		return errors.New("This one is too big a change for your Fatal.exe. Download it again from GitHub, just this once")
 	}
 	base, err := url.Parse(l.source)
 	if err != nil {
 		return err
 	}
-	l.say("Downloading launcher %s", u.Version)
+	l.say("Downloading Fatal %s", u.Version)
 	b, err := fetch(base.ResolveReference(&url.URL{Path: u.File}).String(), 200<<20)
 	if err != nil {
 		return err
 	}
 	sum := sha256.Sum256(b)
-	if !strings.EqualFold(hex.EncodeToString(sum[:]), u.Sum) || !bytes.HasPrefix(b, []byte("MZ")) {
+	if !strings.EqualFold(hex.EncodeToString(sum[:]), u.Sum) {
 		return errors.New("The download is damaged or isn't the real one, so it wasn't used")
 	}
-	me, err := os.Executable()
-	if err != nil {
+	if err := l.keep(u, b); err != nil {
 		return err
 	}
-	return swap(me, b)
-}
-
-// swap puts the new launcher where this one is, starts it, and leaves.
-func swap(me string, b []byte) error {
-	fresh, old := me+".new", me+".old"
-	cant := errors.New("Couldn't save the new launcher here. Move it to a folder such as Downloads and try again")
-	if os.WriteFile(fresh, b, 0o755) != nil {
-		return cant
+	l.mu.Lock()
+	l.update = nil
+	l.mu.Unlock()
+	if l.discordStatus() == "lunar" && compare(files().discord, l.installed()) > 0 {
+		return l.quietly("discord", true, l.installDiscord)
 	}
-	os.Remove(old)
-	if os.Rename(me, old) != nil {
-		os.Remove(fresh)
-		return cant
-	}
-	if os.Rename(fresh, me) != nil || exec.Command(me).Start() != nil {
-		os.Remove(me)
-		os.Rename(old, me)
-		return cant
-	}
-	go func() { time.Sleep(1500 * time.Millisecond); os.Exit(0) }()
 	return nil
-}
-
-// release makes the two files to upload: a clean copy of this exe that knows where to look
-// for updates, and update.json.
-func (l *launcher) release() (string, error) {
-	if l.source == "" {
-		return "", errors.New("Set an update address first, so your friends' copies know where to look")
-	}
-	me, err := os.Executable()
-	if err != nil {
-		return "", err
-	}
-	b, err := os.ReadFile(me)
-	if err != nil {
-		return "", err
-	}
-	body, _ := splitExe(b)
-	out := joinExe(body, l.source)
-	sum := sha256.Sum256(out)
-	j, err := json.MarshalIndent(release{Version: version, File: "LunarClient.exe", Sum: hex.EncodeToString(sum[:])}, "", "  ")
-	if err != nil {
-		return "", err
-	}
-	dir := filepath.Join(l.data, "release")
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return "", err
-	}
-	if err := replace(filepath.Join(dir, "LunarClient.exe"), out); err != nil {
-		return "", err
-	}
-	return dir, replace(filepath.Join(dir, "update.json"), j)
 }

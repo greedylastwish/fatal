@@ -9,4 +9,5 @@ export ESBUILD
 rm -rf launcher/dist
 cp -r discord/dist launcher/dist
 (cd launcher && GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o ../Fatal.exe .)
-echo "Fatal.exe is ready"
+(cd launcher && go run ./tools/release ..)
+echo "Fatal.exe, fatal.zip and update.json are ready"
