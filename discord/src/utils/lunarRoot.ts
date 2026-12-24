@@ -32,13 +32,6 @@ function writeFlags() {
     }
 }
 
-const watchers = new Set<(name: string, on: boolean) => void>();
-/** Runs whenever one of these goes on or off */
-export function onFlag(f: (name: string, on: boolean) => void) {
-    watchers.add(f);
-    return () => void watchers.delete(f);
-}
-
 /** Turns CSS under [data-lunar~="name"] on or off, or [data-lunar-now~="name"] for a passing moment */
 export function setFlag(name: string, on: boolean) {
     const moment = MOMENTS.has(name), set = moment ? now : flags;
@@ -46,7 +39,6 @@ export function setFlag(name: string, on: boolean) {
     on ? set.add(name) : set.delete(name);
     writeFlags();
     if (!moment) setCssFlags(flags);
-    watchers.forEach(f => f(name, on));
     if (!observer) {
         observer = new MutationObserver(writeFlags);
         observer.observe(document.documentElement, { attributeFilter: ["data-lunar", "data-lunar-now"] });

@@ -16,7 +16,7 @@ html[data-lunar~="ui"]:not(#_):not(#_) [data-lunar-picker] ::-webkit-scrollbar-t
 [data-lunar~="ui"] #sticker-picker-tab-panel [class*="sticker_"]:hover { transform: scale(1.04); }
 [data-lunar~="calm"] #sticker-picker-tab-panel [class*="sticker_"] { transition: none; transform: none; }
 
-[data-lunar~="ui-clear"] [data-lunar-picker] { overflow: hidden; border-radius: var(--lunar-round, 16px) !important; background: color-mix(in srgb, var(--t-solid) 66%, transparent) !important; backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1.5px var(--t-line), 0 16px 44px rgb(0 0 0 / 45%); }
+[data-lunar~="ui-clear"] [data-lunar-picker] { overflow: hidden; border-radius: var(--lunar-round, 16px) !important; background: color-mix(in srgb, var(--t-solid) 88%, transparent) !important; box-shadow: inset 0 0 0 1.5px var(--t-line), 0 16px 44px rgb(0 0 0 / 45%); }
 [data-lunar~="ui-clear"]:not(#_) [data-lunar-picker] [data-lunar-bare] { background: none !important; }
 [data-lunar~="ui-clear"]:not(#_) [data-lunar-picker] [data-lunar-stuck] { background: color-mix(in srgb, var(--t-solid) 90%, transparent) !important; }
 [data-lunar~="ui-clear"]:not(#_) [data-lunar-picker] [class*="inspector_"] { background: color-mix(in srgb, var(--t-back) 45%, transparent) !important; box-shadow: inset 0 1px 0 var(--t-line); }

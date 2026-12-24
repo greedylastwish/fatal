@@ -8,71 +8,91 @@ import { moduleListeners, wreq } from "@webpack";
 import { getBuildNumber } from "@webpack/patcher";
 
 /*
- * Discord only loads its settings when you first open them, and running all of that at once freezes it for a moment.
- * This remembers which parts that takes, and next time gets them ready bit by bit while you aren't doing anything.
+ * Discord only loads a window, menu or page when you first open it, and running all of that at once freezes it for a
+ * moment. This remembers what the things you open take, and next time gets them ready bit by bit while you aren't doing
+ * anything.
  */
 
-const KEY = "FatalWarm";
+const KEY = "FatalWarm", MOST = 4000;
 interface Known { build: number; chunks: PropertyKey[]; modules: PropertyKey[]; }
 
 let until = 0;
-let chunks: PropertyKey[] = [], modules: PropertyKey[] = [];
-let done = false, hooked = false;
+let stopped = false, hooked = false, warming = false;
+let known: Known = { build: -1, chunks: [], modules: [] };
+const chunks = new Set<PropertyKey>(), modules = new Set<PropertyKey>();
+let timer: ReturnType<typeof setTimeout> | undefined;
 
-const listen = (_: any, id: PropertyKey) => { if (performance.now() < until) modules.push(id); };
-function hook() {
+function save() {
+    timer ??= setTimeout(() => {
+        timer = undefined;
+        known = { build: getBuildNumber(), chunks: [...chunks], modules: [...modules] };
+        DataStore.set(KEY, known).catch(() => { });
+    }, 6000);
+}
+
+const listen = (_: any, id: PropertyKey) => {
+    if (!id || warming || performance.now() > until || modules.size > MOST) return;
+    modules.add(id);
+    save();
+};
+async function hook() {
     if (hooked || !wreq?.e) return;
     hooked = true;
+    const had = await DataStore.get<Known>(KEY).catch(() => undefined);
+    if (had?.build === getBuildNumber()) {
+        known = had;
+        had.chunks.forEach(c => chunks.add(c));
+        had.modules.forEach(m => modules.add(m));
+    }
     moduleListeners.add(listen);
     const load = wreq.e;
     wreq.e = Object.assign(function (this: any, id: PropertyKey) {
-        if (performance.now() < until) chunks.push(id);
+        if (!warming && performance.now() < until) {
+            chunks.add(id);
+            save();
+        }
         return load.apply(this, arguments as any);
     }, load) as any;
 }
 
-/** Settings are about to open: note what loads from now on */
-export function settingsAsked() {
-    hook();
-    if (done || performance.now() < until) return;
-    chunks = [];
-    modules = [];
-    until = performance.now() + 4000;
-}
-/** They're open. If something was loaded for it, that's kept for next time */
-export function settingsShown() {
-    if (done || !until) return;
-    done = true;
-    setTimeout(() => {
-        until = 0;
-        if (modules.length < 10) return;
-        DataStore.set(KEY, { build: getBuildNumber(), chunks: [...new Set(chunks)], modules: [...new Set(modules)] } satisfies Known).catch(() => { });
-    }, 2500);
+/** You pressed something. What loads in the next moments belongs to it */
+export function pressedSomething() {
+    until = performance.now() + 3000;
+    void hook();
 }
 
 const idle = () => new Promise<IdleDeadline>(r => requestIdleCallback(r, { timeout: 5000 }));
+export const stopWarming = () => {
+    stopped = true;
+    moduleListeners.delete(listen);
+};
 /** Gets them ready. `quiet` says whether you're leaving Discord alone right now */
 export async function warmUp(quiet: () => boolean) {
-    if (done) return 0;
-    const known = await DataStore.get<Known>(KEY);
-    if (!known || known.build !== getBuildNumber() || done) return 0;
+    stopped = false;
+    await hook();
+    const rest = async () => {
+        await idle();
+        while (!quiet() && !stopped) {
+            await new Promise(r => setTimeout(r, 700));
+            await idle();
+        }
+    };
     let ran = 0;
     for (const id of known.chunks) {
-        await idle();
+        await rest();
+        if (stopped) return ran;
         await wreq.e(id as any).catch(() => { });
     }
     for (const id of known.modules) {
-        if (done) break;
-        if (wreq.c[id as any]) continue;
-        let left = await idle();
-        while (!quiet() && !done) {
-            await new Promise(r => setTimeout(r, 1000));
-            left = await idle();
-        }
+        if (wreq.c[id as any] || !wreq.m[id as any]) continue;
+        await rest();
+        if (stopped) return ran;
+        warming = true;
         try {
-            if (left && wreq.m[id as any]) wreq(id as any);
+            wreq(id as any);
             ran++;
-        } catch { /* It gets another chance when you open settings yourself */ }
+        } catch { /* It gets another chance when you open it yourself */ }
+        warming = false;
     }
     return ran;
 }

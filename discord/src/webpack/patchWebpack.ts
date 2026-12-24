@@ -6,6 +6,7 @@
 
 import { Settings } from "@api/Settings";
 import { traceFunctionWithResults } from "@debug/Tracer";
+import { localStorage } from "@utils/localStorage";
 import { makeLazy } from "@utils/lazy";
 import { Logger } from "@utils/Logger";
 import { interpolateIfDefined } from "@utils/misc";
@@ -40,6 +41,41 @@ export function getFactoryPatchedBy(moduleId: PropertyKey, webpackRequire = wreq
 }
 
 const logger = new Logger("WebpackPatcher", "#8caaee");
+
+/*
+ * Every part of Discord has to be searched for every change before it runs, which is what made opening something new
+ * freeze: a page of settings is megabytes of code. Nearly all parts turn out to need no change at all, and that stays
+ * true until Discord or the list of changes is different. So those are remembered and skipped from the next start on.
+ */
+const CLEAN = "FatalUntouched";
+let clean: Set<string> | undefined;
+let cleanKey = "", cleanTimer: ReturnType<typeof setTimeout> | undefined;
+
+function readClean() {
+    clean = new Set();
+    const build = getBuildNumber();
+    if (build === -1) return clean;
+    let hash = 5381;
+    for (const p of patches) {
+        const text = `${p.plugin}|${p.find}|${p.all}|${p.fromBuild}|${p.toBuild}`;
+        for (let i = 0; i < text.length; i++) hash = (hash * 33 ^ text.charCodeAt(i)) >>> 0;
+    }
+    cleanKey = `${build}-${patches.length}-${hash.toString(36)}`;
+    try {
+        const [key, ids] = (localStorage.getItem(CLEAN) ?? "").split(":");
+        if (key === cleanKey && ids) clean = new Set(ids.split(","));
+    } catch { /* It just searches everything again */ }
+    return clean;
+}
+
+function markClean(id: string) {
+    if (!id || !cleanKey || clean!.size > 40_000) return;
+    clean!.add(id);
+    cleanTimer ??= setTimeout(() => requestIdleCallback(() => {
+        cleanTimer = undefined;
+        try { localStorage.setItem(CLEAN, `${cleanKey}:${[...clean!].join(",")}`); } catch { /* Full, so it isn't kept */ }
+    }), 10_000);
+}
 
 /** Whether we tried to fallback to the WebpackRequire of the factory, or disabled patches */
 let wreqFallbackApplied = false;
@@ -484,6 +520,9 @@ function runFactoryWithWrap(patchedFactory: MaybePatchedModuleFactory, moduleId:
  * @returns The patched module factory
  */
 function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory, eager = false): MaybePatchedModuleFactory {
+    const id = String(moduleId);
+    if (!eager && (clean ?? readClean()).has(id)) return originalFactory;
+
     const buildNumber = patches.length ? getBuildNumber() : -1;
     const shouldCheckBuildNumber = buildNumber !== -1;
 
@@ -624,6 +663,8 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory, 
             patches.splice(i--, 1);
         }
     }
+
+    if (!eager && !patchedBy) markClean(id);
 
     if (eager || patchedFactory !== originalFactory) {
         patchedFactory[SYM_ORIGINAL_FACTORY] = originalFactory;

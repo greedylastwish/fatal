@@ -1,8 +1,8 @@
 {
-  "version": "12.5.1",
+  "version": "12.5.2",
   "notes": [
-    "Opening Discord's settings: Fatal now gets the settings ready in the background while you aren't doing anything. It learns what's needed the first time you open them after an update, so from the next start on, even the first opening is quick.",
-    "Fatal's look is in place the moment settings appear, instead of being added right after.",
-    "Less graphics memory: Discord may keep less of the page on the graphics card, and the cursor trail only takes up memory while it moves."
+    "Opening anything is quicker: Fatal used to search every new piece of Discord for things to change, each time. It now remembers which pieces need nothing and skips them from the second start on.",
+    "Fatal gets everything you usually open ready in the background, not only settings: profiles, menus, pickers and windows. It learns from what you open.",
+    "Menus, popups, tooltips and pickers no longer blur what's behind them. The graphics card had to redo that blur over and over. They're a little more solid now, so they stay easy to read."
   ]
 }

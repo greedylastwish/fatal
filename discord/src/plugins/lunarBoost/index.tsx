@@ -10,13 +10,13 @@ import { definePluginSettings, Settings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Paragraph } from "@components/Paragraph";
 import { dropCss, setCss } from "@utils/lunarCss";
-import { hasFlag, onFlag, setFlag } from "@utils/lunarRoot";
+import { hasFlag, setFlag } from "@utils/lunarRoot";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { findLazy } from "@webpack";
 import { SelectedChannelStore, SettingsRouter, showToast, useEffect, useState } from "@webpack/common";
 
-import { settingsAsked, settingsShown, warmUp } from "./warm";
+import { pressedSomething, stopWarming, warmUp } from "./warm";
 
 const Native = VencordNative.pluginHelpers.LunarBoost as PluginNative<typeof import("./native")>;
 const logger = new Logger("LunarBoost", "#818cf8");
@@ -131,7 +131,7 @@ function blame(what: string, ms: number) {
 }
 function onSlowFrames(list: PerformanceObserverEntryList) {
     for (const f of list.getEntries() as any[]) {
-        if (pressed && f.startTime - pressed < 3000 && f.startTime + f.duration > pressed && opening.length < 24) opening.push({
+        if (pressed && f.startTime - pressed < 3000 && f.startTime + f.duration > pressed && opening.length < 16) opening.push({
             at: Math.round(f.startTime - pressed), ms: Math.round(f.duration), styles: Math.round(f.startTime + f.duration - (f.styleAndLayoutStart || f.startTime + f.duration)),
             code: (f.scripts ?? []).map((s: any) => `${Math.round(s.duration)}(${Math.round(s.forcedStyleAndLayoutDuration)}) ${String(s.invoker).replace(/#[^.\s]*/g, "").split("/").pop()!.slice(0, 30)}`).join(", ")
         });
@@ -158,12 +158,20 @@ async function lookAt(what: string) {
     looking = false;
 }
 const onPress = () => {
-    if (hasFlag("settings-open")) return;
+    keepOpening();
     pressed = performance.now();
     opening = [];
-    settingsAsked();
+    pressedSomething();
 };
-let stopWatching: (() => void) | undefined;
+/** The slowest things you opened, so the report shows what each one spent its time on */
+function keepOpening() {
+    const total = opening.reduce((a, b) => a + b.ms, 0);
+    if (total < 60) return;
+    openings.push(opening);
+    openings.sort((a, b) => b.reduce((x, y) => x + y.ms, 0) - a.reduce((x, y) => x + y.ms, 0));
+    openings.length = Math.min(openings.length, 12);
+    opening = [];
+}
 
 let speedTimer: ReturnType<typeof setInterval> | undefined;
 let graphicsOn = true;
@@ -304,7 +312,7 @@ function free() {
  */
 const BUSY = 1000;
 let touched = 0, tidied = 0, tidyTimer: ReturnType<typeof setInterval> | undefined, startedAt = 0;
-const onKey = (e: KeyboardEvent) => { if (e.key === "," && (e.ctrlKey || e.metaKey)) onPress(); };
+const onKey = (e: KeyboardEvent) => { if (e.ctrlKey || e.metaKey || e.key === "Escape") onPress(); };
 let warmTimer: ReturnType<typeof setTimeout> | undefined;
 const onTouch = () => { touched = performance.now(); };
 const TOUCHES = ["pointermove", "pointerdown", "keydown", "wheel"] as const;
@@ -388,12 +396,6 @@ export default definePlugin({
         startedAt = performance.now();
         window.addEventListener("pointerdown", onPress, { capture: true, passive: true });
         window.addEventListener("keydown", onKey, { capture: true, passive: true });
-        stopWatching = onFlag((name, on) => {
-            if (name !== "settings-open" || !on || hasFlag("fatal-open")) return;
-            settingsShown();
-            const mine = opening;
-            setTimeout(() => { if (mine.length && openings.length < 6) openings.push(mine); }, 3200);
-        });
         warmTimer = setTimeout(() => void warmUp(() => performance.now() - touched > 1500).catch(() => { }), 20_000);
         for (const t of TOUCHES) window.addEventListener(t, onTouch, { capture: true, passive: true });
         tidyTimer = setInterval(() => void tidy().catch(() => { }), 10_000);
@@ -411,7 +413,7 @@ export default definePlugin({
         clearInterval(speedTimer);
         clearInterval(tidyTimer);
         clearTimeout(warmTimer);
-        stopWatching?.();
+        stopWarming();
         window.removeEventListener("pointerdown", onPress, true);
         window.removeEventListener("keydown", onKey, true);
         for (const t of TOUCHES) window.removeEventListener(t, onTouch, true);
