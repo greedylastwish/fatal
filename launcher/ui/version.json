@@ -1,7 +1,6 @@
 {
-  "version": "12.5.3",
+  "version": "12.5.4",
   "notes": [
-    "A lot less graphics memory: Fatal sharpens small wallpapers on your graphics card, and used to keep everything that takes open for as long as Discord ran. Now only the finished picture stays.",
-    "The sharpened wallpaper is kept for next time, so starting Discord doesn't redraw it."
+    "Fatal now checks itself: a few minutes after you start Discord, and again after an hour, it notes which styles are slow and what the memory is made of, to track down why Discord gets slower over an evening. Only totals are kept, on your PC. Nothing from your chats is in there."
   ]
 }

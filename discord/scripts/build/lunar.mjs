@@ -5,7 +5,7 @@ import { createRequire } from "module";
 import { join, relative, resolve } from "path";
 
 const esbuild = createRequire(import.meta.url)(process.env.ESBUILD ?? "esbuild");
-export const VERSION = "9.4.3";
+export const VERSION = "9.4.4";
 /** The Vencord version Fatal started from */
 const hash = "6955774";
 const NAME = /definePlugin\(\{\s*(["'])?name\1:\s*(["'`])(.+?)\2/;

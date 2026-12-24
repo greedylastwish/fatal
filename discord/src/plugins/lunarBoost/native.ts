@@ -4,9 +4,12 @@
  */
 
 import { DATA_DIR } from "@main/utils/constants";
-import { app, IpcMainInvokeEvent } from "electron";
+import { app, contentTracing, IpcMainInvokeEvent } from "electron";
 import { writeFileSync } from "fs";
+import { readFile, unlink } from "fs/promises";
 import { join } from "path";
+
+import { readMemory, readWork } from "./look";
 
 /** Whether the graphics card does the drawing. Without it every animation lands on the processor */
 export function graphics() {
@@ -76,6 +79,42 @@ export async function layers({ sender }: IpcMainInvokeEvent) {
         await dbg.sendCommand("LayerTree.disable").catch(() => { });
         await dbg.sendCommand("DOM.disable").catch(() => { });
         if (dbg.isAttached()) dbg.detach();
+    }
+}
+
+async function record(config: any, ms: number) {
+    await contentTracing.startRecording(config);
+    await new Promise(r => setTimeout(r, ms));
+    const path = await contentTracing.stopRecording();
+    try {
+        return JSON.parse(await readFile(path, "utf-8")).traceEvents as any[];
+    } finally {
+        await unlink(path).catch(() => { });
+    }
+}
+let recording = false;
+/** Watches a few seconds of drawing, or takes stock of memory. Only the totals from look.ts leave this function */
+export async function deepLook({ sender }: IpcMainInvokeEvent, what: "work" | "memory") {
+    if (recording) return null;
+    recording = true;
+    try {
+        if (what === "work") return readWork(await record({ recording_mode: "record-until-full", included_categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-blink.debug"], excluded_categories: ["*"] }, 5000));
+        const memory = readMemory(await record({ recording_mode: "record-until-full", included_categories: ["disabled-by-default-memory-infra"], excluded_categories: ["*"], memory_dump_config: { allowed_dump_modes: ["background", "light", "detailed"], triggers: [{ mode: "detailed", type: "periodic_interval", periodic_interval_ms: 1200, min_time_between_dumps_ms: 1200 }] } }, 3200));
+        let page: any = null;
+        if (!sender.debugger.isAttached()) try {
+            sender.debugger.attach("1.3");
+            page = await sender.debugger.sendCommand("Memory.getDOMCounters");
+            const heap = await sender.debugger.sendCommand("Runtime.getHeapUsage");
+            page.heap = Math.round(heap.usedSize / 1e6);
+            page.heapHeld = Math.round(heap.totalSize / 1e6);
+        } finally {
+            if (sender.debugger.isAttached()) sender.debugger.detach();
+        }
+        return { page, memory };
+    } catch (e) {
+        return { failed: String(e).slice(0, 200) };
+    } finally {
+        recording = false;
     }
 }
 

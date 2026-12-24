@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { onClose, rowOf } from "./later";
+import { isMoving, onClose, rowOf } from "./later";
 import { TAGGED } from "./tags.data";
 import type { Theme } from "./themes";
 
@@ -21,7 +21,7 @@ function factsLater(id: string) {
     const had = passing.get(id), line = had ? undefined : rowOf(id);
     if (!line) return had;
     const [, , series, kind, colors, , , , , , look] = line.split("|"), [type, genre, words = ""] = kind.split(";");
-    const f: Facts = { type, series, genre, colors: colors.split(" "), motion: "still", tone: look.endsWith(" 1") ? "light" : "dark", words: words.split(",").filter(Boolean) };
+    const f: Facts = { type, series, genre, colors: colors.split(" "), motion: isMoving(id) ? "moving" : "still", tone: look.endsWith(" 1") ? "light" : "dark", words: words.split(",").filter(Boolean) };
     passing.set(id, f);
     return f;
 }

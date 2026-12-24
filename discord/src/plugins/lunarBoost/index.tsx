@@ -157,7 +157,17 @@ async function lookAt(what: string) {
     if (found) looked = { ...looked, [what]: found };
     looking = false;
 }
+/** A closer look, twice in a run: early on and after an hour, to see what has piled up in between */
+const deep: Record<string, unknown> = {};
+function lookDeeper(what: "work" | "memory") {
+    const minutes = (performance.now() - startedAt) / 60_000, when = minutes > 60 ? "later" : minutes > 2 ? "early" : "";
+    const key = `${what} ${when}`;
+    if (!when || key in deep || SelectedChannelStore.getVoiceChannelId()) return;
+    deep[key] = "looking";
+    Native.deepLook(what).then(found => { deep[key] = { minutes: Math.round(minutes), at: new Date().toLocaleTimeString(), ...found }; }).catch(() => { delete deep[key]; });
+}
 const onPress = () => {
+    lookDeeper("work");
     keepOpening();
     pressed = performance.now();
     opening = [];
@@ -193,7 +203,7 @@ function measure() {
         });
         slow = { times: 0, total: 0, worst: 0 };
         if (samples.length > 40) samples.shift();
-        Native.writeReport({ theme: Settings.plugins.LunarThemes?.theme, size: `${innerWidth}x${innerHeight}@${devicePixelRatio}`, transparent: Settings.transparent, memory, openings, graphicsUse: looked, samples, causes: Object.fromEntries([...causes].sort((a, b) => b[1].total - a[1].total).slice(0, 25)) });
+        Native.writeReport({ theme: Settings.plugins.LunarThemes?.theme, size: `${innerWidth}x${innerHeight}@${devicePixelRatio}`, transparent: Settings.transparent, memory, deep, openings, graphicsUse: looked, samples, causes: Object.fromEntries([...causes].sort((a, b) => b[1].total - a[1].total).slice(0, 25)) });
     };
     requestAnimationFrame(step);
 }
@@ -320,6 +330,7 @@ let memory: { time: string; before: number; after: number; parts: Record<string,
 async function tidy() {
     const now = performance.now();
     if (now - startedAt > 90_000 && now - touched > 4000 && !document.hidden) void lookAt(hasFlag("fatal-open") ? "fatal" : hasFlag("settings-open") ? "settings" : "chat");
+    if (now - touched > 6000) lookDeeper("memory");
     if (!settings.store.freeMemory || document.hidden || now - touched < 8000 || SelectedChannelStore.getVoiceChannelId()) return;
     const fresh = now - startedAt < 180_000;
     if (tidied && now - tidied < (fresh ? 60_000 : 300_000)) return;

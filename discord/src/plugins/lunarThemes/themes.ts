@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { allRows, isLater, isOpen, onClose, rowOf } from "./later";
+import { allRows, isLater, isMoving, isOpen, onClose, rowOf } from "./later";
 import { SOURCES } from "./sources.data";
 import type { Scene } from "./scenes";
 
@@ -54,7 +54,7 @@ const t = (
 
 /** Backgrounds that move. Every other picture is a still */
 const MOVING = new Set("wgarou521 kazumasatov2 vladilenamilizev4 thesuperpeacebusv10 shov12 arriettyv13 astav15 sayakisaragiv16 seishironagiv19 seishironagiv20 brolyv22 atsushiandkyokav26 tuesdayv29 caroleandtuesdayv31 carolev32 chikafujiwarav34 honamiichinosev36 kiyotakaayanokojv40 kiyotakaayanokojv41 hirov45 zerotwov46 gokuv51 natsudragneelv54 natsudragneelv180 shoyohinatav55 shoyohinatav70 gintokisakatav61 mafuyusatov62 mafuyusatov63 goblinslayerv64 kirukov71 kyokohoriv73 eruchitandav74 yuihirasawav81 azusanakanov83 kaguyashinomiyav85 kafkahibinov87 tohruv89 shoukokomiv90 meguminv91 kleinmorettiv93 chisatonishikigiv100 chisatonishikigiv101 madokaandhomurav102 meliodasv104 michikov107 roxymigurdiav108 nyankosenseiv115 schwidolav117 roronoazorov122 roronoazorov124 monkeydluffyv123 monkeydluffyv184 portgasdacev125 trafalgarlawv127 whitebeardv130 charizardv135 ponyoandsosukev136 osaragiv144 escanorv145 anyaandbondv148 mahirushiinav149 jinshiv150 vanitasv151 thegardenintherav155 elizabethlionesv159 ichigomomomiyav161 taigaaisakav165 takitachibanav172 meiandtotorov185 meiandtotorov187 windowtabby graydrops highfloor citytide toyroom desklamp farfireworks wisteriatree paintedclouds twomoons slowjellies fogbranches fireflywoods bamboolantern snowtemple quietpond moonfence latesunflowers owlhouse roseshadow redroses greenaurora bunnyfactory heavysnow moonsnow smallmoon whiteforest sakuraline neonblocks undertree redlake cloudmoon bluebells koicrowd stormcourt pinerain autumnlight farwolf snowfox bluebutterfly snowcabin autumnroom fallenleaves yellowlane lavender sunflowersky petaltrain bluenebula desertstars openstars rakka ginko phos meadowsword midnightblade nightsmoke rainwindow petalpond mossgarden raindistrict sunshower redtrain platform oldcrossing trainwindow lasttram blueroom quietroom moonroom mistwood ruralstation rainbench pavilion noodlestand autumnumbrella ashlilies nightblossoms moonclouds blossomcanal bluebellhill fireflydock mapleleaf koipond clearstream eaves raincabin undersea clearwater gothicdoll abovemoon moonblossoms higanbana moonsea endofeva purplerain hibana yoruichi nelliel tsaritsa fishwindow skywhales fireworks starryeyes letterwriter hoodedshade nightdrive fatalmoon pumpkinwitch catpaw circlewitch fireflygrass autumntemple nightblossom spiral wetcrossing lanternrise meteorfall starsilhouette".split(" "));
-export const kindOf = ({ picture }: Theme) => !picture ? "plain" : MOVING.has(picture) ? "moving" : "still";
+export const kindOf = ({ picture }: Theme) => !picture ? "plain" : MOVING.has(picture) || isMoving(picture) ? "moving" : "still";
 
 // Fonts that come with Windows, so nothing has to be downloaded
 export const ROUND = "'Nunito','Quicksand','Segoe UI Rounded','Segoe UI',sans-serif";
@@ -1479,7 +1479,9 @@ export function linkOf(picture: string) {
 const SITES: Record<string, [(at: string) => string, string]> = {
     w: [at => `https://w.wallhaven.cc/full/${at.slice(0, 2)}/wallhaven-${at}`, "wallhaven.cc/w/"],
     p: [at => `https://i.pinimg.com/originals/${at}`, "Pinterest"],
-    z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"]
+    z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"],
+    m: [at => `https://motionbgs.com/dl/hd/${at}`, "motionbgs.com"],
+    k: [at => `https://assets.mixkit.co/videos/${at}/${at}-1080.mp4`, "mixkit.co"]
 };
 const FACES: Record<string, string | undefined> = { R: ROUND, M: MONO, G: SERIF, B: BOOK, P: ENGRAVED, I: NARROW, H: HUMANIST, T: CLASSIC };
 const hexes = (s: string) => s.split(" ").map(x => `#${x}`);
@@ -1490,7 +1492,7 @@ function fromRow(row: string): Theme {
     const at = link.slice(2), number = at.split(".")[0], from = SITES[link[0]];
     return {
         id, name: series ? `${name} — ${series}` : name, mark: kinds[0], group: group as Group,
-        blurb: `${series ? `From ${series}.` : "A real photo."} The picture is fetched the first time you use it, from ${from[1]}${number.includes("/") ? "" : number}.`,
+        blurb: `${series ? `From ${series}.` : isMoving(id) ? "Real footage." : "A real photo."} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${from[1].endsWith("/") ? number : ""}.`,
         accent: hexes(accent) as Theme["accent"], surface: hexes(surface) as Theme["surface"], text, muted,
         layout: layout as Theme["layout"], select: select as Theme["select"], trim: "none", pattern: "plain", scene: scene as Scene, edge: "run",
         drift: [[...kinds].reverse(), move as Theme["drift"][1]], intro: intro as Theme["intro"], font: FACES[font], picture: id, ...light ? { light: true } : {}
