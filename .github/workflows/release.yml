@@ -1,0 +1,51 @@
+# Publishes a release by itself whenever launcher/ui/version.json gets a new version on main.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: [launcher/ui/version.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.27"
+          cache: false
+      - name: Is this version new?
+        id: new
+        run: |
+          v=$(jq -er .version launcher/ui/version.json)
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if gh release view "v$v" > /dev/null 2>&1; then
+            echo "v$v is already out"
+          else
+            echo "go=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build
+        if: steps.new.outputs.go
+        run: |
+          npm install -g esbuild@0.28.2
+          ./build.sh
+      - name: Test
+        if: steps.new.outputs.go
+        run: cd launcher && go vet . && go test .
+      - name: Publish
+        if: steps.new.outputs.go
+        env:
+          VERSION: ${{ steps.new.outputs.version }}
+        run: |
+          jq -r '.notes[]? | "- " + .' launcher/ui/version.json > notes.md
+          printf '\nNew here? Download **Fatal.exe**, open it and press Install. Already have Fatal? Open it and press **Update now**.\n' >> notes.md
+          gh release create "v$VERSION" Fatal.exe fatal.zip update.json --target "$GITHUB_SHA" --title "Fatal $VERSION" --notes-file notes.md

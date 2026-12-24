@@ -4,7 +4,5 @@ dist
 *.log
 .DS_Store
 .env
-thumbs.bin
-launcher/ui/pictures/*.webp
 /fatal.zip
 /update.json

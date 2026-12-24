@@ -27,7 +27,7 @@ func pack(ver, disc string, skip string) []byte {
 			c = []byte(`{"version":"` + ver + `"}`)
 		}
 		if p == "dist/renderer.js" {
-			c = bytes.Replace(c, []byte("9.3.0"), []byte(disc), 1)
+			c = bytes.Replace(c, []byte(built.discord), []byte(disc), 1)
 		}
 		w, _ := z.Create(p)
 		w.Write(c)
@@ -36,8 +36,11 @@ func pack(ver, disc string, skip string) []byte {
 	z.Close()
 	return b.Bytes()
 }
+
+var built, _ = open(embedded)
+
 func TestUpdate(t *testing.T) {
-	ver, body, sum := "12.5.0", pack("12.5.0", "9.4.0", ""), ""
+	ver, body, sum := "99.5.0", pack("99.5.0", "99.1.0", ""), ""
 	set := func(v string, b []byte) { ver, body = v, b; s := sha256.Sum256(b); sum = hex.EncodeToString(s[:]) }
 	set(ver, body)
 	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -76,35 +79,35 @@ func TestUpdate(t *testing.T) {
 		}
 		t.Log(want, err)
 	}
-	set("12.4.0", body)
-	step("12.4.0", false)
-	set("12.5.0", pack("12.5.0", "9.4.0", "dist/patcher.js"))
-	step("12.4.0", false)
-	set("12.5.0", pack("12.6.0", "9.4.0", ""))
-	step("12.4.0", false)
-	set("12.5.0", pack("12.5.0", "9.4.0", ""))
+	set(built.version, body)
+	step(built.version, false)
+	set("99.5.0", pack("99.5.0", "99.1.0", "dist/patcher.js"))
+	step(built.version, false)
+	set("99.5.0", pack("99.6.0", "99.1.0", ""))
+	step(built.version, false)
+	set("99.5.0", pack("99.5.0", "99.1.0", ""))
 	keep := sum
 	sum = strings.Repeat("0", 64)
-	step("12.4.0", false)
+	step(built.version, false)
 	sum = keep
-	step("12.5.0", true)
-	if files().discord != "9.4.0" || len(files().thumbs().at) < 700 {
+	step("99.5.0", true)
+	if files().discord != "99.1.0" || len(files().thumbs().at) < 700 {
 		t.Fatal("content")
 	}
 	l = mk()
-	if files().version != "12.5.0" {
+	if files().version != "99.5.0" {
 		t.Fatal("not kept after reopening")
 	}
-	set("12.10.0", pack("12.10.0", "9.5.0", ""))
-	step("12.10.0", true)
+	set("99.10.0", pack("99.10.0", "99.2.0", ""))
+	step("99.10.0", true)
 	l = mk()
 	f, _ := os.ReadDir(l.bundles())
-	if len(f) != 1 || files().version != "12.10.0" {
+	if len(f) != 1 || files().version != "99.10.0" {
 		t.Fatal(f)
 	}
-	os.WriteFile(filepath.Join(l.bundles(), "fatal-12.10.0.zip"), []byte("junk"), 0o644)
+	os.WriteFile(filepath.Join(l.bundles(), "fatal-99.10.0.zip"), []byte("junk"), 0o644)
 	l = mk()
-	if files().version != "12.4.0" {
+	if files().version != built.version {
 		t.Fatal("broken bundle")
 	}
 }
