@@ -89,7 +89,7 @@ const [, renderer] = await Promise.all([
 ]);
 writeFileSync("dist/CREDITS.txt", readFileSync("scripts/build/CREDITS.txt"));
 writeFileSync("dist/opening.mp4", readFileSync("scripts/build/opening.mp4"));
-// The small previews are other people's art, so they aren't in the source. Without them the theme list shows colors
+// The small previews. Without them the theme list shows colors
 if (existsSync("scripts/build/thumbs.bin")) writeFileSync("dist/thumbs.bin", readFileSync("scripts/build/thumbs.bin"));
 writeFileSync("dist/icon.ico", readFileSync("scripts/build/icon.ico"));
 writeFileSync("dist/LICENSE.txt", readFileSync("LICENSE"));

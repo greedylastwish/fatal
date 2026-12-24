@@ -27,7 +27,7 @@ To remove it, open `Fatal.exe` and press **Uninstall**. Your settings stay on yo
 
 - Client mods are against Discord's terms of service. Use it at your own risk.
 - Fatal isn't affiliated with Discord or Vencord.
-- The backgrounds and their previews are other people's art, so they aren't part of this source code.
+- The backgrounds and their previews are other people's art. The license covers the code, not the pictures.
 
 ## Build
 
@@ -40,7 +40,7 @@ You need Node 22 or later and Go 1.22 or later. `discord/` is the part that runs
 
 ## Releasing
 
-Change `launcher/ui/version.json`, run `build.sh`, and attach `Fatal.exe`, `fatal.zip` and `update.json` to a new release. Everyone's launcher reads `update.json` from the latest release and downloads `fatal.zip`.
+Change the version in `launcher/ui/version.json` on `main`. GitHub builds Fatal, tests it and publishes the release by itself (`.github/workflows/release.yml`), and everyone's launcher offers the update.
 
 ## License
 
