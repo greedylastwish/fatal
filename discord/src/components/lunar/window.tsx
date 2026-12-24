@@ -7,6 +7,7 @@ import "./window.css";
 
 import ErrorBoundary from "@components/ErrorBoundary";
 import { DockPanel, listeners as dockListeners, listPanels } from "@utils/lunarDock";
+import { closeRows } from "@plugins/lunarThemes/later";
 import { setFlag } from "@utils/lunarRoot";
 import { createRoot, openModal, useEffect, useReducer, useRef } from "@webpack/common";
 import type { ComponentType } from "react";
@@ -57,6 +58,8 @@ function Window({ shut }: { shut(): void; }) {
         return () => {
             clearTimeout(focus);
             close = undefined;
+            // The long list of themes isn't needed until next time
+            setTimeout(() => { if (!close) closeRows(); }, 1200);
             watching.delete(again);
             dockListeners.delete(again);
             setFlag("settings-open", false);

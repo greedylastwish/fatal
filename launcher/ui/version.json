@@ -1,7 +1,9 @@
 {
-  "version": "12.4.5",
+  "version": "12.5.0",
   "notes": [
-    "Fatal now clears leftover memory while you're using Discord: shortly after it starts, and whenever it goes over 1 GB. It waits for a moment when you aren't touching anything, and never does it during a call.",
-    "Smaller video backgrounds no longer keep a second copy of the video in memory."
+    "Over 4,000 new backgrounds. Most anime now have at least 10, with character names where they're known.",
+    "About 800 real photos of skies, shooting stars, comets, star trails, auroras, oceans, forests and cities.",
+    "New pictures download the first time you use the theme, so they don't fill up your PC.",
+    "The long list of themes is only loaded while you're browsing it, so it doesn't use memory the rest of the time."
   ]
 }

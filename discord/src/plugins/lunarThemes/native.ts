@@ -102,7 +102,9 @@ export async function themePicture(_: IpcMainInvokeEvent, name: string, link: st
         const [data] = await readThumbs(_, [`${name}.full`]);
         return data ? { type: "image/webp", data } : null;
     }
-    const got = await fetchPicture(_, link);
+    let got = await fetchPicture(_, link);
+    // Zerochan keeps each picture as one or the other, and only the picture's number is known
+    if ("error" in got && /zerochan\.net\/.+\.jpg$/.test(link)) got = await fetchPicture(_, link.replace(/jpg$/, "png"));
     if ("error" in got) return null;
     let { type, data } = got;
     // Some are 6000 pixels wide or more. No screen here needs that, and it would hold over 100 MB of memory while it's up

@@ -26,7 +26,7 @@ import { Section, SECTIONS, Stage } from "./stage";
 import { SELECTS } from "./select";
 import { passes, Picks, tagFor, tagsOf } from "./tags";
 import { Filters, fits, TagList, TagSearch } from "./tagsearch";
-import { allThemes, byId, freshness, kindOf, OWN, Theme } from "./themes";
+import { allThemes, byId, freshness, kindOf, OWN, Theme, THEMES } from "./themes";
 import { withUndo } from "./undo";
 import { pictureUrl, usePictures, WallPicker } from "./wall";
 
@@ -404,7 +404,7 @@ const PAGES = [["library", "Browse"], ["mine", "My themes"], ["background", "My 
 type PageId = typeof PAGES[number][0];
 const opt = (name: string, about: string, section: PageId, words = ""): Entry => [name, about, `Themes, ${PAGES.find(p => p[0] === section)![1]}`, { page: "lunar_themes", section, text: name }, words];
 addEntries(() => [
-    ["Browse themes", `All ${allThemes().length} themes, by tag, character or series`, "Themes", { page: "lunar_themes", section: "library" }, "wallpaper background tags color mood"],
+    ["Browse themes", `Every theme, by tag, character or series`, "Themes", { page: "lunar_themes", section: "library" }, "wallpaper background tags color mood"],
     ["Make a theme", "Your own colors, shape and font", "Themes, My themes", { page: "lunar_themes", section: "mine" }, "create editor custom"],
     ["Add from a code or file", "A theme or look from a friend", "Themes, My themes", { page: "lunar_themes", section: "mine", text: "Add from a code or file" }, "import"],
     ["Save how it looks now", "Keeps everything as a look you can come back to", "Themes, My themes", { page: "lunar_themes", section: "mine", text: "My looks" }, "export preset"],
@@ -416,7 +416,7 @@ addEntries(() => [
     opt("Hide the ads above my name", "Discord's Quest ads. Needs a restart", "tune", "quest promotion"),
     opt("Floating things", "Petals, stars and such drifting by. Fewer is lighter", "tune", "particles performance animation"),
     opt("Startup animation", "Plays when Discord opens", "tune", "intro opening"),
-    ...allThemes().map((t): Entry => [split(t.name)[0], split(t.name)[1] ?? t.blurb, "Themes", { page: "lunar_themes", section: "library", find: split(t.name)[0] }, `theme ${t.group}`])
+    ...[...OWN, ...THEMES].map((t): Entry => [split(t.name)[0], split(t.name)[1] ?? t.blurb, "Themes", { page: "lunar_themes", section: "library", find: split(t.name)[0] }, `theme ${t.group}`])
 ]);
 
 export function makeThemesTab(def: any, open: () => void) {

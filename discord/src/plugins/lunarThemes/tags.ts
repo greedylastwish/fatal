@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { MORE } from "./more.data";
+import { onClose, rowOf } from "./later";
 import { TAGGED } from "./tags.data";
 import type { Theme } from "./themes";
 
@@ -14,10 +14,16 @@ const facts = new Map<string, Facts>(TAGGED.trim().split("\n").map(row => {
     return [id, { type, series, genre, colors: colors.split(" "), motion, tone, words: words.split(" ").filter(Boolean).map(w => w.replace(/-/g, " ")) }];
 }));
 
-for (const row of MORE.trim().split("\n")) {
-    if (!row) continue;
-    const [id, , series, kind, colors, , , , , , look] = row.split("|"), [type, genre, words = ""] = kind.split(";");
-    facts.set(id, { type, series, genre, colors: colors.split(" "), motion: "still", tone: look.endsWith(" 1") ? "light" : "dark", words: words.split(",").filter(Boolean) });
+/** Those of the long list, worked out when they're asked for */
+const passing = new Map<string, Facts>();
+onClose(() => passing.clear());
+function factsLater(id: string) {
+    const had = passing.get(id), line = had ? undefined : rowOf(id);
+    if (!line) return had;
+    const [, , series, kind, colors, , , , , , look] = line.split("|"), [type, genre, words = ""] = kind.split(";");
+    const f: Facts = { type, series, genre, colors: colors.split(" "), motion: "still", tone: look.endsWith(" 1") ? "light" : "dark", words: words.split(",").filter(Boolean) };
+    passing.set(id, f);
+    return f;
 }
 
 export const DOT: Record<string, string> = {
@@ -31,7 +37,7 @@ function colorName(hex: string) {
     const h = (top === r ? ((g - b) / span + 6) % 6 : top === g ? (b - r) / span + 2 : (r - g) / span + 4) * 60;
     return h < 18 || h > 345 ? "red" : h < 43 ? "orange" : h < 67 ? "yellow" : h < 157 ? "green" : h < 192 ? "teal" : h < 256 ? "blue" : h < 292 ? "purple" : "pink";
 }
-export const factsOf = (t: Theme): Facts => facts.get(t.id) ?? { type: "Made by me", series: "", genre: "Made by me", colors: [...new Set([colorName(t.accent[0]), colorName(t.accent[1])])], motion: "still", tone: t.light ? "light" : "dark", words: [] };
+export const factsOf = (t: Theme): Facts => facts.get(t.id) ?? factsLater(t.id) ?? { type: "Made by me", series: "", genre: "Made by me", colors: [...new Set([colorName(t.accent[0]), colorName(t.accent[1])])], motion: "still", tone: t.light ? "light" : "dark", words: [] };
 
 /** The dropdowns above the themes: what it filters, what it says when nothing is picked, a theme's values for it, and a fixed order if there is one */
 export const NONE = "Not from a series";

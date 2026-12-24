@@ -35,7 +35,7 @@ import { leavePickers, watchPickers } from "./pickers";
 import { wearPlain } from "./plain";
 import { startSlash, stopSlash } from "./slash";
 import { markSelection } from "./select";
-import { allThemes, byId, MOVED, OWN, Theme, THEMES } from "./themes";
+import { byId, MOVED, OWN, Theme, THEMES } from "./themes";
 import { BACKDROPS, drawWall, tuneWall } from "./wall";
 
 const toggle = (description: string) => ({ type: OptionType.BOOLEAN as const, description, default: true, onChange: () => apply() });
@@ -315,7 +315,7 @@ function Picker() {
     const store = useSettings(["plugins.LunarThemes.theme"]).plugins.LunarThemes;
     return (
         <div className="lunar-pick">
-            {allThemes().map(theme => (
+            {[...OWN, ...THEMES].slice(0, 80).map(theme => (
                 <button
                     key={theme.id}
                     title={theme.name}
@@ -342,7 +342,7 @@ export default definePlugin({
     name: "LunarThemes",
     hidden: true,
     required: true,
-    description: `${THEMES.length} themes, each with its own colors, panel shape, typeface and way of marking what's open, and an editor for your own`,
+    description: `Thousands of themes, each with its own colors, panel shape, typeface and way of marking what's open, and an editor for your own`,
     tags: ["Appearance", "Customisation"],
     authors: [{ name: "Fatal", id: 0n }],
     enabledByDefault: true,
