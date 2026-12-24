@@ -42,7 +42,8 @@ function Window({ shut }: { shut(): void; }) {
         dockListeners.add(again);
         setFlag("settings-open", true);
         setFlag("fatal-open", true);
-        box.current?.focus({ preventScroll: true });
+        // Focusing makes the browser work out the whole page on the spot, so that waits until the window is on screen
+        const focus = setTimeout(() => { if (!box.current?.contains(document.activeElement)) box.current?.focus({ preventScroll: true }); }, 60);
         const key = (e: KeyboardEvent) => {
             if (e.key !== "Escape" || e.defaultPrevented) return;
             // A menu, a dropdown or another window on top closes first
@@ -54,6 +55,7 @@ function Window({ shut }: { shut(): void; }) {
         };
         document.addEventListener("keydown", key);
         return () => {
+            clearTimeout(focus);
             close = undefined;
             watching.delete(again);
             dockListeners.delete(again);

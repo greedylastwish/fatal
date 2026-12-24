@@ -1,8 +1,9 @@
 {
-  "version": "12.4.3",
+  "version": "12.4.4",
   "notes": [
-    "Theme previews are sharp now, in the launcher and in Discord.",
-    "Themes show their real background for everyone. If a picture isn't on your PC, it downloads the first time you use the theme.",
-    "The launcher's big preview shows the theme's picture even before it has been downloaded."
+    "Opening and closing settings is much lighter. Fatal used to rebuild its whole style each time and restyle everything on the page. Now only the settings themselves are touched.",
+    "Switching to another window and back no longer restyles the chat.",
+    "Fixed the icon packs quietly turning off part of Fatal's own speed work.",
+    "Theme previews take less memory, and very large backgrounds are shrunk to fit a screen when they're downloaded."
   ]
 }

@@ -152,7 +152,7 @@ export const PARTS: Record<string, Part> = {
     },
     status: {
         title: "Status dots", about: "On profile pictures", page: "Details", looks: [
-            ["pulse", "Breathing", "They slowly fade in and out", 'svg[class*="mask_"] rect[mask*="status"] { animation: lunar-status 2.6s steps(6) infinite alternate; } @keyframes lunar-status { to { opacity: 0.35; } } [data-lunar~="settings-open"] svg[class*="mask_"] rect { animation: none !important; } @media (prefers-reduced-motion: reduce) { svg[class*="mask_"] rect[mask*="status"] { animation: none; } }'],
+            ["pulse", "Breathing", "They slowly fade in and out", 'svg[class*="mask_"] rect[mask*="status"] { animation: lunar-status 2.6s steps(6) infinite alternate; } @keyframes lunar-status { to { opacity: 0.35; } } [data-lunar-now~="settings-open"] svg[class*="mask_"] rect { animation: none !important; } @media (prefers-reduced-motion: reduce) { svg[class*="mask_"] rect[mask*="status"] { animation: none; } }'],
             ["none", "Hidden", "Just the picture", 'svg[class*="mask_"] rect[mask*="status"] { display: none; }']
         ]
     },
@@ -241,12 +241,13 @@ export function iconsCss(pack: string) {
     // Emoji used to be a pack. Solid is the closest one
     if (pack === "emoji") pack = "solid";
     if (!PACKS[pack]) return "";
-    const button = (labels: string) => `:is(${labels.split("|").map(l => `[aria-label="${l}"]`).join(", ")}):is(button, [role="button"], [role="switch"])`;
-    const every = `#app-mount :is(section, form, [data-window-chrome]) :is(${LINES.map(([l]) => button(l)).join(", ")})`;
+    // Starting with [aria-label] lets the browser skip everything without one, which is nearly the whole page
+    const button = (labels: string) => `[aria-label]:is(button, [role="button"], [role="switch"]):is(${labels.split("|").map(l => `[aria-label="${l}"]`).join(", ")})`;
+    const every = `#app-mount :is(section, form, [data-window-chrome]) ${button(LINES.map(([l]) => l).join("|"))}`;
     return `${every} { position: relative; } ${every} > * { opacity: 0 !important; }
 ${every}::after { content: ""; position: absolute; inset: 0; width: 20px; height: 20px; margin: auto; pointer-events: none; background: ${STYLES[pack][3] ?? "currentColor"}; }
 ${LINES.map(([labels, path]) => `#app-mount ${button(labels)}::after { mask: ${drawing(path, pack)} center / contain no-repeat; }`).join("\n")}
 /* A line through it while you're muted or deafened */
-#app-mount :is([aria-label="Unmute"], [aria-label="Undeafen"], [aria-label="Mute"][aria-checked="true"], [aria-label="Deafen"][aria-checked="true"]):is(button, [role="switch"])::before { content: ""; position: absolute; z-index: 1; inset: 0; width: 24px; height: 2.5px; margin: auto; rotate: -45deg; border-radius: 2px; background: #f0505a; pointer-events: none; }`;
+#app-mount [aria-label]:is(button, [role="switch"]):is([aria-label="Unmute"], [aria-label="Undeafen"], [aria-label="Mute"][aria-checked="true"], [aria-label="Deafen"][aria-checked="true"])::before { content: ""; position: absolute; z-index: 1; inset: 0; width: 24px; height: 2.5px; margin: auto; rotate: -45deg; border-radius: 2px; background: #f0505a; pointer-events: none; }`;
 }
 export const ICON_COUNT = LINES.length;

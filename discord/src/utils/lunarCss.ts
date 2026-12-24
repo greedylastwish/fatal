@@ -160,6 +160,10 @@ function selector(text: string) {
 export function tighten(css: string): string {
     let out = "", i = 0;
     while (i < css.length) {
+        if (/\s/.test(css[i])) {
+            i++;
+            continue;
+        }
         if (css.startsWith("/*", i)) {
             i = css.indexOf("*/", i) + 2;
             if (i < 2) break;
@@ -171,6 +175,8 @@ export function tighten(css: string): string {
             const c = css[j];
             if (c === "\\") j++;
             else if (quote) { if (c === quote) quote = ""; }
+            // An apostrophe in a comment isn't a quote. Reading it as one left everything after it as it was
+            else if (c === "/" && css[j + 1] === "*") j = (css.indexOf("*/", j) + 1 || css.length);
             else if (c === '"' || c === "'") quote = c;
             else if (c === "(") depth++;
             else if (c === ")") depth--;

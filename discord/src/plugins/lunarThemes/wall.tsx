@@ -151,7 +151,7 @@ const readyThumbs = () => ready ??= Native.listThumbs().then(names => {
 }).catch(() => { });
 async function readWanted() {
     asking = undefined;
-    const ids = [...wanted].slice(0, 100);
+    const ids = [...wanted].slice(0, 24);
     const got = await Native.readThumbs(ids.map(id => id.slice(5))).catch(() => []);
     ids.forEach((id, i) => {
         wanted.delete(id);

@@ -13,4 +13,4 @@
 .lunar-corners { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; contain: strict; opacity: var(--lunar-corner-alpha, 0.45); }
 .lunar-corners i { position: absolute; width: var(--lunar-corner-size, 140px); aspect-ratio: 1; background: linear-gradient(135deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); mask: var(--lunar-corner-art) center / contain no-repeat; }
 .lunar-corners [data-at="tl"] { top: 54px; left: 6px; } .lunar-corners [data-at="tr"] { top: 54px; right: 6px; scale: -1 1; } .lunar-corners [data-at="bl"] { bottom: 84px; left: 6px; scale: 1 -1; } .lunar-corners [data-at="br"] { bottom: 84px; right: 6px; scale: -1 -1; }
-[data-lunar~="settings-open"] body > .lunar-decor { display: none; }
+[data-lunar-now~="settings-open"] body > .lunar-decor { display: none; }

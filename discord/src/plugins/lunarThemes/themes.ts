@@ -1473,17 +1473,23 @@ export function linkOf(picture: string) {
     const pin = PINS.get(picture);
     return LINKS.get(picture) ?? (pin === "-" ? "built-in" : pin && `https://www.pinterest.com/pin/${pin}/`);
 }
+/** Where the pictures are, and the page to name as the source */
+const SITES: Record<string, [(at: string) => string, string]> = {
+    w: [at => `https://w.wallhaven.cc/full/${at.slice(0, 2)}/wallhaven-${at}`, "wallhaven.cc/w/"],
+    p: [at => `https://i.pinimg.com/originals/${at}`, "Pinterest"],
+    z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"]
+};
 const FACES: Record<string, string | undefined> = { R: ROUND, M: MONO, G: SERIF, B: BOOK, P: ENGRAVED, I: NARROW, H: HUMANIST, T: CLASSIC };
 const hexes = (s: string) => s.split(" ").map(x => `#${x}`);
 for (const row of MORE.trim().split("\n")) {
     if (!row) continue;
     const [id, name, series, , , group, motifs, accent, surface, words, look, link] = row.split("|");
     const [layout, select, font, scene, move, intro, light] = look.split(" "), [text, muted] = hexes(words), kinds = motifs.split(" ");
-    const w = link.startsWith("w:") ? link.slice(2) : "";
-    LINKS.set(id, w ? `https://w.wallhaven.cc/full/${w.slice(0, 2)}/wallhaven-${w}` : `https://i.pinimg.com/originals/${link.slice(2)}`);
+    const at = link.slice(2), number = at.split(".")[0], from = SITES[link[0]];
+    LINKS.set(id, from[0](at));
     THEMES.push({
         id, name: series ? `${name} — ${series}` : name, mark: kinds[0], group: group as Group,
-        blurb: `${series ? `From ${series}.` : "A real photo."} The picture is fetched the first time you use it${w ? `, from wallhaven.cc/w/${w.split(".")[0]}` : ", from Pinterest"}.`,
+        blurb: `${series ? `From ${series}.` : "A real photo."} The picture is fetched the first time you use it, from ${from[1]}${number.includes("/") ? "" : number}.`,
         accent: hexes(accent) as Theme["accent"], surface: hexes(surface) as Theme["surface"], text, muted,
         layout: layout as Theme["layout"], select: select as Theme["select"], trim: "none", pattern: "plain", scene: scene as Scene, edge: "run",
         drift: [[...kinds].reverse(), move as Theme["drift"][1]], intro: intro as Theme["intro"], font: FACES[font], picture: id, ...light ? { light: true } : {}

@@ -9,6 +9,7 @@ import { isPluginEnabled } from "@api/PluginManager";
 import { definePluginSettings, Settings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Paragraph } from "@components/Paragraph";
+import { dropCss, setCss } from "@utils/lunarCss";
 import { hasFlag, setFlag } from "@utils/lunarRoot";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
@@ -308,9 +309,8 @@ export default definePlugin({
 
     start() {
         style = document.createElement("style");
-        style.textContent = `
-            [data-lunar~="flat"] * { backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; }
-        `;
+        // Left out completely while that setting is off, as it goes for every element there is
+        setCss(style, '[data-lunar~="flat"] * { backdrop-filter: none !important; box-shadow: none !important; text-shadow: none !important; }');
         document.head.append(style);
 
         document.addEventListener("visibilitychange", onVisibility);
@@ -355,6 +355,7 @@ export default definePlugin({
         paused = [];
         setFlag("flat", false);
         setFlag("soft", false);
+        if (style) dropCss(style);
         style?.remove();
         Native.setThrottling(false);
     }

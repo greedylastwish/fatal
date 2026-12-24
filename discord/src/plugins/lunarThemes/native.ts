@@ -4,7 +4,7 @@
  */
 
 import { DATA_DIR } from "@main/utils/constants";
-import { IpcMainInvokeEvent, net, shell } from "electron";
+import { IpcMainInvokeEvent, nativeImage, net, shell } from "electron";
 import { mkdirSync } from "fs";
 import { FileHandle, mkdir, open, readdir, readFile, rename, stat, writeFile } from "fs/promises";
 import { basename, extname, join } from "path";
@@ -102,8 +102,17 @@ export async function themePicture(_: IpcMainInvokeEvent, name: string, link: st
         const [data] = await readThumbs(_, [`${name}.full`]);
         return data ? { type: "image/webp", data } : null;
     }
-    const got = await fetchPicture(_, link, name);
-    return "error" in got ? null : { type: got.type, data: got.data };
+    const got = await fetchPicture(_, link);
+    if ("error" in got) return null;
+    let { type, data } = got;
+    // Some are 6000 pixels wide or more. No screen here needs that, and it would hold over 100 MB of memory while it's up
+    if (type === "image/jpeg" || type === "image/png") {
+        const picture = nativeImage.createFromBuffer(Buffer.from(data)), { width, height } = picture.getSize();
+        if (width > 2880) [type, data] = ["image/jpeg", new Uint8Array(picture.resize({ width: 2560, height: Math.round(2560 * height / width), quality: "best" }).toJPEG(92))];
+    }
+    const ext = Object.keys(TYPES).find(e => TYPES[e] === type);
+    if (ext) await mkdir(folder, { recursive: true }).then(() => writeFile(join(folder, name + ext), data)).catch(() => { });
+    return { type, data };
 }
 
 /** Pictures in the backgrounds folder, and links from its links.txt with one "name link" on each line */

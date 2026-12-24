@@ -252,24 +252,27 @@ html[data-lunar~="ui-home"]:not(#_):not(#_) [data-list-item-id="guildsnav___home
 /* ---------- Discord's settings, over your background instead of over the chat ---------- */
 [data-settings-sidebar-item] { animation: lunar-settings-seen 1ms; }
 @keyframes lunar-settings-seen { from { outline-color: transparent; } }
-[data-lunar~="settings-open"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], nav[class*="guilds_"], section[class*="panels_"]), [data-lunar~="settings-open"] :is(.lunar-pet, .lunar-frame) { visibility: hidden !important; }
-[data-lunar~="settings-open"] [data-lunar-settings] .lunar-frame { visibility: visible !important; }
-[data-lunar~="settings-open"] [class*="backdrop_"] { background: transparent !important; backdrop-filter: none !important; }
-html[data-lunar~="settings-open"]:not(#_) [data-lunar-settings], html[data-lunar~="settings-open"]:not(#_) [data-lunar-settings] :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight, .custom-theme-background):not(.custom-user-profile-theme) {
+/* This has a marker of its own (data-lunar-now), and these fade the big parts instead of hiding them: "hidden" is passed on to
+   every single thing inside, which made opening settings stutter */
+[data-lunar-now~="settings-open"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], nav[class*="guilds_"], section[class*="panels_"]) { opacity: 0 !important; transition: none !important; }
+[data-lunar-now~="settings-open"] :is(.lunar-pet, .lunar-frame) { visibility: hidden !important; }
+[data-lunar-now~="settings-open"] [data-lunar-settings] .lunar-frame { visibility: visible !important; }
+[data-lunar-now~="settings-open"] [class*="backdrop_"] { background: transparent !important; backdrop-filter: none !important; }
+html:not(._):not(#_) [data-lunar-settings], html:not(._):not(#_) [data-lunar-settings] :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight, .custom-theme-background):not(.custom-user-profile-theme) {
     --t-line: color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent); --t-box: color-mix(in srgb, var(--t-back) 40%, transparent);
     --background-base-lowest: transparent !important; --background-base-lower: transparent !important; --background-base-low: transparent !important; --background-surface-high: transparent !important; --modal-background: transparent !important; --modal-footer-background: var(--t-box) !important;
     --background-gradient-lowest: transparent !important; --background-gradient-lower: transparent !important; --background-gradient-low: transparent !important; --background-gradient-higher: transparent !important; --background-gradient-highest: transparent !important;
     --card-background-default: var(--t-box) !important; --input-background-default: var(--t-box) !important; --background-surface-higher: var(--t-box) !important; --background-surface-highest: var(--t-box) !important;
     --border-subtle: var(--t-line) !important; --border-muted: var(--t-line) !important; --border-normal: var(--t-line) !important; --text-muted: var(--t-quiet, color-mix(in srgb, var(--t-text) 80%, var(--t-muted))) !important; --interactive-text-default: var(--t-text) !important;
 }
-[data-lunar~="settings-open"] [data-lunar-settings] { background: color-mix(in srgb, var(--t-back) 62%, transparent) !important; border-radius: 18px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent) !important; }
+html:not(._) [data-lunar-settings] { background: color-mix(in srgb, var(--t-back) 62%, transparent) !important; border-radius: 18px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent) !important; }
 /* While settings are open: the chat behind them isn't drawn at all, and nothing behind them moves */
-[data-lunar~="settings-open"] [class*="page_"][data-collapsed] { content-visibility: hidden; }
-[data-lunar~="settings-open"] .lunar-sky { display: none; } [data-lunar~="settings-open"] .lunar-wall, [data-lunar~="settings-open"] .lunar-wall * { animation-play-state: paused !important; }
+[data-lunar-now~="settings-open"] [class*="page_"][data-collapsed] { content-visibility: hidden; }
+[data-lunar-now~="settings-open"] .lunar-sky { display: none; } [data-lunar-now~="settings-open"] .lunar-wall, [data-lunar-now~="settings-open"] .lunar-wall div { animation-play-state: paused !important; }
 /* The part that scrolls gets a layer of its own, so moving it doesn't draw everything again (index.tsx finds it) */
 [data-lunar-scroller] { will-change: transform; }
 [data-lunar-scrolling] :is(.lunar-frame i, [id^="message-content-"]) { animation-play-state: paused !important; }
-[data-lunar~="settings-open"] [data-lunar-settings] > * { background-color: transparent !important; }
+html:not(._) [data-lunar-settings] > * { background-color: transparent !important; }
 
 /* ---------- Gallery ---------- */
 .lunar-theme-head { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; color: var(--text-default); }

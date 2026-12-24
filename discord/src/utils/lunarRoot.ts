@@ -17,24 +17,35 @@ let style: HTMLStyleElement | undefined;
 let observer: MutationObserver | undefined;
 let waiting = false;
 
+/**
+ * Things that come and go while you use Discord. They're kept apart from the choices: most of Fatal's rules depend on
+ * data-lunar, so changing it makes the browser work out the whole page again, and these would do that all the time
+ */
+const MOMENTS = new Set(["settings-open", "fatal-open", "peeking"]);
+const now = new Set<string>();
+
 function writeFlags() {
     const root = document.documentElement;
-    const value = [...flags].join(" ");
-    if ((root.getAttribute("data-lunar") ?? "") !== value) root.setAttribute("data-lunar", value);
-}
-
-/** Turns CSS under [data-lunar~="name"] on or off */
-export function setFlag(name: string, on: boolean) {
-    on ? flags.add(name) : flags.delete(name);
-    writeFlags();
-    setCssFlags(flags);
-    if (!observer) {
-        observer = new MutationObserver(writeFlags);
-        observer.observe(document.documentElement, { attributeFilter: ["data-lunar"] });
+    for (const [name, set] of [["data-lunar", flags], ["data-lunar-now", now]] as const) {
+        const value = [...set].join(" ");
+        if ((root.getAttribute(name) ?? "") !== value) root.setAttribute(name, value);
     }
 }
 
-export const hasFlag = (name: string) => flags.has(name);
+/** Turns CSS under [data-lunar~="name"] on or off, or [data-lunar-now~="name"] for a passing moment */
+export function setFlag(name: string, on: boolean) {
+    const moment = MOMENTS.has(name), set = moment ? now : flags;
+    if (set.has(name) === on && observer) return;
+    on ? set.add(name) : set.delete(name);
+    writeFlags();
+    if (!moment) setCssFlags(flags);
+    if (!observer) {
+        observer = new MutationObserver(writeFlags);
+        observer.observe(document.documentElement, { attributeFilter: ["data-lunar", "data-lunar-now"] });
+    }
+}
+
+export const hasFlag = (name: string) => flags.has(name) || now.has(name);
 
 let plain = false;
 const plainers = new Set<(on: boolean) => void>();
