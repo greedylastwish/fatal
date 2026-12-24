@@ -10,11 +10,13 @@ import { definePluginSettings, Settings } from "@api/Settings";
 import { Button } from "@components/Button";
 import { Paragraph } from "@components/Paragraph";
 import { dropCss, setCss } from "@utils/lunarCss";
-import { hasFlag, setFlag } from "@utils/lunarRoot";
+import { hasFlag, onFlag, setFlag } from "@utils/lunarRoot";
 import { Logger } from "@utils/Logger";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { findLazy } from "@webpack";
 import { SelectedChannelStore, SettingsRouter, showToast, useEffect, useState } from "@webpack/common";
+
+import { settingsAsked, settingsShown, warmUp } from "./warm";
 
 const Native = VencordNative.pluginHelpers.LunarBoost as PluginNative<typeof import("./native")>;
 const logger = new Logger("LunarBoost", "#818cf8");
@@ -129,6 +131,10 @@ function blame(what: string, ms: number) {
 }
 function onSlowFrames(list: PerformanceObserverEntryList) {
     for (const f of list.getEntries() as any[]) {
+        if (pressed && f.startTime - pressed < 3000 && f.startTime + f.duration > pressed && opening.length < 24) opening.push({
+            at: Math.round(f.startTime - pressed), ms: Math.round(f.duration), styles: Math.round(f.startTime + f.duration - (f.styleAndLayoutStart || f.startTime + f.duration)),
+            code: (f.scripts ?? []).map((s: any) => `${Math.round(s.duration)}(${Math.round(s.forcedStyleAndLayoutDuration)}) ${String(s.invoker).replace(/#[^.\s]*/g, "").split("/").pop()!.slice(0, 30)}`).join(", ")
+        });
         const where = hasFlag("settings-open") ? "settings" : "chat";
         if (f.styleAndLayoutStart) blame(`${where}: styles and layout`, f.startTime + f.duration - f.styleAndLayoutStart);
         if (f.renderStart && f.styleAndLayoutStart) blame(`${where}: before drawing`, f.styleAndLayoutStart - f.renderStart);
@@ -139,6 +145,26 @@ function onSlowFrames(list: PerformanceObserverEntryList) {
         }
     }
 }
+/** What happened in the three seconds after the press that opened settings */
+let pressed = 0;
+let opening: { at: number; ms: number; styles: number; code: string; }[] = [];
+const openings: (typeof opening)[] = [];
+let looked: Record<string, unknown> = {}, looking = false;
+async function lookAt(what: string) {
+    if (looking || looked[what]) return;
+    looking = true;
+    const found = await Native.layers().catch(() => null);
+    if (found) looked = { ...looked, [what]: found };
+    looking = false;
+}
+const onPress = () => {
+    if (hasFlag("settings-open")) return;
+    pressed = performance.now();
+    opening = [];
+    settingsAsked();
+};
+let stopWatching: (() => void) | undefined;
+
 let speedTimer: ReturnType<typeof setInterval> | undefined;
 let graphicsOn = true;
 const samples: { time: string; fps: number; worstFrame: number; slow: typeof slow; animations: number; elements: number; }[] = [];
@@ -159,7 +185,7 @@ function measure() {
         });
         slow = { times: 0, total: 0, worst: 0 };
         if (samples.length > 40) samples.shift();
-        Native.writeReport({ theme: Settings.plugins.LunarThemes?.theme, size: `${innerWidth}x${innerHeight}@${devicePixelRatio}`, transparent: Settings.transparent, memory, samples, causes: Object.fromEntries([...causes].sort((a, b) => b[1].total - a[1].total).slice(0, 25)) });
+        Native.writeReport({ theme: Settings.plugins.LunarThemes?.theme, size: `${innerWidth}x${innerHeight}@${devicePixelRatio}`, transparent: Settings.transparent, memory, openings, graphicsUse: looked, samples, causes: Object.fromEntries([...causes].sort((a, b) => b[1].total - a[1].total).slice(0, 25)) });
     };
     requestAnimationFrame(step);
 }
@@ -278,11 +304,14 @@ function free() {
  */
 const BUSY = 1000;
 let touched = 0, tidied = 0, tidyTimer: ReturnType<typeof setInterval> | undefined, startedAt = 0;
+const onKey = (e: KeyboardEvent) => { if (e.key === "," && (e.ctrlKey || e.metaKey)) onPress(); };
+let warmTimer: ReturnType<typeof setTimeout> | undefined;
 const onTouch = () => { touched = performance.now(); };
 const TOUCHES = ["pointermove", "pointerdown", "keydown", "wheel"] as const;
 let memory: { time: string; before: number; after: number; parts: Record<string, number>; }[] = [];
 async function tidy() {
     const now = performance.now();
+    if (now - startedAt > 90_000 && now - touched > 4000 && !document.hidden) void lookAt(hasFlag("fatal-open") ? "fatal" : hasFlag("settings-open") ? "settings" : "chat");
     if (!settings.store.freeMemory || document.hidden || now - touched < 8000 || SelectedChannelStore.getVoiceChannelId()) return;
     const fresh = now - startedAt < 180_000;
     if (tidied && now - tidied < (fresh ? 60_000 : 300_000)) return;
@@ -357,6 +386,15 @@ export default definePlugin({
         } catch { /* Not every version has it */ }
         speedTimer = setInterval(measure, 60_000);
         startedAt = performance.now();
+        window.addEventListener("pointerdown", onPress, { capture: true, passive: true });
+        window.addEventListener("keydown", onKey, { capture: true, passive: true });
+        stopWatching = onFlag((name, on) => {
+            if (name !== "settings-open" || !on || hasFlag("fatal-open")) return;
+            settingsShown();
+            const mine = opening;
+            setTimeout(() => { if (mine.length && openings.length < 6) openings.push(mine); }, 3200);
+        });
+        warmTimer = setTimeout(() => void warmUp(() => performance.now() - touched > 1500).catch(() => { }), 20_000);
         for (const t of TOUCHES) window.addEventListener(t, onTouch, { capture: true, passive: true });
         tidyTimer = setInterval(() => void tidy().catch(() => { }), 10_000);
         Native.graphics().then(g => {
@@ -372,6 +410,10 @@ export default definePlugin({
         causeWatcher?.disconnect();
         clearInterval(speedTimer);
         clearInterval(tidyTimer);
+        clearTimeout(warmTimer);
+        stopWatching?.();
+        window.removeEventListener("pointerdown", onPress, true);
+        window.removeEventListener("keydown", onKey, true);
         for (const t of TOUCHES) window.removeEventListener(t, onTouch, true);
         clearInterval(awayTimer);
         awayTimer = undefined;

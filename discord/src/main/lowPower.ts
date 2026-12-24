@@ -39,6 +39,10 @@ export function setUpLowPower() {
 
     if (off.length) commandLine.appendSwitch("disable-features", commandLine.getSwitchValue("disable-features"));
 
+    // How much the page may keep on the graphics card. Chromium allows half a gigabyte or more, and fills it with parts of
+    // the page you scrolled past. This is still about twenty times the window
+    if (enabled && boost?.lowMemory !== false && !commandLine.hasSwitch("force-gpu-mem-available-mb")) commandLine.appendSwitch("force-gpu-mem-available-mb", "192");
+
     if (enabled && boost?.smallHeap === true) {
         // Makes the JavaScript engine favour a small heap over raw speed
         const flags = commandLine.getSwitchValue("js-flags");

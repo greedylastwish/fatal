@@ -164,8 +164,21 @@ const colors = () => {
     return own ? [own[0], own[1] ?? own[0]] : accents();
 };
 
+let restTimer: ReturnType<typeof setTimeout> | undefined;
 function fit() {
-    if (canvas) [canvas.width, canvas.height] = [innerWidth, innerHeight];
+    if (canvas && canvas.width) [canvas.width, canvas.height] = [innerWidth, innerHeight];
+}
+/** A canvas as big as the window sits in the graphics card's memory even when it's empty. So it's only there while it's used */
+function rest() {
+    if (!canvas || drawing) return;
+    canvas.style.display = "none";
+    canvas.width = canvas.height = 0;
+}
+function wake() {
+    clearTimeout(restTimer);
+    if (!canvas || canvas.width) return;
+    [canvas.width, canvas.height] = [innerWidth, innerHeight];
+    canvas.style.display = "";
 }
 
 function drawBits(ctx: Ctx, now: number, k: Kind) {
@@ -220,6 +233,7 @@ function draw() {
     // Stops completely when there's nothing left, so an idle cursor costs nothing
     drawing = !!dirty;
     if (drawing) requestAnimationFrame(draw);
+    else restTimer = setTimeout(rest, 2500);
 }
 /** Runs one trail along a figure on a small canvas, with the same drawing code as the real one. Gives back a way to stop it */
 export function previewTrail(target: HTMLCanvasElement, shape: string, moving: boolean) {
@@ -284,6 +298,7 @@ function onMove(e: PointerEvent) {
     if (bits.length > 180) bits.shift();
     if (!drawing) {
         drawing = true;
+        wake();
         requestAnimationFrame(draw);
     }
 }
@@ -300,12 +315,13 @@ export default definePlugin({
         canvas = document.createElement("canvas");
         canvas.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:9998";
         document.body.append(canvas);
-        fit();
+        rest();
         window.addEventListener("resize", fit);
         document.addEventListener("pointermove", onMove, { passive: true });
     },
 
     stop() {
+        clearTimeout(restTimer);
         window.removeEventListener("resize", fit);
         document.removeEventListener("pointermove", onMove);
         canvas?.remove();

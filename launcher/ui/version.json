@@ -1,9 +1,8 @@
 {
-  "version": "12.5.0",
+  "version": "12.5.1",
   "notes": [
-    "Over 4,000 new backgrounds. Most anime now have at least 10, with character names where they're known.",
-    "About 800 real photos of skies, shooting stars, comets, star trails, auroras, oceans, forests and cities.",
-    "New pictures download the first time you use the theme, so they don't fill up your PC.",
-    "The long list of themes is only loaded while you're browsing it, so it doesn't use memory the rest of the time."
+    "Opening Discord's settings: Fatal now gets the settings ready in the background while you aren't doing anything. It learns what's needed the first time you open them after an update, so from the next start on, even the first opening is quick.",
+    "Fatal's look is in place the moment settings appear, instead of being added right after.",
+    "Less graphics memory: Discord may keep less of the page on the graphics card, and the cursor trail only takes up memory while it moves."
   ]
 }

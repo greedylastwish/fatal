@@ -22,6 +22,7 @@ import { giveFinder } from "@components/lunar/window";
 import { BackupAndRestoreTab, PluginsTab, ThemesTab, VencordTab } from "@components/settings/tabs";
 import { Devs } from "@utils/constants";
 import { hasButton } from "@utils/lunarDock";
+import { settingsComing } from "@utils/lunarSettings";
 import definePlugin, { IconProps, OptionType } from "@utils/types";
 import { waitFor } from "@webpack";
 import { React } from "@webpack/common";
@@ -140,6 +141,7 @@ export default definePlugin({
     /** Fatal has a window of its own, so Discord's settings stay Discord's. Only if its button couldn't be put in the server list does it show up here */
     buildLayout(originalLayoutBuilder: SettingsLayoutBuilder) {
         const layout = originalLayoutBuilder.buildLayout();
+        if (originalLayoutBuilder.key === "$Root") settingsComing();
         if (originalLayoutBuilder.key !== "$Root" || !Array.isArray(layout) || hasButton() || layout.some(s => s?.key === "vencord_section")) return layout;
         layout.splice(2, 0, { key: "vencord_section", type: LayoutTypes.SECTION, useTitle: () => "Fatal", buildLayout: () => this.entries().map(this.buildEntry) });
         return layout;

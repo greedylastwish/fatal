@@ -40,6 +40,45 @@ export function getUsage() {
     };
 }
 
+/**
+ * What's drawn as a picture of its own on the graphics card, and roughly how big each one is. Only the names of styles are
+ * kept, never any text, picture or address
+ */
+export async function layers({ sender }: IpcMainInvokeEvent) {
+    const { debugger: dbg } = sender;
+    if (dbg.isAttached()) return null;
+    let list: any[] = [];
+    const heard = (_: unknown, method: string, params: any) => { if (method === "LayerTree.layerTreeDidChange" && params?.layers) list = params.layers; };
+    try {
+        dbg.attach("1.3");
+        dbg.on("message", heard);
+        await dbg.sendCommand("DOM.enable");
+        await dbg.sendCommand("LayerTree.enable");
+        await new Promise(r => setTimeout(r, 1200));
+        const out: Record<string, { count: number; mb: number; size: string; why: string; }> = {};
+        for (const l of list.filter(l => l.drawsContent).slice(0, 260)) {
+            let name = "page", why = "";
+            try {
+                const { node } = await dbg.sendCommand("DOM.describeNode", { backendNodeId: l.backendNodeId });
+                const at = (node.attributes ?? []).indexOf("class");
+                name = `${node.nodeName.toLowerCase()}.${(at < 0 ? "" : node.attributes[at + 1]).split(/\s+/).filter((c: string) => /^[a-z][\w-]*$/i.test(c)).map((c: string) => c.replace(/_[\w-]{4,}$/, "")).slice(0, 2).join(".")}`;
+                why = (await dbg.sendCommand("LayerTree.compositingReasons", { layerId: l.layerId })).compositingReasonIds?.slice(0, 2).join("+") ?? "";
+            } catch { /* It's gone already */ }
+            const key = `${name} ${why}`, mb = l.width * l.height * 4 / 1e6, had = out[key] ??= { count: 0, mb: 0, size: `${Math.round(l.width)}x${Math.round(l.height)}`, why };
+            had.count++;
+            had.mb = Math.round((had.mb + mb) * 10) / 10;
+        }
+        return { total: Math.round(Object.values(out).reduce((a, b) => a + b.mb, 0)), layers: list.length, biggest: Object.fromEntries(Object.entries(out).sort((a, b) => b[1].mb - a[1].mb).slice(0, 30).map(([k, v]) => [k, `${v.count}x ${v.size} ${v.mb} MB`])) };
+    } catch {
+        return null;
+    } finally {
+        dbg.off("message", heard);
+        await dbg.sendCommand("LayerTree.disable").catch(() => { });
+        await dbg.sendCommand("DOM.disable").catch(() => { });
+        if (dbg.isAttached()) dbg.detach();
+    }
+}
+
 /** Collects unused memory now, instead of whenever Chromium gets around to it */
 export async function freeMemory({ sender }: IpcMainInvokeEvent) {
     const { debugger: dbg } = sender;

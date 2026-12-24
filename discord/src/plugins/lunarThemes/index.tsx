@@ -22,6 +22,7 @@ import { addPanel, removePanel } from "@utils/lunarDock";
 import { motifName, MOTIFS, motifUrl } from "@utils/lunarMotifs";
 import { contrast } from "@utils/lunarColor";
 import { setFlag, setVar, isPlain, setPlain } from "@utils/lunarRoot";
+import { onSettingsComing } from "@utils/lunarSettings";
 import { removeFromArray } from "@utils/misc";
 import definePlugin, { IconComponent, OptionType, StartAt } from "@utils/types";
 import { useEffect, useReducer, useRef } from "@webpack/common";
@@ -198,21 +199,34 @@ function onWheel({ target }: Event) {
         if (el.scrollHeight > el.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(el).overflowY)) return void el.toggleAttribute("data-lunar-scroller", true);
     }
 }
-function onSettings(e: AnimationEvent) {
-    if (e.animationName !== "lunar-settings-seen") return;
+const onSettings = (e: AnimationEvent) => { if (e.animationName === "lunar-settings-seen") settingsSeen(e.target as HTMLElement); };
+/** Told while the page is being put together, so it's all in place before anything is drawn. Later would mean working the page out twice */
+onSettingsComing(() => {
+    if (!watchingSettings) return;
+    let tries = 0;
+    const look = () => {
+        const item = document.querySelector<HTMLElement>("[data-settings-sidebar-item]");
+        if (item) settingsSeen(item);
+        else if (++tries < 4) requestAnimationFrame(look);
+    };
+    requestAnimationFrame(look);
+});
+let watchingSettings = false;
+let boxName = "";
+function settingsSeen(item: HTMLElement) {
     if (settingsTimer) {
         if (document.querySelector("[data-lunar-settings]")) return;
         closeSettings();
     }
-    const item = e.target as HTMLElement;
     // The biggest box around the menu that still isn't the whole app
-    let box: HTMLElement | undefined = item.closest<HTMLElement>('[role="dialog"]') ?? undefined;
+    let box: HTMLElement | undefined = item.closest<HTMLElement>('[role="dialog"]') ?? (boxName ? item.closest<HTMLElement>(`.${CSS.escape(boxName)}`) : null) ?? undefined;
     if (!box) for (let el = item.parentElement; el && el.id !== "app-mount" && el !== document.body; el = el.parentElement)
         if (el.offsetWidth > innerWidth * 0.4 && el.offsetHeight > innerHeight * 0.5) {
             box = el;
             break;
         }
     if (!box) return;
+    boxName = [...box.classList].find(c => c.includes("_")) ?? "";
     box.dataset.lunarSettings = "";
     setFlag("settings-open", true);
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
@@ -220,6 +234,7 @@ function onSettings(e: AnimationEvent) {
     settingsTimer = setInterval(() => { if (!item.isConnected && !document.querySelector("[data-settings-sidebar-item]")) closeSettings(); }, 150);
 }
 function settingsWindow(on: boolean) {
+    watchingSettings = on;
     document.removeEventListener("animationstart", onSettings, true);
     if (on) document.addEventListener("animationstart", onSettings, true);
     else closeSettings();
