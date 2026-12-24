@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { MORE } from "./more.data";
 import { TAGGED } from "./tags.data";
 import type { Theme } from "./themes";
 
@@ -12,6 +13,12 @@ const facts = new Map<string, Facts>(TAGGED.trim().split("\n").map(row => {
     const [id, type, series, genre, colors, motion, tone, words] = row.split("|");
     return [id, { type, series, genre, colors: colors.split(" "), motion, tone, words: words.split(" ").filter(Boolean).map(w => w.replace(/-/g, " ")) }];
 }));
+
+for (const row of MORE.trim().split("\n")) {
+    if (!row) continue;
+    const [id, , series, kind, colors, , , , , , look] = row.split("|"), [type, genre, words = ""] = kind.split(";");
+    facts.set(id, { type, series, genre, colors: colors.split(" "), motion: "still", tone: look.endsWith(" 1") ? "light" : "dark", words: words.split(",").filter(Boolean) });
+}
 
 export const DOT: Record<string, string> = {
     red: "#e5323f", orange: "#f28a33", yellow: "#f2cf46", green: "#4cab5f", teal: "#2fb5b0", blue: "#4a86ee", purple: "#9561e2", pink: "#f285b5", brown: "#8a5d3c", black: "#0c0c0f", gray: "#8b8e98", white: "#f7f7f9"

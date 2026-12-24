@@ -11,7 +11,7 @@ import { chooseFile } from "@utils/web";
 import { showToast, useEffect, useReducer, useState } from "@webpack/common";
 
 import { enhance, type Playing } from "./enhance";
-import { BLURRY, byId, OWN, type Theme } from "./themes";
+import { BLURRY, byId, linkOf, OWN, type Theme } from "./themes";
 
 const Native = VencordNative.pluginHelpers.LunarThemes as PluginNative<typeof import("./native")>;
 
@@ -36,7 +36,7 @@ export interface WallSettings { backdrop: string; wall: string; walls: Record<st
 
 // ---------- Your own pictures and videos, kept in Discord's local storage on this PC ----------
 /** Your own are kept whole. The ones from the backgrounds folder only say where they are, and open when a theme uses them */
-interface Saved { id: string; name: string; type: string; file?: Blob; source?: string; }
+interface Saved { id: string; name: string; type: string; file?: Blob; source?: string; link?: string; }
 
 const LIMIT = 200;
 const files = DataStore.createStore("LunarWalls", "files");
@@ -109,8 +109,9 @@ async function open(s: Saved) {
         return { file: s.file, url };
     }
     if (opened?.id === s.id) return opened;
-    const got = await Native.readBackground(s.source!).catch(() => null);
+    const got = await (s.link ? Native.themePicture(s.name, s.link) : Native.readBackground(s.source!)).catch(() => null);
     if (!got) return;
+    s.type = got.type;
     const file = new Blob([got.data as BlobPart], { type: s.type }), before = opened;
     opened = { id: s.id, file, url: URL.createObjectURL(file) };
     if (before) setTimeout(() => URL.revokeObjectURL(before.url), 4000);
@@ -123,25 +124,50 @@ export const pictureOf = (theme: string, store: WallSettings) => {
     // Pictures that came with a theme belong to that theme only
     const own = (id?: string) => id && !id.startsWith("file:") ? saved?.find(s => s.id === id) : undefined;
     const { picture } = byId(theme);
-    return own(store.walls?.[theme]) ?? (picture ? saved?.find(s => s.id === `file:${picture}`) : undefined) ?? own(store.wall);
+    return own(store.walls?.[theme]) ?? (picture ? saved?.find(s => s.id === `file:${picture}`) ?? online(picture) : undefined) ?? own(store.wall);
 };
-/** Small copies for the previews. The ones for Fatal's own themes come ready-made in one file, and each is only opened when it's shown */
+/** Backgrounds that are fetched when they're first used */
+const known = new Map<string, Saved>();
+function online(name: string) {
+    const link = linkOf(name);
+    if (!link) return;
+    let s = known.get(name);
+    if (!s) known.set(name, s = { id: `file:${name}`, name, type: "image/jpeg", link });
+    return s;
+}
+/** Small copies for the previews. The ones for Fatal's own themes come ready-made in one file, and are read a screenful at a time */
 const thumbs = new Map<string, string | null>();
-const packed = new Map<string, Blob>();
+const packed = new Set<string>();
+const wanted = new Set<string>();
 const MOST = 160;
 let ready: Promise<void> | undefined;
-const readyThumbs = () => ready ??= Native.readThumbs().then(data => {
-    if (!data) return;
-    const bytes = data as Uint8Array, size = new DataView(bytes.buffer, bytes.byteOffset).getUint32(0, true);
-    const list: Record<string, [number, number]> = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + size)));
-    // One Blob, kept outside the page's own memory. Slices of it don't copy anything
-    const all = new Blob([bytes as BlobPart]);
-    for (const [name, [at, length]] of Object.entries(list)) {
-        packed.set(`file:${name}`, all.slice(4 + size + at, 4 + size + at + length, "image/webp"));
+let asking: ReturnType<typeof setTimeout> | undefined;
+const readyThumbs = () => ready ??= Native.listThumbs().then(names => {
+    for (const name of names) {
+        packed.add(`file:${name}`);
         if (thumbs.get(`file:${name}`) === null) thumbs.delete(`file:${name}`);
     }
     listeners.forEach(l => l());
 }).catch(() => { });
+async function readWanted() {
+    asking = undefined;
+    const ids = [...wanted].slice(0, 100);
+    const got = await Native.readThumbs(ids.map(id => id.slice(5))).catch(() => []);
+    ids.forEach((id, i) => {
+        wanted.delete(id);
+        const data = got[i];
+        if (data) thumbs.set(id, URL.createObjectURL(new Blob([data as BlobPart], { type: "image/webp" })));
+        else packed.delete(id);
+    });
+    for (const [old, link] of thumbs) {
+        if (thumbs.size <= MOST) break;
+        if (!packed.has(old) || ids.includes(old)) continue;
+        thumbs.delete(old);
+        if (link) setTimeout(() => URL.revokeObjectURL(link), 8000);
+    }
+    listeners.forEach(l => l());
+    if (wanted.size) asking ??= setTimeout(readWanted);
+}
 /** The address of a preview. The oldest are closed again once there are many */
 function thumb(id: string) {
     const got = thumbs.get(id);
@@ -150,17 +176,10 @@ function thumb(id: string) {
         thumbs.set(id, got);
         return got;
     }
-    const blob = packed.get(id);
-    if (!blob) return got;
-    const url = URL.createObjectURL(blob);
-    thumbs.set(id, url);
-    if (thumbs.size > MOST) for (const [old, link] of thumbs) {
-        if (thumbs.size <= MOST) break;
-        if (!packed.has(old)) continue;
-        thumbs.delete(old);
-        if (link) setTimeout(() => URL.revokeObjectURL(link), 8000);
-    }
-    return url;
+    if (!packed.has(id)) return got;
+    wanted.add(id);
+    asking ??= setTimeout(readWanted, 16);
+    return null;
 }
 const waiting: Saved[] = [];
 let making = false;
@@ -170,7 +189,7 @@ async function makeThumbs() {
     await readyThumbs();
     for (let s: Saved | undefined; s = waiting.shift();) {
         let source: ImageBitmap | HTMLVideoElement | undefined, link = "";
-        if (thumbs.get(s.id) || packed.has(s.id)) continue;
+        if (thumbs.get(s.id) || packed.has(s.id) || s.link) continue;
         try {
             const got = s.file ? { data: s.file } : await Native.readBackground(s.source!);
             if (!got) continue;
@@ -346,6 +365,18 @@ export function tuneWall({ dim, blur }: WallSettings) {
         : { filter: "", inset: "", width: "", height: "" });
 }
 
+/** A blurred preview while the real picture downloads */
+async function standIn(s: Saved, id: number) {
+    const [data] = await Native.readThumbs([s.name]).catch(() => []);
+    if (!data || id !== turn || !wall) return;
+    const art = document.createElement("img"), url = URL.createObjectURL(new Blob([data as BlobPart], { type: "image/webp" }));
+    art.src = url;
+    art.className = "lunar-wall-own";
+    Object.assign(art.style, { objectFit: "cover", filter: "blur(14px)", transform: "scale(1.06)" });
+    wall.replaceChildren(art);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
 /** Draws the background behind everything. Call with no theme to take it away */
 export async function drawWall(theme: Theme | undefined, store: WallSettings) {
     const id = ++turn;
@@ -376,8 +407,11 @@ export async function drawWall(theme: Theme | undefined, store: WallSettings) {
     wall.style.setProperty("--dim", `${store.dim / 100}`);
 
     const chosen = store.backdrop === "own" ? pictureOf(theme.id, store) : undefined;
+    if (chosen?.link && opened?.id !== chosen.id) await standIn(chosen, id);
     const file = chosen && await open(chosen);
     if (id !== turn || !wall) return;
+    // It couldn't be fetched just now. The preview stays up, and the next time you use the theme it tries again
+    if (chosen?.link && !file && wall.querySelector(".lunar-wall-own")) return;
     const own = file && chosen;
     setVar("--lunar-wall-url", own && !isVideo(own) ? `url("${file!.url}")` : null);
     const [a, b, c] = theme.accent;

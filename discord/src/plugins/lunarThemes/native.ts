@@ -6,7 +6,7 @@
 import { DATA_DIR } from "@main/utils/constants";
 import { IpcMainInvokeEvent, net, shell } from "electron";
 import { mkdirSync } from "fs";
-import { mkdir, readdir, readFile, rename, stat, writeFile } from "fs/promises";
+import { FileHandle, mkdir, open, readdir, readFile, rename, stat, writeFile } from "fs/promises";
 import { basename, extname, join } from "path";
 
 const LIMIT = 200e6;
@@ -31,8 +31,25 @@ async function media(url: string) {
     return { type, data, name: new URL(url).pathname.split("/").pop() || "picture" };
 }
 
+/** The same picture is kept in several sizes, largest first. Moving pins are listed as a still .jpg, with the real .gif next to it */
+const sizesOf = (picture: string) => [
+    ...["gif", "png", "jpg", "webp"].map(e => picture.replace(/pinimg\.com\/[^/]+\//, "pinimg.com/originals/").replace(/\.\w+$/, `.${e}`)),
+    ...["1200x", "736x"].map(s => picture.replace(/pinimg\.com\/[^/]+\//, `pinimg.com/${s}/`))
+];
+
 /** Finds the picture or video a pin is about */
 async function fromPin(link: string) {
+    // The public details of a pin are quicker and steadier than its page
+    const id = link.match(/\/pin\/(\d{6,22})/)?.[1];
+    if (id) {
+        const pin = await get(`https://widgets.pinterest.com/v3/pidgets/pins/info/?pin_ids=${id}`).then(r => r.json()).then(j => j?.data?.[0]).catch(() => null);
+        const videos: string[] = Object.values<any>(pin?.videos?.video_list ?? {}).map(v => v?.url).filter(u => /^https:\/\/v\d*\.pinimg\.com\/.+\.mp4$/.test(u ?? ""));
+        const seen = Object.values<any>(pin?.images ?? {}).map(p => p?.url).find(u => /^https:\/\/i\.pinimg\.com\//.test(u ?? ""));
+        for (const url of [...videos, ...seen ? sizesOf(seen) : []]) {
+            const file = await media(url).catch(() => null);
+            if (file) return file;
+        }
+    }
     const page = await get(link);
     check(page.url || link);
     const html: string = (await page.text() as string).replace(/\\u002F/gi, "/").replace(/\\\//g, "/");
@@ -46,13 +63,7 @@ async function fromPin(link: string) {
         const info = await get(`https://www.pinterest.com/oembed.json?url=${encodeURIComponent(page.url || link)}`).then(r => r.json()).catch(() => null);
         if (/^https:\/\/i\.pinimg\.com\//.test(info?.thumbnail_url ?? "")) picture = info.thumbnail_url;
     }
-    // The same picture is kept in several sizes. Start with the largest
-    const sizes = picture ? [
-        // Moving pins are listed as a still .jpg, with the real .gif next to it
-        ...["gif", "png", "jpg"].map(e => picture.replace(/pinimg\.com\/[^/]+\//, "pinimg.com/originals/").replace(/\.\w+$/, `.${e}`)),
-        ...["1200x", "736x"].map(s => picture.replace(/pinimg\.com\/[^/]+\//, `pinimg.com/${s}/`))
-    ] : [];
-    for (const url of [...videos, ...sizes, picture]) {
+    for (const url of [...videos, ...picture ? sizesOf(picture) : [], picture]) {
         const file = url && await media(url).catch(() => null);
         if (file) return file;
     }
@@ -77,6 +88,23 @@ export async function fetchPicture(_: IpcMainInvokeEvent, link: string, name?: s
 
 const FOLDER = join(DATA_DIR, "backgrounds");
 const TYPES: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".mp4": "video/mp4", ".webm": "video/webm" };
+
+/** A theme's background that isn't on this PC yet. It's fetched the first time you use it and kept after that */
+export async function themePicture(_: IpcMainInvokeEvent, name: string, link: string) {
+    if (!/^[a-z\d]{3,40}$/.test(name)) return null;
+    const folder = join(FOLDER, "downloads");
+    for (const [ext, type] of Object.entries(TYPES)) {
+        const data = await readFile(join(folder, name + ext)).catch(() => null);
+        if (data?.length) return { type, data: new Uint8Array(data) };
+    }
+    // Kept in the previews file under its own name, at full size
+    if (link === "built-in") {
+        const [data] = await readThumbs(_, [`${name}.full`]);
+        return data ? { type: "image/webp", data } : null;
+    }
+    const got = await fetchPicture(_, link, name);
+    return "error" in got ? null : { type: got.type, data: got.data };
+}
 
 /** Pictures in the backgrounds folder, and links from its links.txt with one "name link" on each line */
 export async function listBackgrounds(_: IpcMainInvokeEvent): Promise<{ name: string; source: string; }[]> {
@@ -107,9 +135,23 @@ export async function readOpening() {
     return readFile(join(__dirname, "opening.mp4")).catch(() => null);
 }
 
-/** Small previews of every theme's background, all in one file next to Fatal's code */
-export async function readThumbs() {
-    return readFile(join(__dirname, "thumbs.bin")).catch(() => null);
+/** Small previews of every theme's background, all in one file next to Fatal's code: a length, a list of where each one is, then the pictures */
+let previews: Promise<{ file: FileHandle; list: Record<string, [number, number]>; from: number; } | null> | undefined;
+const openPreviews = () => previews ??= (async () => {
+    const file = await open(join(__dirname, "thumbs.bin"));
+    const size = (await file.read(Buffer.alloc(4), 0, 4, 0)).buffer.readUInt32LE();
+    return { file, list: JSON.parse((await file.read(Buffer.alloc(size), 0, size, 4)).buffer.toString()), from: 4 + size };
+})().catch(() => null);
+export const listThumbs = async () => Object.keys((await openPreviews())?.list ?? {}).filter(n => !n.endsWith(".full"));
+/** Only the ones on screen are read, so it costs the same with a hundred themes or five thousand */
+export async function readThumbs(_: IpcMainInvokeEvent, names: string[]) {
+    const all = await openPreviews();
+    if (!all) return [];
+    return Promise.all(names.slice(0, 200).map(async name => {
+        if (!Object.hasOwn(all.list, name)) return null;
+        const [at, length] = all.list[name];
+        return new Uint8Array((await all.file.read(Buffer.alloc(length), 0, length, all.from + at)).buffer);
+    }));
 }
 
 /** Puts backgrounds nobody uses any more in a folder called removed. Nothing is deleted, so you can always take one back */

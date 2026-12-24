@@ -1,7 +1,8 @@
 {
-  "version": "12.4.2",
+  "version": "12.4.3",
   "notes": [
-    "The line above a reply shows its text again. The bubble style was covering it or cutting it in half.",
-    "Bigger text, wider lines, bigger emoji and the shade behind messages no longer cut off replies either."
+    "Theme previews are sharp now, in the launcher and in Discord.",
+    "Themes show their real background for everyone. If a picture isn't on your PC, it downloads the first time you use the theme.",
+    "The launcher's big preview shows the theme's picture even before it has been downloaded."
   ]
 }
