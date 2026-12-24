@@ -434,6 +434,11 @@ export async function drawWall(theme: Theme | undefined, store: WallSettings) {
                 sharp.canvas.style.cssText = art.style.cssText;
                 if (isVideo(own)) art.pause();
                 art.replaceWith(sharp.canvas);
+                // The first copy of the video is let go of, or it keeps its own set of frames in memory
+                if (isVideo(own)) setTimeout(() => {
+                    art.removeAttribute("src");
+                    art.load();
+                }, 1500);
                 if (document.hasFocus()) sharp.resume();
             });
     } else if (store.backdrop === "moving" || store.backdrop === "still" || theme.drawn && ["own", "aurora"].includes(store.backdrop)) {

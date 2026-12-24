@@ -1,9 +1,7 @@
 {
-  "version": "12.4.4",
+  "version": "12.4.5",
   "notes": [
-    "Opening and closing settings is much lighter. Fatal used to rebuild its whole style each time and restyle everything on the page. Now only the settings themselves are touched.",
-    "Switching to another window and back no longer restyles the chat.",
-    "Fixed the icon packs quietly turning off part of Fatal's own speed work.",
-    "Theme previews take less memory, and very large backgrounds are shrunk to fit a screen when they're downloaded."
+    "Fatal now clears leftover memory while you're using Discord: shortly after it starts, and whenever it goes over 1 GB. It waits for a moment when you aren't touching anything, and never does it during a call.",
+    "Smaller video backgrounds no longer keep a second copy of the video in memory."
   ]
 }

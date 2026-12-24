@@ -159,7 +159,7 @@ function measure() {
         });
         slow = { times: 0, total: 0, worst: 0 };
         if (samples.length > 40) samples.shift();
-        Native.writeReport({ theme: Settings.plugins.LunarThemes?.theme, size: `${innerWidth}x${innerHeight}@${devicePixelRatio}`, transparent: Settings.transparent, samples, causes: Object.fromEntries([...causes].sort((a, b) => b[1].total - a[1].total).slice(0, 25)) });
+        Native.writeReport({ theme: Settings.plugins.LunarThemes?.theme, size: `${innerWidth}x${innerHeight}@${devicePixelRatio}`, transparent: Settings.transparent, memory, samples, causes: Object.fromEntries([...causes].sort((a, b) => b[1].total - a[1].total).slice(0, 25)) });
     };
     requestAnimationFrame(step);
 }
@@ -189,7 +189,7 @@ const settings = definePluginSettings({
     },
     freeMemory: {
         type: OptionType.BOOLEAN,
-        description: "Clean up memory when Discord has been hidden for a minute, and every 10 minutes after",
+        description: "Clean up memory in quiet moments: after starting, whenever Discord goes over 1 GB, and while it's hidden. Never during a call",
         default: true
     },
     pauseAnimations: {
@@ -272,6 +272,30 @@ function free() {
     }
 }
 
+/**
+ * Starting up leaves a pile of memory behind that Discord only clears much later, and so does a long evening.
+ * This clears it while you're using Discord too, but only in a moment when you aren't touching anything
+ */
+const BUSY = 1000;
+let touched = 0, tidied = 0, tidyTimer: ReturnType<typeof setInterval> | undefined, startedAt = 0;
+const onTouch = () => { touched = performance.now(); };
+const TOUCHES = ["pointermove", "pointerdown", "keydown", "wheel"] as const;
+let memory: { time: string; before: number; after: number; parts: Record<string, number>; }[] = [];
+async function tidy() {
+    const now = performance.now();
+    if (!settings.store.freeMemory || document.hidden || now - touched < 8000 || SelectedChannelStore.getVoiceChannelId()) return;
+    const fresh = now - startedAt < 180_000;
+    if (tidied && now - tidied < (fresh ? 60_000 : 300_000)) return;
+    const before = await Native.getUsage();
+    if (!fresh && before.mb < BUSY) return;
+    tidied = performance.now();
+    VencordNative.memory.clearCache();
+    await Native.freeMemory().catch(() => { });
+    await new Promise(r => setTimeout(r, 4000));
+    const after = await Native.getUsage();
+    memory = [...memory, { time: new Date().toLocaleTimeString(), before: before.mb, after: after.mb, parts: Object.fromEntries(after.parts.map(p => [p.name, p.mb])) }].slice(-12);
+}
+
 function onVisibility() {
     clearTimeout(hiddenTimer);
     clearInterval(repeatTimer);
@@ -332,6 +356,9 @@ export default definePlugin({
             causeWatcher.observe({ type: "long-animation-frame" } as any);
         } catch { /* Not every version has it */ }
         speedTimer = setInterval(measure, 60_000);
+        startedAt = performance.now();
+        for (const t of TOUCHES) window.addEventListener(t, onTouch, { capture: true, passive: true });
+        tidyTimer = setInterval(() => void tidy().catch(() => { }), 10_000);
         Native.graphics().then(g => {
             graphicsOn = g.on;
             updateClasses();
@@ -344,6 +371,8 @@ export default definePlugin({
         watcher?.disconnect();
         causeWatcher?.disconnect();
         clearInterval(speedTimer);
+        clearInterval(tidyTimer);
+        for (const t of TOUCHES) window.removeEventListener(t, onTouch, true);
         clearInterval(awayTimer);
         awayTimer = undefined;
         document.removeEventListener("visibilitychange", onVisibility);
