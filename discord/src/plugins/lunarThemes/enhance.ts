@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import * as DataStore from "@api/DataStore";
+
 import { MEDIUM, Pass, SMALL } from "./networks";
 
 const VERTEX = `#version 300 es
@@ -184,7 +186,15 @@ class Sharpener {
     }
 }
 
-export interface Playing { canvas: HTMLCanvasElement; still: boolean; pause(): void; resume(): void; stop(): void; }
+export interface Playing { canvas: HTMLCanvasElement | HTMLImageElement; still: boolean; pause(): void; resume(): void; stop(): void; }
+
+const KEPT = "FatalSharpened";
+async function finished(data: Blob): Promise<Playing> {
+    const image = new Image(), url = URL.createObjectURL(data);
+    image.src = url;
+    await image.decode();
+    return { canvas: image, still: true, pause() { }, resume() { }, stop() { URL.revokeObjectURL(url); } };
+}
 
 /** How many times to double a picture so it's sharp on this screen */
 function stepsFor(w: number) {
@@ -281,14 +291,31 @@ export async function enhance(file: Blob, url: string, moving: boolean): Promise
             };
         }
 
+        // The last one is kept, so starting Discord doesn't redraw it every time
+        const need = Math.round(innerWidth * devicePixelRatio), key = `${file.size}-${file.type}-${need}`;
+        const kept = await DataStore.get<{ key: string; data: Blob; }>(KEPT).catch(() => undefined);
+        if (kept?.key === key) return await finished(kept.data);
+
         const picture = await createImageBitmap(file);
         const steps = stepsFor(picture.width);
-        if (!steps.length) return;
+        if (!steps.length) return void picture.close();
         const once = up = new Upscaler(picture.width, picture.height, steps);
         once.draw(picture);
-        once.settle();
         picture.close();
-        return { canvas: up.canvas, still: true, pause() { }, resume() { }, stop() { up!.close(); } };
+        // Only the finished picture stays. Drawing it takes hundreds of megabytes on the graphics card, and those aren't
+        // given back for as long as this is open
+        const { canvas } = once, wide = Math.min(canvas.width, Math.max(1280, need));
+        const flat = new OffscreenCanvas(wide, Math.round(canvas.height * wide / canvas.width)), pen = flat.getContext("2d")!;
+        pen.imageSmoothingQuality = "high";
+        pen.drawImage(canvas, 0, 0, flat.width, flat.height);
+        once.settle();
+        once.close();
+        canvas.width = canvas.height = 1;
+        up = undefined;
+        const data = await flat.convertToBlob({ type: "image/jpeg", quality: 0.95 });
+        flat.width = flat.height = 1;
+        DataStore.set(KEPT, { key, data }).catch(() => { });
+        return await finished(data);
     } catch {
         up?.close();
     }
