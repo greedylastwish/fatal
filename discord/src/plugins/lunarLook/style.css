@@ -1,0 +1,36 @@
+/*
+ * Fatal for Desktop, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+
+@keyframes lunar-message { from { opacity: 0; transform: translateY(8px); } }
+[data-lunar~="look-entrance"] li[id^="chat-messages-"]:nth-last-of-type(1) { animation: lunar-message 0.2s ease-out; }
+
+[data-lunar~="look-chatBox"] [class*="channelTextArea_"] { transition: box-shadow 0.2s; border-radius: 12px; }
+[data-lunar~="look-chatBox"] [class*="channelTextArea_"]:focus-within { box-shadow: 0 0 0 1px var(--lunar-a), 0 0 22px -6px var(--lunar-b); }
+
+[data-lunar~="look-servers"] [data-list-item-id^="guildsnav___"] { transition: filter 0.18s, transform 0.18s; }
+[data-lunar~="look-servers"] [data-list-item-id^="guildsnav___"]:hover { transform: translateY(-2px); filter: drop-shadow(0 0 7px var(--lunar-a)); }
+
+[data-lunar~="look-mentions"] li[id^="chat-messages-"]:not(.messagelogger-deleted) > [class*="mentioned"] { background: linear-gradient(90deg, color-mix(in srgb, var(--lunar-a) 20%, transparent), color-mix(in srgb, var(--lunar-b) 6%, transparent)); }
+
+[data-lunar~="look-selection"]::selection { background: color-mix(in srgb, var(--lunar-a) 55%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-lunar~="look-entrance"] li[id^="chat-messages-"] { animation: none !important; }
+}
+
+[data-lunar~="look-icons"] :is([class*="toolbar_"], [class*="trailing_"], [class*="buttons_"], [class*="channelTextArea_"], [class*="linkButton_"], [class*="iconWrapper_"], [class*="controlSection"], [class*="bottomControls"], [class*="actionButtons_"]) svg path[fill="currentColor"] { fill: url(#lunar-icon); }
+[data-lunar~="look-icons"] :is([class*="toolbar_"], [class*="trailing_"], [class*="buttons_"], [class*="channelTextArea_"], [class*="linkButton_"], [class*="iconWrapper_"], [class*="controlSection"], [class*="bottomControls"], [class*="actionButtons_"]) :is(button, [role="button"], a):hover svg { filter: drop-shadow(0 0 5px var(--lunar-a)); }
+/* Muted, disabled and hang-up buttons keep their own color */
+[data-lunar~="look-icons"] :is([class*="toolbar_"], [class*="trailing_"], [class*="buttons_"], [class*="channelTextArea_"], [class*="linkButton_"], [class*="iconWrapper_"], [class*="controlSection"], [class*="bottomControls"], [class*="actionButtons_"]) :is([class*="redGlow"], [class*="disabled_"], [class*="colorRed"], [aria-label*="isconnect"]) svg path[fill="currentColor"] { fill: currentColor; }
+
+/* Folders: a tinted glass tile with a glowing bar underneath */
+[data-lunar~="look-folders"] [class*="folderHeader_"] { --folder: var(--custom-folder-color, var(--lunar-a)); position: relative; border-radius: 16px; transition: transform 0.18s; }
+[data-lunar~="look-folders"] [class*="folderHeader_"]::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: -5px; height: 3px; border-radius: 2px; background: var(--folder); box-shadow: 0 0 8px var(--folder); transition: left 0.18s, right 0.18s; }
+[data-lunar~="look-folders"] [class*="folderHeader_"]:hover { transform: translateY(-2px); }
+[data-lunar~="look-folders"] [class*="folderHeader_"]:hover::before { left: 5px; right: 5px; }
+[data-lunar~="look-folders"] [class*="folderButtonInner_"] { background: linear-gradient(155deg, color-mix(in srgb, var(--folder) 48%, #1a1b22), color-mix(in srgb, var(--folder) 12%, #1a1b22)); border-radius: 16px; box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), inset 0 0 0 1px color-mix(in srgb, var(--folder) 45%, transparent); }
+[data-lunar~="look-folders"] [class*="expandedFolderBackground"] { background: linear-gradient(180deg, color-mix(in srgb, var(--folder, var(--lunar-a)) 24%, transparent), color-mix(in srgb, var(--folder, var(--lunar-b)) 7%, transparent)); border-radius: 16px; }
+[data-lunar~="look-folders"][data-lunar~="look-servers"] [data-list-item-id^="guildsnav___"][aria-expanded]:hover { transform: none; filter: none; }

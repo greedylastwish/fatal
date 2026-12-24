@@ -1,0 +1,24 @@
+/* Every dropdown in Fatal */
+.lunar-select { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; min-height: 42px; padding: 9px 12px 9px 14px; border-radius: calc(9px * var(--lunar-k, 1)); font-size: 15px; line-height: 22px; font-weight: 500; color: var(--text-default); background: color-mix(in srgb, var(--t-solid, #1b1b22) 88%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-default, #fff) 24%, transparent); cursor: pointer; transition: box-shadow 0.12s ease-out; }
+.lunar-select:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text-default, #fff) 46%, transparent); }
+.lunar-select:is(:focus-visible, [aria-expanded="true"]) { box-shadow: inset 0 0 0 2px var(--lunar-a, #c7d2fe); }
+.lunar-select[disabled] { opacity: 0.5; cursor: default; }
+/* The button shows the whole choice too, on two lines if it has to */
+.lunar-select > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lunar-select > svg { flex: none; width: 18px; height: 18px; opacity: 0.75; transition: rotate 0.16s ease-out; } .lunar-select[aria-expanded="true"] > svg { rotate: 180deg; }
+
+.lunar-select-menu { position: fixed; z-index: 10010; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; border-radius: calc(12px * var(--lunar-k, 1)); font-family: var(--font-primary); color: var(--t-text, var(--text-default, #eee)); background: var(--t-solid, #1b1b22); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-text, #fff) 20%, transparent), 0 14px 36px rgb(0 0 0 / 42%); animation: lunar-select-in 0.16s cubic-bezier(0.23, 1, 0.32, 1); }
+.lunar-select-menu[data-up] { --from: 6px; } .lunar-select-menu[data-out] { opacity: 0; transition: opacity 0.1s ease-out; pointer-events: none; }
+@keyframes lunar-select-in { from { opacity: 0; transform: translateY(var(--from, -6px)) scale(0.985); } }
+.lunar-select-find { flex: none; padding: 12px 16px; font-size: 15px; line-height: 22px; white-space: pre; border-bottom: 1px solid color-mix(in srgb, var(--t-text, #fff) 16%, transparent); } .lunar-select-find:not([data-empty])::after { content: ""; display: inline-block; width: 1.5px; height: 17px; margin-left: 1px; vertical-align: -3px; background: currentColor; } .lunar-select-find[data-empty] { color: var(--t-muted, #999); }
+.lunar-select-list { overflow: auto; overscroll-behavior: contain; padding: 6px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--t-text, #fff) 34%, transparent) transparent; }
+.lunar-select-list > div { display: grid; grid-template-columns: 1fr 18px; align-items: center; gap: 16px; min-height: 42px; box-sizing: border-box; padding: 9px 12px; border-radius: calc(7px * var(--lunar-k, 1)); font-size: 15px; line-height: 21px; cursor: pointer; }
+.lunar-select-list > div > span { min-width: 0; } .lunar-select-list small { display: block; font-size: 13px; line-height: 18px; color: var(--t-muted, #999); }
+.lunar-select-list > div[data-at] { background: color-mix(in srgb, var(--t-text, #fff) 10%, transparent); }
+.lunar-select-list > div[aria-selected="true"] { font-weight: 600; background: color-mix(in srgb, var(--lunar-a, #c7d2fe) 20%, transparent); } .lunar-select-list > div[aria-selected="true"][data-at] { background: color-mix(in srgb, var(--lunar-a, #c7d2fe) 30%, transparent); }
+.lunar-select-list > div > svg { width: 18px; height: 18px; color: var(--t-text, #fff); }
+.lunar-select-list > p { margin: 0; padding: 14px 12px; font-size: 14px; color: var(--t-muted, #999); }
+@media (prefers-reduced-motion: reduce) { .lunar-select-menu { animation: none; } .lunar-select > svg { transition: none; } }
+[data-lunar~="calm"] .lunar-select-menu { animation: none; }
+.lunar-select-dot { display: inline-block; width: 13px; height: 13px; margin: 0 10px -1px 0; border-radius: 50%; box-shadow: 0 0 0 1px rgb(255 255 255 / 26%), 0 0 0 2px rgb(0 0 0 / 24%); }
+.lunar-select-list em { float: right; margin-left: 22px; font-style: normal; font-weight: 400; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--t-muted, #999); }

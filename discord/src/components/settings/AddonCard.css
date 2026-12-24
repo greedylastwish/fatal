@@ -1,0 +1,45 @@
+.vc-addon-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 240px auto 120px;
+    background-color: var(--card-background-default);
+    color: var(--interactive-icon-active);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    display: block;
+    height: 100%;
+    padding: 12px;
+    width: 100%;
+    transition: 0.1s ease-out;
+    transition-property: box-shadow, transform, background, opacity;
+    box-sizing: border-box;
+}
+
+.vc-addon-card-disabled {
+    opacity: 0.6;
+}
+
+.vc-addon-card:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--elevation-high);
+}
+
+.vc-addon-header {
+    margin-top: auto;
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.5em;
+}
+
+.vc-addon-note { overflow-wrap: anywhere; }
+
+.vc-addon-name-author { width: 100%; min-width: 0; }
+
+.vc-addon-name { display: flex; align-items: center; gap: 8px; width: 100%; }
+
+.vc-addon-author { font-size: 0.8em; }
+.vc-addon-author::before { content: "by "; }
+
+.vc-addon-title { overflow-wrap: anywhere; }

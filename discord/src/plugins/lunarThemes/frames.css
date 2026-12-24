@@ -1,0 +1,75 @@
+/* Outlines around the panels. Only transform and opacity move, so the graphics card does all the work */
+.lunar-frame { position: absolute; inset: 0; z-index: 5; box-sizing: border-box; padding: var(--lunar-frame-width, 2px); overflow: hidden; border-radius: inherit; pointer-events: none; contain: strict; container-type: size; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); --c1: var(--lunar-line-a, var(--lunar-a, #c7d2fe)); --c2: var(--lunar-line-b, var(--lunar-b, #818cf8)); --c3: var(--lunar-line-c, var(--lunar-line-b, var(--lunar-c, #f5d0fe))); --t: var(--lunar-frame-speed, 6s); --stops: var(--lunar-line-stops, var(--lunar-stops, var(--c1), var(--c2))); opacity: var(--lunar-frame-alpha, 1); }
+.lunar-frame i { position: absolute; will-change: transform, opacity; }
+/* A quiet line all the way round, so there's never a gap wherever the moving part is */
+.lunar-frame::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, var(--stops)); opacity: 0.42; }
+.lunar-frame:is([data-frame="still"], [data-frame="breathe"], [data-frame="heartbeat"], [data-frame="flicker"])::before { box-sizing: border-box; border: var(--lunar-frame-width, 2px) solid; border-color: var(--c1) var(--c2) var(--c2) var(--c1); border-radius: inherit; background: none; }
+/* The message box can have colors of its own */
+[class*="channelTextArea_"] > .lunar-frame { --stops: var(--lunar-box-stops, var(--lunar-line-stops, var(--lunar-stops, var(--c1), var(--c2)))); --c1: var(--lunar-box-a, var(--lunar-line-a, var(--lunar-a, #c7d2fe))); --c2: var(--lunar-box-b, var(--lunar-line-b, var(--lunar-b, #818cf8))); --c3: var(--lunar-box-c, var(--lunar-box-b, var(--lunar-line-c, var(--lunar-line-b, var(--lunar-c, #f5d0fe))))); }
+.lunar-frame:is([data-frame="orbit"], [data-frame="chase"], [data-frame="trio"], [data-frame="flow"], [data-frame="counter"], [data-frame="rainbow"], [data-frame="dashes"], [data-frame="pixels"], [data-frame="pendulum"], [data-frame="eclipse"], [data-frame="fireflies"]) i { left: 50%; top: 50%; --d: hypot(100cqw, 100cqh); width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); animation: lunar-f-spin var(--t) linear infinite; }
+.lunar-frame:is([data-frame="still"], [data-frame="breathe"], [data-frame="heartbeat"], [data-frame="flicker"], [data-frame="corners"], [data-frame="twinkle"]) i { inset: 0; }
+@keyframes lunar-f-spin { to { transform: rotate(1turn); } }
+@keyframes lunar-f-x { to { transform: translateX(var(--go)); } }
+@keyframes lunar-f-y { to { transform: translateY(var(--go)); } }
+
+.lunar-frame:is([data-frame="still"], [data-frame="breathe"], [data-frame="heartbeat"], [data-frame="flicker"]) { mask: none; padding: 0; }
+.lunar-frame:is([data-frame="still"], [data-frame="breathe"], [data-frame="heartbeat"], [data-frame="flicker"]) i { box-sizing: border-box; border: var(--lunar-frame-width, 2px) solid; border-color: var(--c1) var(--c2) var(--c2) var(--c1); border-radius: inherit; background: none !important; }
+[data-frame="still"] i { background: linear-gradient(135deg, var(--c1), var(--c2)); opacity: 0.75; }
+[data-frame="orbit"] i { background: conic-gradient(color-mix(in srgb, var(--c1) 18%, transparent) 0 66%, var(--c2) 82%, var(--c1) 94%, #fff 98%, transparent); }
+[data-frame="chase"] i { background: conic-gradient(transparent 0 26%, var(--c1) 49%, transparent 50% 76%, var(--c2) 99%, transparent); }
+[data-frame="trio"] i { background: conic-gradient(transparent 0 18%, var(--c1) 33%, transparent 33.3% 51%, var(--c2) 66%, transparent 66.6% 84%, var(--c3) 99.5%, transparent); }
+[data-frame="flow"] i { background: conic-gradient(var(--stops), var(--c1)); }
+[data-frame="counter"] i { background: conic-gradient(transparent 0 60%, var(--c1) 99%, transparent); }
+[data-frame="counter"] i + i { background: conic-gradient(var(--c2), transparent 40%); animation-direction: reverse; animation-duration: calc(var(--t) * 1.3); }
+[data-frame="rainbow"] i { background: conic-gradient(#ff5f6d, #ffb347, #ffe66d, #5ef38c, #4fc3ff, #a57bff, #ff5f6d); }
+[data-frame="dashes"] i { background: repeating-conic-gradient(var(--c1) 0 1.6deg, transparent 1.6deg 3deg); animation-duration: calc(var(--t) * 8); }
+[data-frame="pixels"] i { background: repeating-conic-gradient(var(--c1) 0 3deg, transparent 3deg 6deg, var(--c2) 6deg 9deg, transparent 9deg 12deg); animation-duration: calc(var(--t) * 5);  }
+[data-frame="pendulum"] i { background: conic-gradient(from -50deg, transparent, var(--c1) 14%, #fff 14.5%, var(--c2) 15%, transparent 30%); animation-name: lunar-f-swing; animation-timing-function: ease-in-out; animation-direction: alternate; }
+@keyframes lunar-f-swing { from { transform: rotate(-100deg); } to { transform: rotate(100deg); } }
+[data-frame="eclipse"] i { background: conic-gradient(#fff, var(--c1) 8%, var(--c2) 40%, transparent 52% 66%, var(--c2) 78%, #fff); }
+[data-frame="breathe"] i { background: linear-gradient(120deg, var(--c1), var(--c2), var(--c3)); animation: lunar-f-breathe calc(var(--t) * 0.7) ease-in-out infinite; }
+@keyframes lunar-f-breathe { from, to { opacity: 0.2; } 50% { opacity: 1; } }
+[data-frame="heartbeat"] i { background: linear-gradient(120deg, var(--c1), var(--c2)); animation: lunar-f-beat calc(var(--t) * 0.35) ease-out infinite; }
+@keyframes lunar-f-beat { from, 34%, 70%, to { opacity: 0.25; } 12% { opacity: 1; } 46% { opacity: 0.85; } }
+[data-frame="flicker"] i { background: linear-gradient(90deg, var(--c1), var(--c2)); animation: lunar-f-flicker var(--t) steps(1) infinite; }
+@keyframes lunar-f-flicker { from, 9%, 14%, 47%, 53%, 78%, to { opacity: 1; } 7%, 12%, 50%, 76% { opacity: 0.15; } }
+[data-frame="sunrise"] i { left: 0; right: 0; top: 0; height: 200%; background: linear-gradient(0deg, #fff, var(--c1) 20%, var(--c2) 45%, transparent 62%); animation: lunar-f-rise var(--t) ease-in-out infinite alternate; }
+@keyframes lunar-f-rise { from { transform: translateY(-4%); } to { transform: translateY(-50%); } }
+:is([data-frame="sweep"], [data-frame="scanner"], [data-frame="shine"]) i { top: 0; bottom: 0; left: -60%; width: 60%; --go: 270%; }
+[data-frame="sweep"] i { background: linear-gradient(90deg, transparent, var(--c2) 60%, var(--c1)); animation: lunar-f-x calc(var(--t) * 0.6) linear infinite; }
+[data-frame="scanner"] i { left: 0; width: 22%; --go: 355%; background: linear-gradient(90deg, transparent, var(--c1), #fff, var(--c1), transparent); animation: lunar-f-x calc(var(--t) * 0.5) ease-in-out infinite alternate; }
+[data-frame="shine"] i { background: linear-gradient(105deg, transparent 30%, var(--c1), #fff, var(--c1), transparent 70%); animation: lunar-f-shine var(--t) ease-in-out infinite; }
+@keyframes lunar-f-shine { 45%, to { transform: translateX(270%); } }
+:is([data-frame="waterfall"], [data-frame="lift"]) i { left: 0; right: 0; top: -360px; height: calc(100% + 720px); background: repeating-linear-gradient(180deg, var(--c1), var(--c2) 120px, var(--c3) 240px, var(--c1) 360px); --go: 360px; animation: lunar-f-y calc(var(--t) * 0.6) linear infinite; }
+[data-frame="lift"] i { background: repeating-linear-gradient(0deg, transparent 0 30px, var(--c2) 60px, var(--c1) 118px, transparent 120px); --go: -360px; }
+:is([data-frame="barber"], [data-frame="candy"], [data-frame="morse"], [data-frame="tide"], [data-frame="confetti"]) i { top: 0; bottom: 0; left: -480px; width: calc(100% + 960px); --go: 480px; animation: lunar-f-x var(--t) linear infinite; }
+[data-frame="barber"] i { background: repeating-linear-gradient(115deg, var(--c1) 0 30px, var(--c2) 30px 60px, transparent 60px 80px); background-size: 480px 100%; }
+[data-frame="candy"] i { background: repeating-linear-gradient(90deg, var(--c1) 0 20px, #fff 20px 40px); }
+[data-frame="morse"] i { background: repeating-linear-gradient(90deg, var(--c1) 0 60px, transparent 60px 80px, var(--c1) 80px 100px, transparent 100px 120px, var(--c2) 120px 140px, transparent 140px 190px, var(--c2) 190px 250px, transparent 250px 270px, var(--c1) 270px 290px, transparent 290px 480px); }
+[data-frame="tide"] i { background: repeating-linear-gradient(90deg, transparent, var(--c1) 240px, transparent 480px); }
+[data-frame="tide"] i + i { background: repeating-linear-gradient(90deg, var(--c2), transparent 240px, var(--c2) 480px); animation-direction: reverse; animation-duration: calc(var(--t) * 1.5); }
+[data-frame="confetti"] i { background: repeating-linear-gradient(90deg, #ff5f6d 0 14px, transparent 14px 60px, #ffe66d 60px 74px, transparent 74px 130px, #4fc3ff 130px 144px, transparent 144px 200px, #5ef38c 200px 214px, transparent 214px 240px); }
+[data-frame="confetti"] i + i { background: repeating-linear-gradient(90deg, transparent 0 30px, #a57bff 30px 44px, transparent 44px 96px, #ffb347 96px 110px, transparent 110px 160px); animation-direction: reverse; }
+[data-frame="corners"] i { background: radial-gradient(circle at 0 0, var(--c1), transparent 200px), radial-gradient(circle at 100% 100%, var(--c1), transparent 200px); animation: lunar-f-breathe calc(var(--t) * 0.6) ease-in-out infinite; }
+[data-frame="corners"] i + i { background: radial-gradient(circle at 100% 0, var(--c2), transparent 200px), radial-gradient(circle at 0 100%, var(--c2), transparent 200px); animation-delay: calc(var(--t) * -0.3); }
+[data-frame="twinkle"] i { background: repeating-conic-gradient(from 9deg, transparent 0 7deg, var(--c1) 7deg 8deg, transparent 8deg 21deg); animation: lunar-f-breathe calc(var(--t) * 0.3) ease-in-out infinite; }
+[data-frame="twinkle"] i:nth-child(2) { background: repeating-conic-gradient(from 3deg, transparent 0 11deg, #fff 11deg 11.7deg, transparent 11.7deg 26deg); animation-delay: calc(var(--t) * -0.1); }
+[data-frame="twinkle"] i:nth-child(3) { background: repeating-conic-gradient(from 15deg, transparent 0 16deg, var(--c2) 16deg 17deg, transparent 17deg 33deg); animation-delay: calc(var(--t) * -0.2); }
+[data-frame="ripple"] i { left: 50%; top: 50%; --d: hypot(100cqw, 100cqh); width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); background: radial-gradient(closest-side, transparent 72%, var(--c1) 88%, transparent); animation: lunar-f-ripple var(--t) linear infinite; }
+[data-frame="ripple"] i + i { background: radial-gradient(closest-side, transparent 72%, var(--c2) 88%, transparent); animation-delay: calc(var(--t) * -0.5); }
+@keyframes lunar-f-ripple { from { transform: scale(0.1); } }
+[data-frame="fireflies"] i { background: conic-gradient(transparent 0 4%, var(--c1) 5%, transparent 6% 47%, #fff 48%, transparent 49%); }
+[data-frame="fireflies"] i:nth-child(2) { background: conic-gradient(transparent 0 20%, var(--c2) 21%, transparent 22% 71%, var(--c3) 72%, transparent 73%); animation-direction: reverse; animation-duration: calc(var(--t) * 1.7); }
+[data-frame="fireflies"] i:nth-child(3) { background: conic-gradient(transparent 0 38%, #fff 38.6%, transparent 39.5% 90%, var(--c1) 91%, transparent 92%); animation-duration: calc(var(--t) * 2.3); }
+[data-frame="glitch"] i { left: 0; right: 0; top: 0; height: 26%; background: var(--c1); animation: lunar-f-glitch calc(var(--t) * 0.5) steps(1) infinite; }
+[data-frame="glitch"] i + i { height: 12%; background: var(--c2); animation-delay: calc(var(--t) * -0.17); }
+@keyframes lunar-f-glitch { from { transform: translateY(0); } 15% { transform: translateY(240%); } 25% { transform: translateY(90%); } 40% { transform: translateY(700%); } 55% { transform: translateY(20%); } 70% { transform: translateY(400%); } 85% { transform: translateY(150%); } }
+[data-frame="aurora"] i { inset: -60%; background: radial-gradient(40% 60% at 30% 40%, var(--c1), transparent), radial-gradient(40% 60% at 75% 60%, var(--c2), transparent), var(--c3); animation: lunar-f-aurora calc(var(--t) * 1.6) ease-in-out infinite alternate; }
+[data-frame="aurora"] i + i { background: radial-gradient(30% 50% at 60% 30%, #fff, transparent), radial-gradient(50% 40% at 20% 80%, var(--c1), transparent); animation-direction: alternate-reverse; }
+@keyframes lunar-f-aurora { from { transform: translate(-22%, -10%); } to { transform: translate(22%, 14%); } }
+.lunar-frames-paused .lunar-frame i { animation-play-state: paused; }
+/* Holding still means a plain, complete outline, not a frozen piece of one */
+[data-lunar~="calm"] .lunar-frame i, [data-lunar~="soft"] .lunar-frame i { display: none; }
+[data-lunar~="calm"] .lunar-frame::before, [data-lunar~="soft"] .lunar-frame::before { opacity: 0.9; }
+@media (prefers-reduced-motion: reduce) { .lunar-frame i { display: none; } .lunar-frame::before { opacity: 0.9; } }
+.lunar-frame-demo { position: relative; height: 62px; border-radius: 14px; }

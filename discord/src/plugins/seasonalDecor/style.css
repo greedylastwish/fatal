@@ -1,0 +1,16 @@
+.lunar-decor { position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: flex; justify-content: space-around; height: 34px; pointer-events: none; mask: linear-gradient(90deg, transparent 84px, #000 110px calc(50% - 130px), transparent calc(50% - 90px) calc(50% + 90px), #000 calc(50% + 130px) calc(100% - 260px), transparent calc(100% - 225px)); }
+.lunar-decor::before { content: ""; position: absolute; inset: 0 0 auto; height: 15px; background: radial-gradient(60px 15px at 50% 0, transparent 92%, #3f5a45 94% 99%, transparent) 0 0 / 120px 15px repeat-x; }
+.lunar-decor i { margin-top: var(--drop); font-style: normal; font-size: 14px; line-height: 1; transform-origin: 50% 0; }
+.lunar-decor-shapes i { width: 13px; height: 13px; }
+.lunar-decor i:nth-child(8n + 2) { animation: lunar-decor-sway 3.2s ease-in-out infinite; }
+.lunar-decor-lights i { width: 8px; height: 12px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: var(--bulb); box-shadow: 0 0 10px 2px var(--bulb); }
+.lunar-decor-lights i:nth-child(8n + 2) { animation: lunar-decor-blink 2.4s ease-in-out infinite; }
+@keyframes lunar-decor-sway { from, to { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes lunar-decor-blink { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .lunar-decor i { animation: none; } }
+
+/* Corners sit behind the text and in front of the panel's own color */
+.lunar-corners { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; pointer-events: none; contain: strict; opacity: var(--lunar-corner-alpha, 0.45); }
+.lunar-corners i { position: absolute; width: var(--lunar-corner-size, 140px); aspect-ratio: 1; background: linear-gradient(135deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); mask: var(--lunar-corner-art) center / contain no-repeat; }
+.lunar-corners [data-at="tl"] { top: 54px; left: 6px; } .lunar-corners [data-at="tr"] { top: 54px; right: 6px; scale: -1 1; } .lunar-corners [data-at="bl"] { bottom: 84px; left: 6px; scale: 1 -1; } .lunar-corners [data-at="br"] { bottom: 84px; right: 6px; scale: -1 -1; }
+[data-lunar~="settings-open"] body > .lunar-decor { display: none; }

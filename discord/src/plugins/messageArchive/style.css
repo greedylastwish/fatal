@@ -1,0 +1,19 @@
+.lunar-archive-bar { display: grid; grid-template-columns: 1fr 220px; gap: 8px; margin-bottom: 8px; }
+.lunar-archive-actions { display: flex; gap: 8px; margin-bottom: 16px; }
+.lunar-archive-entry { color: var(--text-default); background: var(--background-base-lower); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;  }
+.lunar-archive-deleted {  }
+.lunar-archive-entry p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.lunar-archive-head { display: flex; gap: 10px; align-items: baseline; }
+.lunar-archive-head span { flex: 1; font-size: 12px; color: var(--text-muted); }
+.lunar-archive-head a { font-size: 12px; }
+.lunar-archive-before { color: var(--text-muted); text-decoration: line-through; }
+.lunar-archive-files { font-size: 12px; color: var(--text-muted); }
+.lunar-archive-image { display: block; max-width: 100%; max-height: 240px; border-radius: 6px; margin-top: 8px; }
+.lunar-archive-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; color: var(--text-default); }
+.lunar-archive-stats > div { background: var(--background-base-lower); border-radius: 12px; padding: 12px 14px; }
+.lunar-archive-stats b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.lunar-archive-stats span { font-size: 12px; color: var(--text-muted); }
+.lunar-archive-entry { border-radius: 12px; border: 0; }
+.lunar-archive-head { align-items: center; }
+.lunar-archive-avatar { width: 28px; height: 28px; border-radius: 50%; }
+.lunar-archive-deleted p:not(.lunar-archive-files) {  }

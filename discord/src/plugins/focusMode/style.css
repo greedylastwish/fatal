@@ -1,0 +1,7 @@
+/*
+ * Fatal for Desktop, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+[data-lunar~="focus"] :is([class^="sidebar_"], [class*=" sidebar_"], [class^="sidebarList_"], [class*=" sidebarList_"], [class*="membersWrap"]) { display: none !important; }
+[data-lunar~="focus"]:not([data-lunar~="focus-servers"]) nav[class*="guilds"] { display: none !important; }

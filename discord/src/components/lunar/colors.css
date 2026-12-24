@@ -1,0 +1,40 @@
+/* Color picker. Dragging only moves two dots and repaints this box */
+.lunar-pick-field { display: grid; gap: 10px; }
+.lunar-pick-row { display: flex; align-items: center; gap: 10px; min-height: 36px; }
+.lunar-pick-row > span { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; }
+.lunar-pick-row > span small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.lunar-pick-dot { all: unset; box-sizing: border-box; flex: none; width: 36px; height: 36px; border-radius: calc(10px * var(--lunar-k, 1)); background: var(--now); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 28%), 0 0 0 1px rgb(0 0 0 / 30%); }
+.lunar-pick-dot[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--lunar-a, #c7d2fe); }
+.lunar-pick-row > .lunar-num { width: 92px; }
+.lunar-num { all: unset; box-sizing: border-box; height: 36px; padding: 0 10px; border-radius: calc(9px * var(--lunar-k, 1)); font: 500 13px/36px Consolas, monospace; color: var(--text-default); background: color-mix(in srgb, var(--t-back, #111) 55%, transparent); box-shadow: inset 0 0 0 1px var(--border-normal, #8886); cursor: text; user-select: text; }
+.lunar-num:focus { box-shadow: inset 0 0 0 2px var(--lunar-a, #c7d2fe); }
+.lunar-num[aria-invalid="true"] { box-shadow: inset 0 0 0 2px #ff6b7d; }
+.lunar-picker { display: grid; grid-template-columns: minmax(200px, 260px) 1fr; gap: 14px 18px; padding: 14px; border-radius: calc(14px * var(--lunar-k, 1)); background: color-mix(in srgb, var(--t-back, #111) 46%, transparent); }
+.lunar-sv { position: relative; height: 168px; border-radius: calc(10px * var(--lunar-k, 1)); cursor: crosshair; touch-action: none; contain: strict; background: linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, transparent), hsl(var(--hue) 100% 50%); }
+.lunar-sv i { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; background: var(--now); box-shadow: 0 0 0 1px #0008, 0 2px 6px #0006; pointer-events: none; will-change: transform; }
+.lunar-hue { appearance: none; display: block; width: 100%; height: 14px; margin: 12px 0 0; border-radius: calc(7px * var(--lunar-k, 1)); cursor: pointer; background: linear-gradient(90deg, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00); }
+.lunar-hue::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border: 2px solid #fff; border-radius: 50%; background: hsl(var(--hue) 100% 50%); box-shadow: 0 0 0 1px #0008, 0 2px 6px #0006; }
+:is(.lunar-sv, .lunar-hue, .lunar-pick-dot, .lunar-mini):focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+.lunar-codes { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.lunar-codes > div > div { display: grid; grid-template-columns: 34px repeat(3, minmax(0, 1fr)); align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+.lunar-codes > div > div > .lunar-num:only-of-type { grid-column: 2 / 5; }
+.lunar-codes .lunar-num { width: 100%; height: 32px; line-height: 32px; }
+.lunar-tools, .lunar-codes > .lunar-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.lunar-mini { all: unset; box-sizing: border-box; padding: 5px 10px; border-radius: calc(8px * var(--lunar-k, 1)); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-default); background: var(--background-mod-normal, #8883); transition: background 0.12s; }
+.lunar-mini:hover:not(:disabled) { background: color-mix(in srgb, var(--lunar-a, #c7d2fe) 26%, transparent); }
+.lunar-mini:disabled { opacity: 0.4; cursor: default; }
+.lunar-mini[aria-pressed="true"] { color: var(--lunar-on, #111); background: var(--lunar-a, #c7d2fe); }
+.lunar-recent { grid-column: 1 / -1; display: grid; grid-template-columns: 60px 1fr; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+.lunar-recent > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.lunar-recent button { all: unset; width: 24px; height: 24px; border-radius: calc(7px * var(--lunar-k, 1)); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 24%); }
+.lunar-recent button:hover { box-shadow: 0 0 0 2px var(--text-default); }
+.lunar-recent button:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+.lunar-bar { height: 30px; border-radius: calc(9px * var(--lunar-k, 1)); }
+.lunar-pairs { display: flex; flex-wrap: wrap; gap: 8px; }
+.lunar-pairs > span { position: relative; }
+.lunar-pairs button:first-child { all: unset; display: block; width: 74px; height: 26px; border-radius: calc(8px * var(--lunar-k, 1)); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 20%); }
+.lunar-pairs button:first-child:hover { box-shadow: 0 0 0 2px var(--text-default); }
+.lunar-pairs button:first-child:focus-visible { outline: 2px solid var(--text-default); outline-offset: 2px; }
+.lunar-pairs button + button { all: unset; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; line-height: 18px; text-align: center; color: #fff; background: #000c; cursor: pointer; opacity: 0; }
+.lunar-pairs span:is(:hover, :focus-within) button + button { opacity: 1; }
+@media (max-width: 760px) { .lunar-picker { grid-template-columns: 1fr; } }

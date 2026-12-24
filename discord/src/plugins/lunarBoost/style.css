@@ -1,0 +1,16 @@
+/*
+ * Fatal for Desktop, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+.lunar-boost { color: var(--text-default); background: var(--background-base-lower); border-radius: calc(12px * var(--lunar-k, 1)); padding: 16px; display: grid; gap: 10px; }
+.lunar-boost-top { display: flex; align-items: center; gap: 28px; }
+.lunar-boost-top button { margin-left: auto; }
+.lunar-boost-number { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); background-clip: text; -webkit-text-fill-color: transparent; }
+.lunar-boost-number small { font-size: 13px; margin-left: 5px; }
+.lunar-boost-part { display: grid; grid-template-columns: 140px 1fr 70px; align-items: center; gap: 12px; font-size: 13px; }
+.lunar-boost-part > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.lunar-boost-part > div { height: 8px; border-radius: calc(4px * var(--lunar-k, 1)); background: var(--background-mod-normal, #8883); overflow: hidden; }
+.lunar-boost-part i { display: block; height: 100%; border-radius: calc(4px * var(--lunar-k, 1)); background: linear-gradient(90deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); transition: width 0.4s; }
+.lunar-boost-hint { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-top: 1px solid var(--border-subtle); padding-top: 10px; font-size: 14px; }
+.lunar-boost-hint p { margin: 2px 0 0; font-size: 13px; color: var(--text-muted); }

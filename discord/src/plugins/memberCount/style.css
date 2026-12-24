@@ -1,0 +1,79 @@
+.vc-membercount-widget {
+    gap: 0.85em;
+    display: flex;
+    align-content: center;
+
+    --color-online: var(--green-360);
+    --color-total: var(--primary-400);
+    --color-voice: var(--primary-400);
+}
+
+.vc-membercount-tooltip {
+    margin-top: 0.25em;
+    margin-left: 2px;
+}
+
+.vc-membercount-member-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1em;
+    padding-inline: 1em;
+    line-height: 1.2em;
+}
+
+.vc-membercount-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.vc-membercount-online {
+    color: var(--color-online);
+}
+
+.vc-membercount-total {
+    color: var(--color-total);
+}
+
+.vc-membercount-voice {
+    color: var(--color-voice);
+}
+
+.vc-membercount-online-count {
+    fill: var(--status-online);
+    width: 18px;
+    height: 18px;
+}
+
+.vc-membercount-total-count {
+    fill: none;
+    stroke: var(--icon-status-offline);
+    stroke-width: 4px;
+    width: 15px;
+    height: 15px;
+}
+
+.vc-membercount-voice-icon {
+    color: var(--color-voice);
+    width: 15px;
+    height: 15px;
+}
+
+.vc-membercount-container { font-variant-numeric: tabular-nums; }
+.vc-membercount-member-list .vc-membercount-container { background: var(--background-mod-subtle, #8882); border-radius: 999px; padding: 3px 9px; }
+
+/* The card you get when you point at a server */
+.lunar-server { display: grid; gap: 8px; width: 216px; padding-top: 4px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.lunar-server-art { position: absolute; z-index: -1; inset: 0 0 auto; height: 92px; opacity: 0.75; background: var(--t-glow, linear-gradient(120deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8))) center / cover; mask: linear-gradient(#000 20%, transparent); }
+[data-lunar-box]:has(.lunar-server) { isolation: isolate; overflow: hidden; min-width: 236px; max-width: 260px; border-radius: 16px; padding-top: 34px; }
+[data-lunar-box] [class*="guildTooltipWrapper_"], [data-lunar-box] :has(> .lunar-server) { max-width: none; }
+[data-lunar-box]:has(.lunar-server) [class*="guildNameText_"] { font-size: 16px; font-weight: 700; line-height: 20px; color: var(--text-strong); }
+.lunar-server-count { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lunar-server-count > span { padding: 7px 10px; border-radius: 10px; background: var(--background-mod-subtle, #8882); }
+.lunar-server b { display: block; font-size: 16px; line-height: 20px; color: var(--text-strong, var(--text-default)); font-variant-numeric: tabular-nums; }
+.lunar-server i { float: right; box-sizing: border-box; width: 9px; height: 9px; margin-top: 5px; border-radius: 50%; border: 2px solid var(--text-muted); }
+.lunar-server .lunar-members-on { border: 0; background: var(--status-online, #3ba55d); box-shadow: 0 0 6px var(--status-online, #3ba55d); }
+.lunar-server-facts { display: flex; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+.lunar-server-facts span { padding: 1px 9px; border-radius: 99px; background: var(--background-mod-subtle, #8882); color: var(--text-default); }
+.lunar-members-bar { height: 5px; margin-top: 2px; border-radius: 3px; background: var(--background-mod-normal, #8883); overflow: hidden; }
+.lunar-members-bar span { display: block; height: 100%; min-width: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); }

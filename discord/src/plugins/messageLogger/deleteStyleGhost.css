@@ -1,0 +1,11 @@
+/*
+ * Fatal for Desktop, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+.messagelogger-deleted {
+    opacity: 0.5;
+    transition: opacity 0.15s;
+}
+.messagelogger-deleted:hover { opacity: 1; }
+.messagelogger-deleted [id^="message-content-"] { text-decoration: line-through; text-decoration-color: var(--text-muted); }

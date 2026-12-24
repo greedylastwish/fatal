@@ -1,0 +1,300 @@
+
+/* ---------- The interface, shared by every theme ---------- */
+/* Discord paints two full-size layers over the page background */
+[data-lunar~="ui"] :is(#app-mount, #app-mount [class*="app_"], [class*="bg_"], [class*="base_"][data-fullscreen], [class*="base_"] > [data-window-chrome], [class*="content_"] > [class*="sidebar_"][data-collapsed], nav[class*="guilds_"], nav[class*="guilds_"] :is([class*="scroller_"], [class*="tree_"])) { background: transparent !important; }
+[data-lunar~="ui"] [class*="sidebar_"][data-collapsed]::after { display: none; }
+[data-lunar~="ui"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) {
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    margin: 0 4px 4px 0;
+    background: color-mix(in srgb, var(--t-panel) var(--t-alpha), transparent) !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+}
+[data-lunar~="ui"] [class*="page_"][data-collapsed] { width: calc(100% - 4px); height: calc(100% - 4px); }
+/* The frame sits on top of whatever is inside, so nothing can cover part of it */
+[data-lunar~="ui"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed])::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; box-shadow: var(--t-frame, inset 0 0 0 1px var(--t-veil)); }
+[data-lunar~="ui"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) :is(main, nav, aside, section[class*="themed_"], [class*="scrollerBase_"], [class*="chat_"], [class*="chatContent_"], [class*="privateChannels_"], [class*="searchBar_"]:not([class*="wVFOQW"]), [class*="members_"], [class*="membersWrap_"], [class*="nowPlayingColumn_"], [class*="tabBody_"], [class*="peopleColumn_"]) { background-color: transparent !important; }
+[data-lunar~="ui"] [class*="page_"] section[class*="themed_"] { background: transparent !important; border-bottom: 1px solid var(--t-veil) !important; box-shadow: none !important; }
+[data-lunar~="ui"] section[class*="panels_"] { background: var(--t-raised) !important; border: 1px solid var(--t-veil) !important; border-radius: 16px !important; box-shadow: 0 8px 24px rgb(0 0 0 / 25%); }
+[data-lunar~="ui"] section[class*="panels_"] > :first-child { border-radius: 14px 14px 0 0; }
+[data-lunar~="ui"] section[class*="panels_"] > :only-child { border-radius: 14px; }
+[data-lunar~="ui"] [class*="channelTextArea_"] { background: var(--t-raised) !important; border: 1px solid var(--t-veil) !important; border-radius: 18px !important; }
+[data-lunar~="ui"] [class*="channelTextArea_"] :is([class*="themedBackground"], [class*="scrollableContainer"], [class*="inner_"]) { background: transparent !important; }
+[data-lunar~="ui"] [role="menu"] { background: var(--t-raised) !important; border: 1px solid var(--t-veil) !important; border-radius: 14px !important; }
+[data-lunar~="ui"] [role="textbox"] { caret-color: var(--lunar-a); }
+[data-lunar~="ui"] li[id^="chat-messages-"] pre code { background: var(--t-back) !important; border: 1px solid var(--t-veil); border-radius: 12px; }
+[data-lunar~="ui"] li[id^="chat-messages-"] [class*="embedFull"] { background: var(--t-raised) !important; border-radius: 12px; }
+
+/* People's names look the same whether or not you're pointing at them */
+[data-lunar~="ui"] [class*="channel_"] > [class*="interactive_"]:not([class*="interactiveSelected_"]):hover { --interactive-text-hover: var(--t-muted); color: var(--t-muted) !important; }
+[data-lunar~="ui"] [class*="channel_"] > [class*="interactiveSelected_"]:hover { color: var(--t-text) !important; }
+[data-lunar~="ui"] :is([data-list-item-id^="members-"], [class*="peopleListItem_"]):hover :is([class*="name_"], [class*="username_"]) { opacity: inherit; text-shadow: none; }
+
+/* Server tags after names: a solid chip that shows on any background, never squeezed or cut */
+[data-lunar~="ui"] [class*="chipletContainerInner_"] { flex-shrink: 0; overflow: visible !important; padding: 0 6px; color: var(--t-text) !important; background: var(--t-chip) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lunar-a) 38%, transparent); text-shadow: none; }
+[data-lunar~="ui"] [class*="chipletContainerInner_"] > :is(span, div) { overflow: visible !important; }
+[data-lunar~="ui"] :is([class*="clanTag_"], [class*="clanTagChiplet_"], [class*="guildTag_"]) { flex-shrink: 0; overflow: visible !important; }
+
+/* ---------- Shapes ---------- */
+[data-lunar~="ui-islands"] { --t-frame: inset 0 0 0 1px var(--t-veil), inset 0 1px 0 rgb(255 255 255 / 12%); }
+[data-lunar~="ui-glass"] { --t-frame: inset 0 0 0 1px rgb(255 255 255 / 14%), inset 0 1px 0 rgb(255 255 255 / 30%); }
+[data-lunar~="ui-glass"] :is([class*="channelTextArea_"], section[class*="panels_"]) { background: color-mix(in srgb, var(--t-raised) 80%, transparent) !important; }
+
+[data-lunar~="ui-outline"] { --t-frame: inset 0 0 0 1px color-mix(in srgb, var(--lunar-a) 45%, transparent); }
+[data-lunar~="ui-outline"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 10px !important; }
+[data-lunar~="ui-outline"] :is([class*="channelTextArea_"], section[class*="panels_"], button[data-mana-component="button"], .lunar-tile) { border-radius: 6px !important; }
+[data-lunar~="ui-outline"] :is([class*="channelTextArea_"], section[class*="panels_"]) { border-color: color-mix(in srgb, var(--lunar-a) 45%, transparent) !important; }
+
+[data-lunar~="ui-paper"] { --t-frame: inset 0 0 0 1px var(--t-veil); }
+[data-lunar~="ui-paper"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 14px !important; }
+[data-lunar~="ui-paper"] section[class*="panels_"] { box-shadow: 0 2px 8px rgb(0 0 0 / 8%); }
+
+[data-lunar~="ui-neon"] { --t-frame: inset 0 0 0 1px var(--lunar-b), inset 0 0 26px -10px var(--lunar-b); }
+[data-lunar~="ui-neon"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 6px !important; }
+[data-lunar~="ui-neon"] [class*="channelTextArea_"] { border: 1px solid var(--lunar-a) !important; border-radius: 6px !important; box-shadow: 0 0 16px -4px var(--lunar-a); }
+
+[data-lunar~="ui-velvet"] { --t-frame: inset 0 0 0 1px var(--t-veil), inset 0 0 46px rgb(0 0 0 / 34%); }
+[data-lunar~="ui-velvet"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 24px !important; background: linear-gradient(180deg, color-mix(in srgb, var(--lunar-b) 20%, var(--t-panel)), var(--t-panel) 45%) !important; opacity: 0.94; }
+[data-lunar~="ui-velvet"] [class*="channelTextArea_"] { border-radius: 22px !important; }
+
+[data-lunar~="ui-gilded"] { --t-frame: inset 0 0 0 1px color-mix(in srgb, var(--lunar-a) 70%, transparent), inset 0 0 0 5px color-mix(in srgb, var(--t-panel) 80%, transparent), inset 0 0 0 6px color-mix(in srgb, var(--lunar-a) 35%, transparent); }
+[data-lunar~="ui-gilded"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 12px !important; }
+[data-lunar~="ui-gilded"] :is([class*="channelTextArea_"], section[class*="panels_"]) { border: 1px solid color-mix(in srgb, var(--lunar-a) 55%, transparent) !important; border-radius: 10px !important; }
+
+[data-lunar~="ui-crystal"] { --t-frame: inset 0 0 0 1px color-mix(in srgb, var(--lunar-a) 38%, transparent), inset 14px 14px 30px -24px #fff, inset -14px -14px 30px -24px var(--lunar-b); }
+[data-lunar~="ui-crystal"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 22px 8px 22px 8px !important; }
+[data-lunar~="ui-crystal"] :is([class*="channelTextArea_"], section[class*="panels_"]) { border-radius: 18px 6px 18px 6px !important; border-color: color-mix(in srgb, var(--lunar-a) 40%, transparent) !important; }
+
+[data-lunar~="ui-pixel"] { --t-frame: inset 0 0 0 3px var(--lunar-a); }
+[data-lunar~="ui-pixel"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], [class*="channelTextArea_"], section[class*="panels_"], [role="menu"], button[data-mana-component="button"], .lunar-tile, .lunar-popup, li[id^="chat-messages-"] img, [class*="folderButtonInner_"]) { border-radius: 0 !important; }
+[data-lunar~="ui-pixel"] :is([class*="channelTextArea_"], section[class*="panels_"], .lunar-tile) { box-shadow: 4px 4px 0 var(--lunar-b) !important; border: 2px solid var(--lunar-a) !important; }
+
+[data-lunar~="ui-bubbles"] { --t-frame: inset 0 0 0 2px color-mix(in srgb, var(--lunar-a) 34%, transparent); }
+[data-lunar~="ui-bubbles"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], [class*="channelTextArea_"]) { border-radius: 26px !important; }
+[data-lunar~="ui-bubbles"] :is(section[class*="panels_"], .lunar-tile) { border-radius: 20px !important; }
+[data-lunar~="ui-bubbles"] li[id^="chat-messages-"] [id^="message-content-"]:not(:empty) { width: fit-content; max-width: calc(100% - 24px); box-sizing: border-box; padding: 7px 14px !important; margin: 3px 0 0 !important; border-radius: 6px 18px 18px; background-color: var(--t-bubble, var(--t-raised)); box-shadow: inset 0 0 0 1px var(--t-veil); }
+
+
+/* ---------- Clear panels: nothing but the outline between you and the background ---------- */
+html[data-lunar~="ui-clear"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]), html[data-lunar~="ui-clear"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight, .custom-theme-background):not(.custom-user-profile-theme) {
+    --background-base-lowest: transparent !important; --background-base-lower: transparent !important; --background-base-low: transparent !important;
+    --background-surface-high: transparent !important; --background-surface-higher: transparent !important; --background-surface-highest: transparent !important;
+    --background-gradient-lowest: transparent !important; --background-gradient-lower: transparent !important; --background-gradient-low: transparent !important; --background-gradient-higher: transparent !important; --background-gradient-highest: transparent !important;
+    --card-background-default: var(--t-box) !important; --chat-background-default: transparent !important; --embed-background: var(--t-box) !important; --embed-background-alternate: var(--t-box) !important; --input-background-default: var(--t-box) !important;
+    --background-mod-subtle: transparent !important; --background-mod-muted: transparent !important; --control-secondary-background-default: var(--t-box) !important; --reaction-background-default: var(--t-box) !important; --interactive-background-hover: var(--t-tint) !important; --interactive-background-selected: var(--t-box) !important;
+    --background-code: color-mix(in srgb, var(--t-back) 45%, transparent) !important;
+    --border-subtle: var(--t-line) !important; --border-muted: var(--t-line) !important; --border-normal: var(--t-line) !important; --input-border-default: var(--t-line) !important; --control-secondary-border-default: var(--t-line) !important;
+}
+[data-lunar~="ui-clear"] { --t-bubble: color-mix(in srgb, var(--t-back) 52%, transparent); --t-line: color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent); --t-frame: inset 0 0 0 1.5px var(--t-line) !important; --t-veil: var(--t-line); --t-tint: color-mix(in srgb, var(--t-back) var(--t-alpha), transparent); --t-box: color-mix(in srgb, var(--t-back) calc(var(--t-alpha) + 12%), transparent); }
+[data-lunar~="ui-clear"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { background: var(--t-tint) !important; opacity: 1 !important; }
+[data-lunar~="ui-clear"] :is(:is([class*="sidebarList_"], [class*="page_"][data-collapsed]), :is([class*="channelTextArea_"], section[class*="panels_"]), nav[class*="guilds_"]) { --t-raised: transparent; }
+[data-lunar~="ui-clear"] :is([class*="channelTextArea_"], section[class*="panels_"]) { position: relative; background: var(--t-box) !important; box-shadow: none !important; border: 1.5px solid var(--t-line) !important; }
+[data-lunar~="ui-clear"] section[class*="panels_"] { position: absolute; }
+[data-lunar~="ui-clear"] li[id^="chat-messages-"] pre code { background: color-mix(in srgb, var(--t-back) 45%, transparent) !important; }
+[data-lunar~="ui"] .lunar-tile { background: var(--t-chip); color: var(--t-text); }
+[data-lunar~="ui-clear"] .lunar-tile { background: var(--t-chip); box-shadow: inset 0 0 0 1px var(--t-line); }
+[data-lunar~="ui-clear"] [class*="channelTextArea_"] { border-color: color-mix(in srgb, var(--lunar-box-a, var(--lunar-line-a, var(--lunar-a))) 62%, transparent) !important; }
+/* The list stops above your account box instead of running through it */
+html[data-lunar~="ui"]:not(#_) [class*="sidebarList_"] { margin-bottom: calc(var(--custom-app-panels-height, 56px) + 14px); }
+[data-lunar~="ui"] [class*="sidebarList_"] > :is(div, nav, section) { --custom-app-panels-height: 0px; }
+/* With an animated outline on, that outline is the only one */
+[data-lunar~="ui-framed"] { --t-frame: none !important; }
+html[data-lunar~="ui-framed"] :is([class*="channelTextArea_"], section[class*="panels_"]) { border: 0 !important; }
+/* Discord paints these black whenever its own light mode is on, whatever the theme */
+html[data-lunar~="ui"]:not(#_) :is([class*="iconForeground_"], section[class*="panels_"] button:not([class*="redGlow_"])) { color: var(--t-text) !important; }
+[data-lunar~="ui"] section[class*="panels_"] [class*="micButtonParent_"], [data-lunar~="ui"] section[class*="panels_"] [class*="audioButtonParent_"] { border-radius: 10px; background: var(--t-chip); }
+/* Profiles: your theme behind, with the person's own colors showing through */
+html[data-lunar~="ui-profiles"]:not(#_) .custom-user-profile-theme { --profile-gradient-overlay-color: color-mix(in srgb, var(--t-back) 74%, transparent) !important; color: var(--t-text); }
+/* Someone's own two colors, on their cards, buttons and status bubble. Only how light they are is held in range, so words stay readable on any color */
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme {
+    --user-profile-border: rgb(0 0 0 / 85%) !important;
+    --fp-line: 0 0 0 1px rgb(0 0 0 / 85%);
+}
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme[style*="--profile-gradient-primary-color"] {
+    --fp-card: oklch(from var(--profile-gradient-primary-color) clamp(0.22, l, 0.36) min(c, 0.17) h);
+    --fp-button: oklch(from var(--profile-gradient-secondary-color, var(--profile-gradient-primary-color)) clamp(0.28, l, 0.44) min(c, 0.19) h);
+    --fp-hover: oklch(from var(--profile-gradient-secondary-color, var(--profile-gradient-primary-color)) clamp(0.34, l, 0.5) min(c, 0.2) h);
+    --profile-gradient-overlay-color: color-mix(in srgb, var(--t-back) 46%, transparent) !important;
+    --user-profile-overlay-background: var(--fp-card) !important; --user-profile-overlay-background-hover: color-mix(in oklab, var(--fp-card) 88%, white) !important;
+    --user-profile-activity-toolbar-background: var(--fp-button) !important; --user-profile-toolbar-background: var(--fp-button) !important; --user-profile-note-background-focus: var(--fp-card) !important;
+    --custom-status-bubble-background: var(--fp-button) !important; --custom-status-bubble-background-color: var(--fp-button) !important;
+    --control-primary-background-default: var(--fp-button) !important; --control-primary-background-hover: var(--fp-hover) !important; --control-primary-background-active: var(--fp-hover) !important;
+    --control-secondary-background-default: var(--fp-button) !important; --control-secondary-background-hover: var(--fp-hover) !important; --control-secondary-background-active: var(--fp-hover) !important;
+    --control-primary-border-default: rgb(0 0 0 / 85%) !important; --control-primary-border-hover: rgb(0 0 0 / 85%) !important; --control-secondary-border-default: rgb(0 0 0 / 85%) !important; --control-secondary-border-hover: rgb(0 0 0 / 85%) !important;
+}
+html[data-lunar~="ui-profiles"][data-lunar~="ui-light"]:not(#_):not(#_) .custom-user-profile-theme[style*="--profile-gradient-primary-color"] {
+    --fp-card: oklch(from var(--profile-gradient-primary-color) clamp(0.9, l, 0.96) min(c, 0.06) h);
+    --fp-button: oklch(from var(--profile-gradient-secondary-color, var(--profile-gradient-primary-color)) clamp(0.82, l, 0.9) min(c, 0.1) h);
+    --fp-hover: oklch(from var(--profile-gradient-secondary-color, var(--profile-gradient-primary-color)) clamp(0.76, l, 0.85) min(c, 0.12) h);
+}
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme :is([class*="statusBubble"], [class*="customStatusBubble"], [class*="bannerButton_"]) { background-color: var(--fp-button, var(--t-raised)) !important; box-shadow: var(--fp-line); }
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme :is([class*="statusBubbleOuter"], [class*="statusBubbleContainer"], [class*="statusBubbleWrapper"]) { background: none !important; box-shadow: none; }
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme :is(button[data-mana-component="button"], button[class*="lookFilled_"], [class*="overlay_"], [class*="card_"], [class*="activityCard"], [class*="cardWrapper"]) { box-shadow: var(--fp-line); }
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme :is(button[data-mana-component="button"], button[class*="lookFilled_"]):not([class*="Red"], [class*="critical"]) { background-color: var(--fp-button, var(--control-secondary-background-default)) !important; }
+html[data-lunar~="ui-profiles"]:not(#_):not(#_) .custom-user-profile-theme :is(button[data-mana-component="button"], button[class*="lookFilled_"]):not([class*="Red"], [class*="critical"]):hover { background-color: var(--fp-hover, var(--control-secondary-background-hover)) !important; }
+/* Scallops and lace hang behind what's in the header, never over it */
+[data-lunar~="ui"] [class*="page_"][data-collapsed] { isolation: isolate; }
+[data-lunar~="ui"] [class*="page_"][data-collapsed]::before { z-index: -1 !important; }
+/* The box around whatever's open, the search boxes, and cards such as Active Now */
+[data-lunar~="ui-clear"] :is([class*="interactiveSelected_"], [class*="searchBar_"] > [class*="inner_"], [class*="itemCard_"], [class*="searchBarComponent_"]) { background-color: var(--t-box) !important; box-shadow: inset 0 0 0 1px var(--t-line); border-radius: 10px; }
+/* One soft shadow in the theme's darkest color keeps words easy to read over a picture */
+[data-lunar~="ui-clear"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], nav[class*="guilds_"], section[class*="panels_"]) { text-shadow: 0 0 2px var(--t-back); }
+/* Weighs nothing, so Discord's own glow on neon names still shows */
+:where([data-lunar~="ui-clear"] [data-username-with-effects]), :where([data-lunar~="ui-clear"] [class*="usernameGradient_"]), [data-lunar~="ui-clear"] :is(.lunar-tile, .messagelogger-deleted) { text-shadow: none; }
+html[data-lunar~="ui-clear"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed], nav[class*="guilds_"], section[class*="panels_"]), html[data-lunar~="ui-clear"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed], nav[class*="guilds_"], section[class*="panels_"]) :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight) { --text-muted: var(--t-quiet, color-mix(in srgb, var(--t-text) 80%, var(--t-muted))) !important; --channels-default: var(--t-text) !important; --icon-muted: color-mix(in srgb, var(--t-text) 75%, var(--t-muted)) !important; --input-placeholder-text-default: color-mix(in srgb, var(--t-text) 75%, var(--t-muted)) !important; --interactive-text-default: var(--t-text) !important; }
+[data-lunar~="ui-clear"] [class*="channel_"] > [class*="interactive_"]:not([class*="interactiveSelected_"]):is(*, :hover) { --interactive-text-hover: var(--text-muted); color: var(--text-muted) !important; }
+/* Menus and popups float over text, so they're frosted glass and not fully clear */
+[data-lunar~="ui-clear"] :is([role="menu"], .lunar-popup, [class*="tooltip_"], [data-lunar-box]) { background: color-mix(in srgb, var(--t-solid) 74%, transparent) !important; backdrop-filter: blur(12px); }
+
+/* ---------- Shapes that replace the clear panels, so these themes look nothing like the others ---------- */
+html:is([data-lunar~="ui-brutal"], [data-lunar~="ui-terminal"], [data-lunar~="ui-chrome"]):not(#_):not(#_) .lunar-frame:not(.lunar-frame-demo .lunar-frame) { display: none; }
+html[data-lunar~="ui-brutal"]:not(#_):not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { background: var(--t-panel) !important; border: 3px solid var(--t-text) !important; border-radius: 4px !important; text-shadow: none; }
+html[data-lunar~="ui-brutal"]:not(#_):not(#_) :is([class*="channelTextArea_"], section[class*="panels_"]) { background: var(--t-solid) !important; border: 3px solid var(--t-text) !important; border-radius: 3px !important; box-shadow: 4px 4px 0 var(--lunar-b) !important; text-shadow: none; }
+html[data-lunar~="ui-brutal"]:not(#_) :is(button[data-mana-component="button"], .lunar-tile, .lunar-button) { border-radius: 3px !important; }
+html[data-lunar~="ui-brutal"]:not(#_) [class*="interactiveSelected_"] { border-radius: 2px !important; box-shadow: inset 0 0 0 2px var(--t-text) !important; }
+html[data-lunar~="ui-terminal"]:not(#_):not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { background: color-mix(in srgb, var(--t-back) 93%, transparent) !important; border: 1px dashed var(--lunar-a) !important; border-radius: 0 !important; }
+html[data-lunar~="ui-terminal"]:not(#_):not(#_) :is([class*="channelTextArea_"], section[class*="panels_"]) { background: var(--t-back) !important; border: 1px dashed var(--lunar-a) !important; border-radius: 0 !important; box-shadow: none !important; }
+html[data-lunar~="ui-terminal"]:not(#_) :is(button[data-mana-component="button"], .lunar-tile, [role="menu"], [class*="interactiveSelected_"]) { border-radius: 0 !important; }
+[data-lunar~="ui-terminal"] li[id^="chat-messages-"] [id^="message-content-"]:not(:empty)::before { content: "> "; color: var(--lunar-a); }
+html[data-lunar~="ui-chrome"] { --t-metal: linear-gradient(170deg, #fff, var(--lunar-a) 22%, var(--lunar-b) 48%, #fff 52%, var(--lunar-a) 74%, var(--lunar-b)); }
+html[data-lunar~="ui-chrome"]:not(#_):not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed], [class*="channelTextArea_"], section[class*="panels_"]) { border: 2.5px solid transparent !important; background: linear-gradient(color-mix(in srgb, var(--t-panel) 88%, transparent), color-mix(in srgb, var(--t-panel) 88%, transparent)) padding-box, var(--t-metal) border-box !important; border-radius: 16px !important; box-shadow: none !important; }
+html[data-lunar~="ui-chrome"]:not(#_) .lunar-button-main { color: #14161c; background: var(--t-metal); }
+
+/* The moon in the server list stands on its own */
+.lunar-tile.lunar-dock-tile, .lunar-tile.lunar-dock-tile:is(:hover, :focus-visible) { background: none; box-shadow: none; }
+.lunar-tile.lunar-dock-tile::before { display: none; }
+.lunar-dock-tile img { transition: transform 0.18s ease-out, filter 0.2s; }
+.lunar-dock-tile:hover img { transform: scale(1.08); filter: drop-shadow(0 0 6px var(--lunar-a, #e0233f)); }
+
+/* ---------- Home button ---------- */
+/* The home button is the Fatal sword. slash.ts plays the swing on a canvas of its own, and the still one steps aside meanwhile */
+.lunar-slash { position: fixed; z-index: 1000; pointer-events: none; }
+html[data-lunar~="ui-home"]:not(#_):not(#_) [data-list-item-id="guildsnav___home"][data-lunar-slash] [class*="childWrapper_"]::before { opacity: 0; transition: none; }
+html[data-lunar~="ui-home"]:not(#_):not(#_):not(#_) [data-list-item-id="guildsnav___home"], html[data-lunar~="ui-home"]:not(#_):not(#_):not(#_) [data-list-item-id="guildsnav___home"] [class*="childWrapper_"] { background: none !important; border-color: transparent !important; box-shadow: none !important; outline-color: transparent; }
+html[data-lunar~="ui-home"]:not(#_):not(#_):not(#_) [data-list-item-id="guildsnav___home"] [class*="childWrapper_"] { position: relative; overflow: visible; }
+/* The swing reaches past the icon's own square, so nothing around it may cut it off */
+html[data-lunar~="ui-home"]:not(#_):not(#_) nav[class*="guilds_"] :is(:is(svg, foreignObject):has([data-list-item-id="guildsnav___home"]), [data-list-item-id="guildsnav___home"] :is(svg, foreignObject):has([class*="childWrapper_"])) { overflow: visible !important; mask: none !important; }
+[data-lunar~="ui-home"] [data-list-item-id="guildsnav___home"] [class*="childWrapper_"] svg { visibility: hidden !important; }
+html[data-lunar~="ui-home"]:not(#_):not(#_) [data-list-item-id="guildsnav___home"] [class*="childWrapper_"]::before { content: "" !important; position: absolute; inset: 1px; background: var(--lunar-sword) center / contain no-repeat; filter: drop-shadow(0 0 3px rgb(255 40 66 / 55%)); transform-origin: 78% 22%; transition: filter 0.2s; }
+html[data-lunar~="ui-home"]:not(#_):not(#_) [data-list-item-id="guildsnav___home"]:hover [class*="childWrapper_"]::before { filter: drop-shadow(0 0 4px rgb(255 40 66 / 80%)); }
+
+/* ---------- Floating things. Only transform and opacity move, so the graphics card does the work ---------- */
+/* Behind the panels, so nothing drifts across your messages */
+.lunar-sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+.lunar-sky i { position: absolute; font-style: normal; line-height: 1; opacity: 0; will-change: transform, opacity; animation: lunar-sky-fall 20s linear infinite; }
+.lunar-sky-fall i { top: -40px !important; }
+.lunar-sky-rise i { top: 100% !important; animation-name: lunar-sky-rise; }
+.lunar-sky-float i { animation-name: lunar-sky-float; animation-timing-function: ease-in-out; }
+.lunar-sky-twinkle i { animation-name: lunar-sky-twinkle; animation-timing-function: ease-in-out; }
+@keyframes lunar-sky-fall { 8%, 88% { opacity: 0.95; } 100% { transform: translate(var(--sway), 108vh) rotate(320deg); opacity: 0; } }
+@keyframes lunar-sky-rise { 8%, 80% { opacity: 0.9; } 100% { transform: translate(var(--sway), -108vh) rotate(-60deg); opacity: 0; } }
+@keyframes lunar-sky-float { 20%, 80% { opacity: 0.85; } 50% { transform: translate(var(--sway), -70px) rotate(16deg); } }
+@keyframes lunar-sky-twinkle { 50% { opacity: 1; transform: scale(1.25); } }
+
+/* ---------- Background ---------- */
+.lunar-wall { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; contain: strict; }
+.lunar-wall > div { position: absolute; will-change: transform; }
+.lunar-wall-art { inset: 0; background: var(--t-scene) center / cover no-repeat; }
+.lunar-wall-moving { inset: -5% !important; animation: lunar-wall-drift 46s ease-in-out infinite alternate; }
+.lunar-wall > canvas { position: absolute; }
+.lunar-wall-own { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lunar-wall .lunar-wall-shade { inset: 0; background: var(--t-back); opacity: var(--dim, 0); }
+.lunar-wall-paused, .lunar-wall-paused * { animation-play-state: paused !important; }
+@keyframes lunar-wall-drift { from { transform: translate(-3.6%, 2.4%); } 50% { transform: translate(1.6%, -2.6%); } to { transform: translate(3.6%, 1.8%); } }
+@keyframes lunar-wall-slide { to { transform: translate(var(--x), var(--y)); } }
+@keyframes lunar-wall-grid { from { transform: rotateX(62deg) translateY(0); } to { transform: rotateX(62deg) translateY(80px); } }
+@media (prefers-reduced-motion: reduce) { .lunar-wall * { animation: none !important; } }
+.lunar-walls { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lunar-wall-thumb { position: relative; height: 90px; border-radius: 14px; overflow: hidden; }
+.lunar-wall-thumb[data-on="true"] { box-shadow: 0 0 0 2px var(--background-base-low), 0 0 0 4px var(--lunar-a); }
+.lunar-wall-thumb button:first-child { all: unset; display: block; width: 100%; height: 100%; cursor: pointer; }
+.lunar-wall-thumb :is(img, video) { width: 100%; height: 100%; object-fit: cover; }
+.lunar-wall-x { all: unset; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; line-height: 22px; text-align: center; font-size: 12px; border-radius: 50%; color: #fff; background: rgb(0 0 0 / 70%); cursor: pointer; }
+.lunar-wall-add { all: unset; box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 2px; height: 90px; padding: 0 12px; border-radius: 14px; font-size: 12px; text-align: center; color: var(--text-muted); border: 2px dashed var(--border-strong); cursor: pointer; }
+.lunar-wall-add b { font-size: 22px; line-height: 1; color: var(--text-default); }
+.lunar-wall-add:hover { border-color: var(--lunar-a); color: var(--text-default); }
+.lunar-field input[type="range"] { width: 100%; accent-color: var(--lunar-a); }
+
+/* ---------- Startup ---------- */
+.lunar-intro { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle, color-mix(in srgb, var(--a) 26%, var(--back)), var(--back) 65%); color: var(--ink); animation: lunar-intro-out 0.6s ease-in 2.7s forwards; }
+.lunar-intro-mark { display: grid; justify-items: center; gap: 14px; animation: lunar-intro-mark 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) 0.3s backwards; }
+.lunar-intro-mark span { font-size: 92px; line-height: 1; }
+.lunar-intro-mark { color: var(--ink); } .lunar-intro-mark strong { font-size: 30px; }
+.lunar-intro i { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); font-style: normal; font-size: 30px; }
+@keyframes lunar-intro-out { to { opacity: 0; transform: scale(1.12); } }
+@keyframes lunar-intro-mark { from { opacity: 0; transform: scale(0.3) rotate(-18deg); } }
+.lunar-intro-bloom i { left: 50%; top: 50%; animation: lunar-intro-bloom 1.7s cubic-bezier(0.1, 0.8, 0.3, 1) calc(0.35s + var(--n) * 25ms) both; }
+@keyframes lunar-intro-bloom { from { transform: translate(-50%, -50%) rotate(calc(var(--n) * 25.7deg)) translateY(0) scale(0); } to { transform: translate(-50%, -50%) rotate(calc(var(--n) * 25.7deg)) translateY(-250px) scale(1.3); } }
+.lunar-intro-fall i { top: -50px; animation: lunar-intro-fall calc(1.6s + var(--y) * 1.4s) linear both; }
+@keyframes lunar-intro-fall { to { transform: translateY(112vh) rotate(300deg); } }
+.lunar-intro-rise i { top: 100%; animation: lunar-intro-rise calc(1.6s + var(--y) * 1.4s) ease-out both; }
+@keyframes lunar-intro-rise { to { transform: translateY(-112vh); } }
+.lunar-intro-curtain::before, .lunar-intro-curtain::after { content: ""; position: absolute; top: 0; bottom: 0; width: 51%; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--b) 50%, #000) 0 26px, color-mix(in srgb, var(--b) 72%, #000) 26px 52px); animation: lunar-intro-left 1.3s cubic-bezier(0.7, 0, 0.3, 1) 0.25s both; z-index: 1; }
+.lunar-intro-curtain::before { left: 0; }
+.lunar-intro-curtain::after { right: 0; animation-name: lunar-intro-right; }
+.lunar-intro-curtain i { opacity: 0.6; }
+@keyframes lunar-intro-left { to { transform: translateX(-100%); } }
+@keyframes lunar-intro-right { to { transform: translateX(100%); } }
+.lunar-intro-glitch .lunar-intro-mark { animation: lunar-intro-glitch 0.9s steps(1) both; }
+.lunar-intro-glitch::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 3px, rgb(0 0 0 / 28%) 3px 6px); }
+.lunar-intro-glitch i { opacity: 0; animation: lunar-intro-pop 0.4s steps(3) calc(0.4s + var(--n) * 90ms) forwards; }
+@keyframes lunar-intro-pop { to { opacity: 0.85; } }
+@keyframes lunar-intro-glitch { 0% { opacity: 0; transform: translate(-60px, 20px) skewX(30deg); } 20% { opacity: 1; transform: translate(34px, -12px) skewX(-22deg); } 35% { opacity: 0; } 50% { opacity: 1; transform: translate(-14px, 6px) scaleY(1.5); } 65% { transform: translate(10px, 0) skewX(10deg); } 80%, 100% { opacity: 1; transform: none; } }
+.lunar-intro-eclipse b { position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #fff; box-shadow: 0 0 46px 8px var(--a), 0 0 150px 30px color-mix(in srgb, var(--b) 60%, transparent); animation: lunar-intro-sun 2.6s ease-in-out both; }
+.lunar-intro-eclipse b + b { background: var(--back); box-shadow: none; animation: lunar-intro-moon 2.6s cubic-bezier(0.45, 0, 0.3, 1) both; }
+.lunar-intro-eclipse .lunar-intro-mark { margin-top: 330px; animation-delay: 1.3s; }
+.lunar-intro-eclipse .lunar-intro-mark span { display: none; }
+@keyframes lunar-intro-sun { from { opacity: 0; } 20% { opacity: 1; } 62% { filter: none; } 70% { filter: brightness(1.8); } }
+@keyframes lunar-intro-moon { from { transform: translate(250px, -140px); } 62%, to { transform: none; } }
+
+/* ---------- Discord's settings, over your background instead of over the chat ---------- */
+[data-settings-sidebar-item] { animation: lunar-settings-seen 1ms; }
+@keyframes lunar-settings-seen { from { outline-color: transparent; } }
+[data-lunar~="settings-open"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed], nav[class*="guilds_"], section[class*="panels_"]), [data-lunar~="settings-open"] :is(.lunar-pet, .lunar-frame) { visibility: hidden !important; }
+[data-lunar~="settings-open"] [data-lunar-settings] .lunar-frame { visibility: visible !important; }
+[data-lunar~="settings-open"] [class*="backdrop_"] { background: transparent !important; backdrop-filter: none !important; }
+html[data-lunar~="settings-open"]:not(#_) [data-lunar-settings], html[data-lunar~="settings-open"]:not(#_) [data-lunar-settings] :is(.theme-dark, .theme-light, .theme-darker, .theme-midnight, .custom-theme-background):not(.custom-user-profile-theme) {
+    --t-line: color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent); --t-box: color-mix(in srgb, var(--t-back) 40%, transparent);
+    --background-base-lowest: transparent !important; --background-base-lower: transparent !important; --background-base-low: transparent !important; --background-surface-high: transparent !important; --modal-background: transparent !important; --modal-footer-background: var(--t-box) !important;
+    --background-gradient-lowest: transparent !important; --background-gradient-lower: transparent !important; --background-gradient-low: transparent !important; --background-gradient-higher: transparent !important; --background-gradient-highest: transparent !important;
+    --card-background-default: var(--t-box) !important; --input-background-default: var(--t-box) !important; --background-surface-higher: var(--t-box) !important; --background-surface-highest: var(--t-box) !important;
+    --border-subtle: var(--t-line) !important; --border-muted: var(--t-line) !important; --border-normal: var(--t-line) !important; --text-muted: var(--t-quiet, color-mix(in srgb, var(--t-text) 80%, var(--t-muted))) !important; --interactive-text-default: var(--t-text) !important;
+}
+[data-lunar~="settings-open"] [data-lunar-settings] { background: color-mix(in srgb, var(--t-back) 62%, transparent) !important; border-radius: 18px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent) !important; }
+/* While settings are open: the chat behind them isn't drawn at all, and nothing behind them moves */
+[data-lunar~="settings-open"] [class*="page_"][data-collapsed] { content-visibility: hidden; }
+[data-lunar~="settings-open"] .lunar-sky { display: none; } [data-lunar~="settings-open"] .lunar-wall, [data-lunar~="settings-open"] .lunar-wall * { animation-play-state: paused !important; }
+/* The part that scrolls gets a layer of its own, so moving it doesn't draw everything again (index.tsx finds it) */
+[data-lunar-scroller] { will-change: transform; }
+[data-lunar-scrolling] :is(.lunar-frame i, [id^="message-content-"]) { animation-play-state: paused !important; }
+[data-lunar~="settings-open"] [data-lunar-settings] > * { background-color: transparent !important; }
+
+/* ---------- Gallery ---------- */
+.lunar-theme-head { display: flex; align-items: baseline; gap: 10px; margin-top: 18px; color: var(--text-default); }
+.lunar-theme-head h3 { margin: 0; font-size: 19px; }
+.lunar-theme-head span { padding: 1px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--lunar-on, #101114); background: linear-gradient(120deg, var(--lunar-a), var(--lunar-b)); }
+.lunar-theme-head small { color: var(--text-muted); font-size: 13px; }
+.lunar-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin: 16px 0 28px; }
+.lunar-theme { all: unset; content-visibility: auto; contain-intrinsic-size: 210px 200px; box-sizing: border-box; position: relative; display: grid; gap: 3px; padding: 8px 8px 12px; border-radius: 18px; background: var(--background-base-low); color: var(--text-default); cursor: pointer; transition: transform 0.18s; }
+.lunar-theme:hover { transform: translateY(-3px); }
+.lunar-theme strong { padding: 6px 6px 0; }
+.lunar-theme small { padding: 0 6px; font-size: 12px; color: var(--text-muted); }
+.lunar-theme[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--lunar-a), 0 0 0 4px var(--lunar-b); }
+.lunar-swatch { position: relative; overflow: hidden; display: grid; grid-template-columns: 26px 1fr; gap: 6px; height: 132px; padding: 10px 8px 8px; border-radius: 12px; background-size: cover !important; }
+.lunar-swatch > * { position: relative; }
+.lunar-swatch-rail { display: grid; align-content: start; gap: 6px; }
+.lunar-swatch-rail i { display: grid; place-items: center; width: 26px; height: 26px; font-style: normal; font-size: 14px; }
+.lunar-swatch-page { overflow: hidden; position: relative; display: grid; align-content: start; gap: 7px; padding: 16px 10px 8px; margin-top: 26px; }
+.lunar-swatch-line { display: flex; align-items: center; gap: 6px; }
+.lunar-swatch-line i { width: 9px; height: 9px; border-radius: 50%; }
+.lunar-swatch-line span { height: 5px; border-radius: 3px; }
+.lunar-swatch-box { height: 15px; margin-top: 2px; }
+.lunar-new { margin-left: 6px; padding: 1px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; color: var(--lunar-on, #101114); background: linear-gradient(120deg, var(--lunar-a), var(--lunar-b)); }
+.lunar-pick { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.lunar-pick button { all: unset; display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; font-size: 19px; cursor: pointer; transition: transform 0.15s; }
+.lunar-pick button:hover { transform: scale(1.12); }
+.lunar-pick button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--background-base-lowest), 0 0 0 4px var(--lunar-a); }
+.lunar-wall-link { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; }
+.lunar-button:disabled { opacity: 0.5; cursor: default; }

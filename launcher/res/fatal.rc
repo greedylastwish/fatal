@@ -1,0 +1,21 @@
+1 ICON "fatal.ico"
+1 24 "fatal.manifest"
+1 VERSIONINFO
+FILEVERSION 12,3,0,0
+PRODUCTVERSION 12,3,0,0
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "Fatal"
+   VALUE "FileVersion", "12.3.0"
+   VALUE "ProductName", "Fatal"
+   VALUE "OriginalFilename", "Fatal.exe"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END

@@ -1,0 +1,25 @@
+.lunar-type { position: fixed; inset: 0; z-index: 96; pointer-events: none; contain: strict; }
+.lunar-type i { position: absolute; font-style: normal; will-change: transform, opacity; }
+.lunar-type-letter { translate: -100% 0; white-space: pre; font-weight: 700 !important; background: linear-gradient(135deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); background-clip: text; -webkit-text-fill-color: transparent; }
+.lunar-type-glyph { translate: -75% 0; }
+.lunar-type-key { translate: -65% 0; display: grid; place-items: center; min-width: 30px; height: 30px !important; line-height: 30px !important; font-weight: 800 !important; border-radius: 9px; color: var(--lunar-on, #101114); background: linear-gradient(160deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); box-shadow: 0 4px 0 color-mix(in srgb, var(--lunar-b, #818cf8) 55%, #000), 0 8px 14px rgb(0 0 0 / 35%); }
+.lunar-type-glow { translate: -62% -20%; width: 54px; height: 40px !important; border-radius: 50%; background: radial-gradient(closest-side, var(--lunar-a, #c7d2fe), transparent); }
+.lunar-type-ring { translate: -70% 0; width: 26px; height: 26px !important; box-sizing: border-box; border-radius: 50%; border: 2.5px solid var(--lunar-a, #c7d2fe); }
+.lunar-type-dot { translate: -6px 0; width: 5px; height: 5px !important; border-radius: 50%; background: var(--lunar-a, #c7d2fe); box-shadow: 0 0 8px var(--lunar-b, #818cf8); }
+.lunar-type-dot:nth-child(2n) { background: var(--lunar-b, #818cf8); }
+.lunar-type-hot { background: #fdba74 !important; box-shadow: 0 0 8px #ef4444; }
+.lunar-type-streak { translate: -100% 0; width: 110px; background: linear-gradient(90deg, transparent, var(--lunar-b, #818cf8), var(--lunar-a, #c7d2fe)) center / 100% 3px no-repeat; }
+.lunar-type-blot { translate: -60% 0; width: 15px; height: 15px !important; border-radius: 58% 42% 55% 45%; background: linear-gradient(135deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); }
+.lunar-type-bubble { translate: -70% 0; width: 18px; height: 18px !important; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--lunar-a, #c7d2fe); background: radial-gradient(circle at 30% 30%, #fff9, transparent 45%); }
+
+.lunar-type-block { translate: -100% 0; width: 0.62em; min-width: 9px; background: var(--lunar-a, #c7d2fe); mix-blend-mode: difference; }
+.lunar-type-under { translate: -100% 0; width: 11px; transform-origin: 0 50%; background: linear-gradient(var(--lunar-a, #c7d2fe) 0 0) 0 100% / 100% 2px no-repeat; }
+/* ---------- Text cursor ---------- */
+[data-lunar-caret] { caret-color: transparent !important; }
+.lunar-caret { position: fixed; top: 0; left: 0; z-index: 97; pointer-events: none; will-change: transform; } .lunar-caret::before { content: ""; position: absolute; inset: 1px auto 1px 0; width: 2px; background: var(--lunar-a, #c7d2fe); }
+.lunar-caret-thick::before { width: 4px; border-radius: 2px; } .lunar-caret-block::before { width: 10px; opacity: 0.55; } .lunar-caret-under::before { top: auto; bottom: 0; width: 10px; height: 2.5px; }
+.lunar-caret-beam::before { left: -2.5px; width: 7px; background: linear-gradient(var(--lunar-a, #c7d2fe) 0 0) 50% 50% / 1.6px 100%, linear-gradient(var(--lunar-a, #c7d2fe) 0 0) 0 0 / 100% 1.6px, linear-gradient(var(--lunar-a, #c7d2fe) 0 0) 0 100% / 100% 1.6px; background-repeat: no-repeat; }
+.lunar-caret-glow::before { width: 2.5px; border-radius: 2px; box-shadow: 0 0 9px 1px var(--lunar-a, #c7d2fe); } .lunar-caret-drop::before { left: -3px; top: auto; bottom: 1px; width: 8px; height: 8px; border-radius: 0 50% 50% 50%; rotate: 45deg; } .lunar-caret-drop::after { content: ""; position: absolute; inset: 1px auto 6px 0; width: 1.6px; background: var(--lunar-a, #c7d2fe); }
+.lunar-blink-smooth::before { animation: lunar-blink 1.15s ease-in-out 9 alternate; } .lunar-blink-blink::before { animation: lunar-blink 0.55s steps(1) 18 alternate; } .lunar-blink-expand::before { animation: lunar-blink-expand 0.62s ease-in-out 16 alternate; }
+@keyframes lunar-blink { from { opacity: 1; } to { opacity: 0.04; } } @keyframes lunar-blink-expand { from { transform: none; } to { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .lunar-caret::before { animation: none !important; } }

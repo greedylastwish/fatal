@@ -1,0 +1,38 @@
+/*
+ * Fatal, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/**
+ * Corner ornaments. Each is one drawing for a top left corner on a 120 grid; the other three are the same one turned over.
+ * They sit behind the text of the chat panel, so they never cover a word
+ */
+const L = (d: string, w = 1.4, more = "") => `<path d='${d}' fill='none' stroke='#000' stroke-width='${w}' ${more.includes("linecap") ? "" : "stroke-linecap='round'"} stroke-linejoin='round' ${more}/>`;
+const F = (d: string, o = 1) => `<path d='${d}' fill='#000' fill-rule='evenodd'${o < 1 ? ` opacity='${o}'` : ""}/>`;
+const O = (x: number, y: number, r: number, w = 0) => w ? `<circle cx='${x}' cy='${y}' r='${r}' fill='none' stroke='#000' stroke-width='${w}'/>` : `<circle cx='${x}' cy='${y}' r='${r}' fill='#000'/>`;
+const turn = (n: number, x: number, y: number, body: string, from = 0, by = 360 / n) => Array.from({ length: n }, (_, i) => `<g transform='rotate(${from + i * by} ${x} ${y})'>${body}</g>`).join("");
+const spark = (x: number, y: number, k: number) => `<path transform='translate(${x} ${y}) scale(${k})' d='M0-9Q1.5-1.5 9 0 1.5 1.5 0 9-1.5 1.5-9 0-1.5-1.5 0-9Z'/>`;
+const leaf = (x: number, y: number, r: number, k = 1) => `<path transform='translate(${x} ${y}) rotate(${r}) scale(${k})' d='M0 0C5-6 6-13 0-20-6-13-5-6 0 0Z'/>`;
+const rose = (x: number, y: number, k: number) => `<g transform='translate(${x} ${y}) scale(${k})'>${L("M0 0c-3-3 1-7 4-4s0 9-5 8-7-8-2-12 13-3 14 4-5 13-12 12-13-8-10-15", 1.7)}</g>`;
+
+export const PACKS: Record<string, [name: string, about: string, art: string]> = {
+    gothic: ["Gothic tracery", "Pointed arches hanging from a double rule, with a quatrefoil in the corner", (() => {
+        const row = L("M46 6H116M46 10H116", 1.1) + [0, 1, 2].map(i => `<g transform='translate(${48 + i * 22} 10)' opacity='${1 - i * 0.22}'>${L("M0 0V7C0 16 5 22 10 28 15 22 20 16 20 7V0", 1.5)}${L("M4 0V7C4 12 7 16 10 20 13 16 16 12 16 7V0", 0.9)}</g>`).join("") + F("M112 5h5l-2.500 9Z".replace(".500", ".5"));
+        return row + `<g transform='matrix(0 1 1 0 0 0)'>${row}</g>` + O(25, 25, 20, 1.6) + O(25, 25, 16.5, 0.8) + turn(4, 25, 25, O(25, 17.5, 6, 1.4)) + F("M25 21 29 25 25 29 21 25Z");
+    })()],
+    celestial: ["Celestial", "Orbits, a crescent and four-point stars", O(0, 0, 46, 1.1) + O(0, 0, 70, 0.8) + `<circle cx='0' cy='0' r='92' fill='none' stroke='#000' stroke-width='.8' stroke-dasharray='1.5 7'/>` + O(32, 33, 4.5) + O(66, 23, 2.6) + O(20, 90, 3.2, 1.2) + F("M22 8A13 13 0 1 0 25 23 10.5 10.5 0 0 1 22 8Z") + spark(58, 58, 0.9) + spark(94, 24, 0.55) + spark(28, 64, 0.5) + spark(80, 84, 0.36)],
+    floral: ["Climbing vine", "Leaves and small open flowers", L("M4 116C10 84 2 64 16 44S44 16 66 14 98 8 116 4", 1.6) + [[8, 92, 62], [7, 76, -70], [13, 52, 74], [22, 36, -38], [40, 22, 108], [58, 15, -8], [80, 12, 168], [98, 8, 20]].map(([x, y, r]) => leaf(x, y, r, 0.95)).join("") + [[24, 30, 1], [70, 24, 0.7], [18, 66, 0.62]].map(([x, y, k]) => `<g transform='translate(${x} ${y}) scale(${k})'>${turn(5, 0, 0, F("M0-3C5-6 5-14 0-17-5-14-5-6 0-3Z"))}</g>`).join("")],
+    thorns: ["Briar", "Dark roses on thorned stems", L("M5 118C16 92 2 74 14 54 24 38 46 40 58 24 68 11 92 16 118 5", 2.2) + F("M10 86 0 82 9 78ZM10 62 22 66 13 55ZM30 42 27 30 38 38ZM52 31 64 38 57 26ZM78 16 80 4 86 14ZM100 11 106 21 107 9Z") + rose(24, 24, 1.5) + rose(74, 28, 0.8) + rose(24, 80, 0.7) + leaf(38, 30, 72) + leaf(18, 40, 196) + leaf(86, 22, 110, 0.8)],
+    circuit: ["Cyber brackets", "Stepped brackets, ticks and data marks", L("M6 78V22L22 6H78M6 90V100M90 6H100M14 66V26L26 14H66", 1.8, "stroke-linecap='butt'") + F("M6 104h5v10H6ZM104 6h10v5h-10ZM20 32h14v3H20ZM20 38h22v3H20ZM20 44h9v3h-9ZM46 14h16v4H46Z") + [0, 1, 2, 3, 4, 5].map(i => `<path d='M${22 + i * 5} 54v${i % 3 ? 4 : 8}' stroke='#000' stroke-width='1.2'/>`).join("")],
+    minimal: ["Crop marks", "Four small corners, nothing else", L("M10 34V10H34", 1.6, "stroke-linecap='butt'")],
+    metal: ["Riveted plate", "A brushed corner bracket with screws", F("M4 4H92L80 18H30Q18 18 18 30V80L4 92ZM12 12V74L14 72V28Q14 14 28 14H72L74 12Z", 0.92) + [[11, 11], [56, 11], [11, 56]].map(([x, y]) => `<g>${O(x, y, 4.6)}<path d='M${x - 3} ${y + 3}l6-6' stroke='#fff' stroke-width='1.4'/></g>`).join("") + L("M24 40V30Q24 24 30 24H40", 1)],
+    vintage: ["Deco fan", "Stepped lines and a sunburst from the twenties", turn(9, 6, 6, `<path d='M6 26V58' stroke='#000' stroke-width='1.3'/>`, 0, -11.25) + `<path d='M6 24A18 18 0 0 0 24 6M6 62A56 56 0 0 0 62 6M6 67A61 61 0 0 0 67 6' fill='none' stroke='#000' stroke-width='1.3'/>` + L("M6 116V72M12 104V72M18 92V72M116 6H72M104 12H72M92 18H72", 1.3, "stroke-linecap='butt'")],
+    japanese: ["Waves and clouds", "Seigaiha waves with a curl of cloud", [[0, 0], [28, 0], [56, 0], [84, 0], [14, 14], [42, 14], [70, 14], [0, 28], [28, 28], [56, 28], [14, 42], [42, 42], [0, 56], [28, 56], [14, 70], [0, 84]].map(([x, y]) => `<g opacity='${(1 - (x + y) / 125).toFixed(2)}'>${[14, 9.5, 5].map(r => `<path d='M${x - r} ${y + 14}A${r} ${r} 0 0 1 ${x + r} ${y + 14}' fill='none' stroke='#000' stroke-width='1.2'/>`).join("")}</g>`).join("") + L("M70 58c12 0 14-14 4-16-8-1-11 9-4 11M70 58H104M60 66H88", 1.6)],
+    ribbon: ["Magical ribbon", "A looping ribbon, a bow and stars", L("M4 112C22 96 2 78 20 64S44 60 40 44 60 22 68 34 80 24 84 14 104 18 114 4", 3.2, "opacity='.9'") + `<g transform='translate(8 8) scale(1.9)'><path d='M10 10.2C8 7.5 5.6 6 2.8 5.7c-.8 4-.8 7.7 0 10.3 2.8-.3 5.2-1.5 7.1-3.6L7.3 19l2.5-.4 1.3 2 .9-5.6.9 5.6 1.3-2 2.5.4-2.6-6.6c1.9 2.1 4.3 3.3 7.1 3.6.8-2.6.8-6.3 0-10.3C18.4 6 16 7.5 14 10.2a3 3 0 0 0-4 0Z'/></g>` + spark(66, 58, 0.8) + spark(92, 40, 0.5) + spark(36, 84, 0.5)],
+    geometric: ["Triangles", "A corner of facets that thins out", [0, 1, 2, 3, 4].flatMap(r => Array.from({ length: 5 - r }, (_, c) => { const x = c * 22, y = r * 22, o = (1 - (r + c) * 0.18).toFixed(2); return `<path d='M${x} ${y}h22L${x} ${y + 22}Z' opacity='${o}' fill='${(r + c) % 2 ? "none" : "#000"}' stroke='#000' stroke-width='1'/>`; })).join("")],
+    abstract: ["Contour lines", "Like height lines on a map", [18, 30, 42, 55, 69, 84, 100].map((r, i) => L(`M0 ${r + 6 * Math.sin(i)}C${r * 0.36} ${r * 1.12} ${r * 0.62} ${r * 0.72} ${r * 0.74} ${r * 0.7}S${r * 1.1} ${r * 0.3} ${r + 5 * Math.cos(i * 1.7)} 0`.replace(/\d+\.\d+/g, n => (+n).toFixed(1)), 1.3, `opacity='${(1 - i * 0.12).toFixed(2)}'`)).join("")],
+    frost: ["Frost", "Ice crystals growing from the corner", [[0, 0, 45, 1.5], [0, 34, 78, 0.95], [34, 0, 12, 0.95], [0, 74, 92, 0.6], [74, 0, -2, 0.6]].map(([x, y, r, k]) => `<g transform='translate(${x} ${y}) rotate(${r}) scale(${k})'>${L("M0 0H62M14 0 24-11M14 0 24 11M28 0 40-13M28 0 40 13M42 0 51-9M42 0 51 9", 1.5)}</g>`).join("")],
+    autumn: ["Fallen leaves", "Leaves gathered in the corner", [[14, 20, 150, 1.5], [34, 12, 100, 1.2], [10, 48, 175, 1.1], [58, 10, 80, 1], [26, 38, 135, 1.3], [84, 8, 95, 0.7], [8, 78, 190, 0.8], [48, 32, 120, 0.8], [108, 8, 70, 0.5], [22, 68, 160, 0.6]].map(([x, y, r, k]) => leaf(x, y, r, k) + `<path transform='translate(${x} ${y}) rotate(${r}) scale(${k})' d='M0 5V-15' stroke='#000' stroke-width='1'/>`).join("")],
+    blade: ["Crossed blades", "Two swords behind a small crest", `<g transform='translate(44 44)'>${[45, -45].map(r => `<g transform='rotate(${r + 90})'><path d='M-3-52 0-60 3-52V26H-3Z'/><path d='M-12 26H12V30H-12ZM-2 30H2V44H-2Z'/></g>`).join("")}</g>` + O(44, 44, 9, 2) + spark(44, 44, 0.7) + L("M6 96V6H96", 1.2)]
+};
+export const packArt = (id: string) => PACKS[id] && `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'>${PACKS[id][2]}</svg>`)}")`;

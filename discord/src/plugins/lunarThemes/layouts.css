@@ -1,0 +1,63 @@
+/* ---------- What makes each panel style its own, over a picture too ---------- */
+/* Same three knobs everywhere: the space between panels, how strong the outline is, and whether the chat title gets a line under it */
+[data-lunar~="ui"] { --l-gap: 4px; --l-line: 1; --l-rule: transparent; }
+[data-lunar~="ui"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { margin: 0 var(--l-gap) var(--l-gap) 0; }
+[data-lunar~="ui"] [class*="page_"][data-collapsed] { width: calc(100% - var(--l-gap)); height: calc(100% - var(--l-gap)); }
+html[data-lunar~="ui"]:not(#_) [class*="page_"] section[class*="themed_"] { border-bottom-color: var(--l-rule) !important; }
+html[data-lunar~="ui"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed], section[class*="panels_"]) > .lunar-frame { opacity: calc(var(--lunar-frame-alpha, 1) * var(--l-line)); }
+
+/* Islands: more air, and a chat box that floats */
+[data-lunar~="ui-islands"] { --l-gap: 9px; }
+[data-lunar~="ui-islands"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 20px !important; }
+
+/* Glass: light falls on the top edge, the outline steps back */
+[data-lunar~="ui-glass"] { --l-gap: 6px; --l-line: 0.55; }
+html[data-lunar~="ui-glass"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed], section[class*="panels_"]) { background-image: linear-gradient(180deg, rgb(255 255 255 / 11%), rgb(255 255 255 / 2%) 90px, transparent 190px) !important; }
+
+/* Outline: one thin line, everything close together */
+[data-lunar~="ui-outline"] { --l-gap: 3px; --l-line: 0.8; --l-rule: color-mix(in srgb, var(--lunar-a) 34%, transparent); --lunar-frame-width: 1px; }
+
+/* Paper: no boxes. A hairline between the list and the chat, and a line to write on */
+[data-lunar~="ui-paper"] { --l-gap: 0px; --l-line: 0; }
+html[data-lunar~="ui-paper"]:not(#_):not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 0 !important; }
+html[data-lunar~="ui-paper"]:not(#_) [class*="page_"][data-collapsed] { border-left: 1px solid color-mix(in srgb, var(--lunar-a) 32%, transparent) !important; }
+html[data-lunar~="ui-paper"]:not(#_) [class*="channelTextArea_"] > .lunar-frame { opacity: 0; }
+html[data-lunar~="ui-paper"]:not(#_):not(#_) [class*="channelTextArea_"] { border: 0 !important; border-bottom: 2px solid color-mix(in srgb, var(--lunar-a) 70%, transparent) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+html[data-lunar~="ui-paper"]:not(#_):not(#_) section[class*="panels_"] { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+
+/* Neon: the outline glows into the panel */
+[data-lunar~="ui-neon"] { --l-gap: 6px; }
+html[data-lunar~="ui-neon"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed])::after { box-shadow: inset 0 0 30px -8px color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 75%, transparent) !important; }
+html[data-lunar~="ui-neon"]:not(#_) [class*="channelTextArea_"] { box-shadow: 0 0 18px -5px var(--lunar-box-a, var(--lunar-line-a, var(--lunar-a))) !important; }
+
+/* Velvet: round, shaded at the bottom like cloth, a very quiet outline */
+[data-lunar~="ui-velvet"] { --l-gap: 7px; --l-line: 0.5; }
+html[data-lunar~="ui-velvet"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { background-image: linear-gradient(180deg, color-mix(in srgb, var(--lunar-b) 17%, transparent), transparent 34%, color-mix(in srgb, var(--t-back) 48%, transparent)) !important; }
+
+/* Gilded: a second line inside the first */
+[data-lunar~="ui-gilded"] { --l-gap: 6px; --l-rule: color-mix(in srgb, var(--lunar-a) 30%, transparent); --lunar-frame-width: 1.5px; }
+html[data-lunar~="ui-gilded"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed])::after { inset: 5px; border-radius: 8px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 42%, transparent) !important; }
+
+/* Crystal: opposite corners cut, light coming in from one side */
+[data-lunar~="ui-crystal"] { --l-gap: 6px; --l-line: 0.8; }
+[data-lunar~="ui-crystal"] :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { border-radius: 30px 6px 30px 6px !important; }
+html[data-lunar~="ui-crystal"]:not(#_) :is([class*="sidebarList_"], [class*="page_"][data-collapsed]) { background-image: linear-gradient(128deg, rgb(255 255 255 / 13%), transparent 26%, transparent 74%, color-mix(in srgb, var(--lunar-b) 20%, transparent)) !important; }
+
+/* Pixel: square, solid, with a stepped shadow under the two boxes you use most */
+[data-lunar~="ui-pixel"] { --l-gap: 6px; --l-rule: color-mix(in srgb, var(--lunar-a) 45%, transparent); --lunar-frame-width: 3px; }
+
+/* Bubbles: soft all over. The messages are the boxes, so the panels fade back */
+[data-lunar~="ui-bubbles"] { --l-gap: 8px; --l-line: 0.55; }
+
+/* Poster, terminal and chrome keep their own borders and line up their titles with them */
+html[data-lunar~="ui-brutal"]:not(#_) { --l-gap: 6px; --l-rule: var(--t-text); }
+html[data-lunar~="ui-terminal"]:not(#_) { --l-gap: 4px; --l-rule: color-mix(in srgb, var(--lunar-a) 45%, transparent); }
+html[data-lunar~="ui-chrome"]:not(#_) { --l-gap: 6px; }
+
+/* ---------- Icons: one color, one size of highlight, one way of answering the pointer ---------- */
+html[data-lunar~="ui"]:not(#_) :is([class*="toolbar_"] [class*="iconWrapper_"], section[class*="panels_"] button, [class*="channelTextArea_"] :is([class*="buttonContainer_"], [class*="buttons_"]) button) { transition: background-color 0.14s ease-out, color 0.14s ease-out, transform 0.14s ease-out; }
+html[data-lunar~="ui"]:not(#_) [class*="toolbar_"] [class*="iconWrapper_"] { border-radius: 8px; }
+html[data-lunar~="ui"]:not(#_) [class*="toolbar_"] [class*="iconWrapper_"]:is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--lunar-a) 18%, transparent); }
+html[data-lunar~="ui"]:not(#_) :is([class*="toolbar_"] [class*="iconWrapper_"], [class*="channelTextArea_"] :is([class*="buttonContainer_"], [class*="buttons_"]) button):active { transform: scale(0.93); }
+/* The Fatal logo is never boxed in */
+html[data-lunar~="ui"]:not(#_):not(#_) .lunar-tile.lunar-dock-tile { border: 0 !important; background: none !important; box-shadow: none !important; }

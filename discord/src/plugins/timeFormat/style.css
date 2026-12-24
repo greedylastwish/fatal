@@ -1,0 +1,4 @@
+time[data-lunar-time] { font-size: 0 !important; } time[data-lunar-time] * { font-size: 0 !important; }
+time[data-lunar-time]::after { content: attr(data-lunar-time); font-size: 0.75rem; }
+[class*="timestampVisibleOnHover"] time[data-lunar-time]::after { font-size: 0.6875rem; white-space: nowrap; }
+.lunar-time-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; background: var(--background-mod-subtle); } .lunar-time-demo time { margin-left: 5px; font-size: 12px; color: var(--text-muted); }

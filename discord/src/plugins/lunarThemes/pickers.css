@@ -1,0 +1,22 @@
+/* ---------- Sticker, GIF and emoji pickers ---------- */
+/* Starting this animation is how Fatal knows a picker was opened, without watching the whole page */
+[data-lunar~="ui"] :is(#sticker-picker-tab-panel, #gif-picker-tab-panel, #emoji-picker-tab-panel) { animation: fatal-picker 1ms; }
+@keyframes fatal-picker { from { outline-color: transparent; } }
+
+/* Discord hides some scrollbars, like the one beside the server icons. A scrollbar style must not bring them back */
+html[data-lunar~="ui"]:not(#_) [class*="none_"]::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none; }
+html[data-lunar~="ui"]:not(#_):not(#_) [data-lunar-picker] ::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+html[data-lunar~="ui"]:not(#_):not(#_) [data-lunar-picker] [class*="none_"]::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+html[data-lunar~="ui"]:not(#_):not(#_) [data-lunar-picker] ::-webkit-scrollbar-track { background: none !important; border: 0 !important; }
+html[data-lunar~="ui"]:not(#_):not(#_) [data-lunar-picker] ::-webkit-scrollbar-thumb { border: 0 !important; border-radius: 6px !important; }
+
+/* Every sticker and GIF has the same corners, not only the one you point at */
+[data-lunar~="ui"] :is(#sticker-picker-tab-panel, #gif-picker-tab-panel) :is(img, canvas, video, [class*="sticker_"], [class*="result_"]) { border-radius: calc(12px * var(--lunar-k, 1)) !important; }
+[data-lunar~="ui"] #sticker-picker-tab-panel [class*="sticker_"] { transition: transform 0.16s ease, background-color 0.16s; }
+[data-lunar~="ui"] #sticker-picker-tab-panel [class*="sticker_"]:hover { transform: scale(1.04); }
+[data-lunar~="calm"] #sticker-picker-tab-panel [class*="sticker_"] { transition: none; transform: none; }
+
+[data-lunar~="ui-clear"] [data-lunar-picker] { overflow: hidden; border-radius: var(--lunar-round, 16px) !important; background: color-mix(in srgb, var(--t-solid) 66%, transparent) !important; backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1.5px var(--t-line), 0 16px 44px rgb(0 0 0 / 45%); }
+[data-lunar~="ui-clear"]:not(#_) [data-lunar-picker] [data-lunar-bare] { background: none !important; }
+[data-lunar~="ui-clear"]:not(#_) [data-lunar-picker] [data-lunar-stuck] { background: color-mix(in srgb, var(--t-solid) 90%, transparent) !important; }
+[data-lunar~="ui-clear"]:not(#_) [data-lunar-picker] [class*="inspector_"] { background: color-mix(in srgb, var(--t-back) 45%, transparent) !important; box-shadow: inset 0 1px 0 var(--t-line); }

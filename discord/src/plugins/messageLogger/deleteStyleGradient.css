@@ -1,0 +1,40 @@
+/*
+ * Fatal for Desktop, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+.messagelogger-deleted {
+    --lunar-deleted: linear-gradient(90deg, #ff5f6d, #ffb347, #ffe66d, #5ef38c, #4fc3ff, #a57bff, #ff6ec7, #ff5f6d);
+}
+[data-lunar~="deleted-glow"] .messagelogger-deleted {
+    --lunar-deleted: linear-gradient(90deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8), var(--lunar-a, #c7d2fe));
+}
+
+@keyframes lunar-deleted {
+    to { background-position: 300px 0; }
+}
+
+/* Moves in small steps, so it repaints about 12 times a second instead of on every frame.
+   A fixed 300px cycle keeps the gradient the same on short and long messages */
+.messagelogger-deleted [id^="message-content-"] {
+    background: var(--lunar-deleted) 0 0 / 300px 100% repeat-x;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 500;
+    animation: lunar-deleted var(--lunar-deleted-speed, 6s) steps(72) 1;
+}
+
+/* These have their own background or layer, where the gradient can't show through */
+.messagelogger-deleted [id^="message-content-"] :is(pre, code, time, .mention, .messagelogger-edited, [class*="spoiler"], [class*="timestamp"]) {
+    -webkit-text-fill-color: currentcolor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .messagelogger-deleted [id^="message-content-"] { animation: none; }
+}
+
+/* It rests after a while and starts again when you point at it */
+.messagelogger-deleted:hover [id^="message-content-"] { animation-name: lunar-deleted-again; animation-iteration-count: infinite; }
+@keyframes lunar-deleted-again {
+    to { background-position: 300px 0; }
+}

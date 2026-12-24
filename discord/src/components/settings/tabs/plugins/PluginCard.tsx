@@ -1,0 +1,103 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2025 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { LunarIcon } from "@components/lunar/icons";
+import { NoticeColors, showNotice } from "@api/Notices";
+import { hasAnyVisibleSettings, isPluginEnabled, pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
+import { Settings } from "@api/Settings";
+import { AddonCard } from "@components/settings/AddonCard";
+import { Plugin } from "@utils/types";
+import { React, showToast } from "@webpack/common";
+
+import { cl, logger, NEW_PLUGINS, readableName } from ".";
+import { openPluginModal } from "./PluginModal";
+
+interface PluginCardProps extends React.HTMLProps<HTMLDivElement> {
+    plugin: Plugin;
+    disabled: boolean;
+    onRestartNeeded(name: string, key: string): void;
+}
+
+export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave }: PluginCardProps) {
+    const settings = Settings.plugins[plugin.name];
+
+    const isEnabled = () => isPluginEnabled(plugin.name);
+
+    function toggleEnabled() {
+        const wasEnabled = isEnabled();
+
+        // If we're enabling a plugin, make sure all deps are enabled recursively.
+        if (!wasEnabled) {
+            const { restartNeeded, failures } = startDependenciesRecursive(plugin);
+
+            if (failures.length) {
+                logger.error(`Failed to start dependencies for ${plugin.name}: ${failures.join(", ")}`);
+                showNotice({
+                    message: "Failed to start dependencies: " + failures.join(", "),
+                    color: NoticeColors.DANGER
+                });
+
+                return;
+            }
+
+            if (restartNeeded) {
+                // If any dependencies have patches, don't start the plugin yet.
+                settings.enabled = true;
+                onRestartNeeded(plugin.name, "enabled");
+                return;
+            }
+        }
+
+        // if the plugin requires a restart, don't use stopPlugin/startPlugin. Wait for restart to apply changes.
+        if (pluginRequiresRestart(plugin)) {
+            settings.enabled = !wasEnabled;
+            onRestartNeeded(plugin.name, "enabled");
+            return;
+        }
+
+        // If the plugin is enabled, but hasn't been started, then we can just toggle it off.
+        if (wasEnabled && !plugin.started) {
+            settings.enabled = !wasEnabled;
+            return;
+        }
+
+        const result = wasEnabled ? stopPlugin(plugin) : startPlugin(plugin);
+
+        if (!result) {
+            settings.enabled = false;
+
+            const msg = `Error while ${wasEnabled ? "stopping" : "starting"} plugin ${plugin.name}`;
+            showToast({ text: msg, variant: "critical", position: "bottom" });
+
+            return;
+        }
+
+        settings.enabled = !wasEnabled;
+    }
+
+    return (
+        <AddonCard
+            name={<>{readableName(plugin.name)}{NEW_PLUGINS.has(plugin.name) && <span className="lunar-new">New</span>}</>}
+            description={plugin.description}
+            enabled={isEnabled()}
+            setEnabled={toggleEnabled}
+            disabled={disabled}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+            infoButton={
+                <button
+                    role="switch"
+                    onClick={() => openPluginModal(plugin, onRestartNeeded)}
+                    className={cl("info-button")}
+                >
+                    {hasAnyVisibleSettings(plugin)
+                        ? <LunarIcon name="gear" size={20} />
+                        : <LunarIcon name="info" size={20} />
+                    }
+                </button>
+            } />
+    );
+}

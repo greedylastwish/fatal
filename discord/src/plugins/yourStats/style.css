@@ -1,0 +1,10 @@
+.lunar-stats-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; color: var(--text-default); }
+.lunar-stats-cards > div { background: var(--background-base-lower); border-radius: 14px; padding: 14px 16px; }
+.lunar-stats-cards b { display: block; width: max-content; font-size: 28px; font-variant-numeric: tabular-nums; background: linear-gradient(100deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); background-clip: text; -webkit-text-fill-color: transparent; }
+.lunar-stats-cards span { font-size: 12px; color: var(--text-muted); }
+.lunar-stats-chart { display: grid; grid-template-columns: repeat(14, 1fr); gap: 8px; height: 180px; padding: 16px; margin-bottom: 14px; border-radius: 14px; background: var(--background-base-lower); }
+.lunar-stats-chart > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-height: 0; height: 100%; }
+.lunar-stats-chart > div::before { content: ""; flex: 1 1 0; min-height: 0; }
+.lunar-stats-chart i { width: 100%; max-width: 26px; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); transition: height 0.3s; }
+.lunar-stats-chart > div:hover i { filter: brightness(1.2); }
+.lunar-stats-chart span { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }

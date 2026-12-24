@@ -1,0 +1,18 @@
+
+
+[data-lunar~="theme-menus"] [role="menu"] { border-radius: 14px; animation: lunar-pop 0.13s ease-out; }
+[data-lunar~="theme-menus"] [role="dialog"] { border-radius: 18px; }
+
+[data-lunar~="theme-chat"] li[id^="chat-messages-"] :is([class*="imageWrapper"], [class*="embedFull"], [class*="mosaicItem"]) { border-radius: 14px; }
+[data-lunar~="theme-chat"] li[id^="chat-messages-"] pre code { border-radius: 12px; }
+[data-lunar~="theme-chat"] li[id^="chat-messages-"] [class*="reaction_"] { border-radius: 999px; transition: transform 0.12s; }
+[data-lunar~="theme-chat"] li[id^="chat-messages-"] [class*="reaction_"]:hover { transform: translateY(-2px) scale(1.05); }
+[data-lunar~="theme-chat"] li[id^="chat-messages-"] [class*="reactionMe"] { background: linear-gradient(120deg, color-mix(in srgb, var(--lunar-a) 40%, transparent), color-mix(in srgb, var(--lunar-b) 40%, transparent)); border-color: var(--lunar-a); }
+
+
+[data-lunar~="theme-scrollbars"] ::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--lunar-a) 55%, transparent) !important; }
+[data-lunar~="theme-scrollbars"] ::-webkit-scrollbar-thumb:hover { background-color: var(--lunar-a) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+    [data-lunar~="theme-menus"] [role="menu"] { animation: none; }
+}

@@ -1,0 +1,14 @@
+.lunar-count { height: 28px; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lunar-count i { width: 8px; height: 8px; border-radius: 50%; background: var(--status-online, #3ba55d); box-shadow: 0 0 6px var(--status-online, #3ba55d); }
+.lunar-count:hover i { background: #fff; box-shadow: none; }
+
+.lunar-friends { width: 300px; }
+.lunar-friends-list { max-height: 420px; overflow: auto; padding: 8px; }
+.lunar-friends-group { padding: 8px 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.lunar-friends-face { position: relative; flex: none; width: 34px; height: 34px; }
+.lunar-friends-face img { width: 100%; height: 100%; border-radius: 50%; }
+.lunar-friends-face i { position: absolute; right: -2px; bottom: -2px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--background-surface-high, #1e1f24); }
+.lunar-friends-text { min-width: 0; line-height: 1.25; }
+.lunar-friends-text > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lunar-friends-text small { font-size: 12px; color: var(--text-muted); }
+.lunar-friends-empty { padding: 24px 16px; text-align: center; color: var(--text-muted); }

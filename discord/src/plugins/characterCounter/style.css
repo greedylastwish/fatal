@@ -1,0 +1,22 @@
+.vc-charCounter-counter {
+    font-size: 10px;
+    line-height: 10px;
+    color: var(--text-muted);
+    position: absolute;
+    bottom: 3px;
+    right: 14px;
+    pointer-events: none;
+    z-index: 2;
+    background: transparent;
+    transition: color 0.3s ease;
+}
+
+.vc-charCounter-count {
+    transition: color 0.3s ease;
+}
+
+.vc-charCounter-selected {
+    color: var(--brand-500);
+}
+
+.vc-charCounter-counter { font-variant-numeric: tabular-nums; font-weight: 600; }

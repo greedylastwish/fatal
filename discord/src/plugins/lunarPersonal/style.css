@@ -1,0 +1,33 @@
+.lunar-title-clock { position: fixed; top: 0; right: 232px; z-index: 81; height: 32px; line-height: 32px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-default); pointer-events: none; }
+.lunar-font-sample { padding: 18px 20px; border-radius: calc(16px * var(--lunar-k, 1)); font-family: var(--font-primary); font-size: 20px; line-height: 1.4; background: var(--background-mod-subtle); }
+.lunar-fonts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 340px; padding: 3px; overflow: auto; }
+.lunar-fonts button { all: unset; box-sizing: border-box; position: relative; padding: 10px 14px; border-radius: calc(14px * var(--lunar-k, 1)); cursor: pointer; background: var(--background-mod-subtle); }
+.lunar-fonts b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; font-weight: 500; line-height: 1.5; }
+.lunar-fonts small { font-family: var(--font-primary); font-size: 12px; color: var(--text-muted); }
+.lunar-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.lunar-shapes button { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 8px; padding: 12px 6px; border-radius: calc(14px * var(--lunar-k, 1)); font-size: 12px; font-weight: 600; cursor: pointer; background: var(--background-mod-subtle); }
+.lunar-shapes i { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--lunar-a), var(--lunar-b)); }
+:is(.lunar-shapes, .lunar-fonts) button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--lunar-a); }
+:is(.lunar-shapes, .lunar-fonts) button:focus-visible { outline: 2px solid var(--lunar-a); outline-offset: 1px; }
+[data-lunar~="calm"] :is(.lunar-wall, .lunar-sky, .lunar-decor, .lunar-pet) :is(*, *::before) { animation: none !important; }
+.lunar-looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.lunar-looks button { all: unset; box-sizing: border-box; padding: 4px; border-radius: calc(13px * var(--lunar-k, 1)); cursor: pointer; content-visibility: auto; contain-intrinsic-size: 200px 178px; }
+.lunar-looks button:hover { background: var(--background-mod-subtle); }
+.lunar-looks span { display: block; padding: 7px 6px 4px; } .lunar-looks :is(b, small) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lunar-looks button:focus-visible { outline: 2px solid var(--lunar-a); outline-offset: 2px; }
+.lunar-looks small { font-size: 12px; opacity: 0.85; }
+.lunar-cursors span { display: flex; gap: 6px; align-items: center; height: 34px; font-size: 22px; }
+.lunar-cursors i { width: 32px; height: 32px; border-radius: 0; background: center / contain no-repeat; }
+.lunar-shapes button { transition: transform 0.12s; text-align: center; }
+.lunar-shapes button:hover { transform: translateY(-2px); }
+.lunar-frames { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.lunar-frames button { all: unset; box-sizing: border-box; display: grid; gap: 8px; padding: 8px 8px 10px; border-radius: calc(18px * var(--lunar-k, 1)); font-size: 13px; font-weight: 600; text-align: center; cursor: pointer; }
+.lunar-frames button:hover { background: var(--background-mod-subtle); }
+.lunar-frames button[aria-pressed="true"] { background: var(--background-mod-normal); }
+.lunar-frames button:focus-visible { outline: 2px solid var(--lunar-a); }
+.lunar-switches { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px 28px; }
+.lunar-chips-tall { max-height: 230px; padding: 3px; overflow: auto; }
+.lunar-click { position: fixed; z-index: 9999; font-style: normal; font-size: 20px; line-height: 1; color: var(--lunar-a, #c7d2fe); pointer-events: none; }
+.lunar-click-pulse { border-radius: 50%; background: var(--lunar-a, #c7d2fe); }
+.lunar-click-ring { width: 26px; height: 26px; box-sizing: border-box; border: 3px solid var(--lunar-a, #c7d2fe); border-radius: 50%; }
+.lunar-tip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: calc(14px * var(--lunar-k, 1)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lunar-a) 50%, transparent); }

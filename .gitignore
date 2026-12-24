@@ -1,0 +1,8 @@
+node_modules
+dist
+*.exe
+*.log
+.DS_Store
+.env
+thumbs.bin
+launcher/ui/pictures/*.webp

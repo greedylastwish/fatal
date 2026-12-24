@@ -1,0 +1,11 @@
+Fatal is a modified version of Vencord, changed in December 2026.
+
+Vencord: Copyright (c) 2022-2026 Vendicated and contributors
+https://github.com/Vendicated/Vencord (commit 6955774)
+
+Both are free software under the GNU General Public License, version 3 or
+later. See LICENSE.txt. They come with no warranty. Fatal is not affiliated
+with Vencord or Discord.
+
+Backgrounds are sharpened with Anime4K, Copyright (c) 2019-2021 bloc97,
+under the MIT License. https://github.com/bloc97/Anime4K

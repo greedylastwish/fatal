@@ -1,0 +1,33 @@
+.lunar-pet { position: fixed; top: 0; left: 0; z-index: 90; width: var(--pet); height: var(--pet); pointer-events: none; }
+.lunar-pet[hidden] { display: none; }
+.lunar-pet-art { width: 100%; height: 100%; }
+.lunar-pet-art svg { transform-origin: 50% 100%; width: 100%; height: 100%; overflow: visible; pointer-events: auto; cursor: grab; touch-action: none; }
+.lunar-pet-held svg { cursor: grabbing; }
+.lunar-pet-left .lunar-pet-art { transform: scaleX(-1); }
+.lunar-body, .lunar-face, .lunar-eyes, .lunar-ears, .lunar-tail, .lunar-wing { transform-box: fill-box; transform-origin: 50% 100%; }
+.lunar-eyes { transform-origin: 50% 50%; translate: var(--look, 0 0); transition: translate 0.12s; }
+.lunar-happy { display: none; }
+:is(.lunar-pet-smile, .lunar-pet-nap) .lunar-happy { display: block; }
+:is(.lunar-pet-smile, .lunar-pet-nap) .lunar-eyes { display: none; }
+.lunar-pet-nap .lunar-happy { transform: scaleY(-0.6); transform-box: fill-box; transform-origin: 50% 50%; }
+.lunar-pet-walk svg { animation: lunar-pet-walk 0.32s ease-in-out infinite; }
+.lunar-pet-held svg { animation: lunar-pet-held 0.5s ease-in-out infinite; }
+.lunar-pet-held .lunar-shadow { opacity: 0; }
+@keyframes lunar-pet-walk { 25% { transform: translateY(-3px) rotate(-4deg); } 75% { transform: translateY(-3px) rotate(4deg); } }
+@keyframes lunar-pet-held { from, to { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+.lunar-pet-zzz { display: none; position: absolute; top: -8px; right: -12px; font-size: 12px; font-weight: 700; color: var(--text-muted); animation: lunar-pet-zzz 2.4s ease-in-out infinite; }
+.lunar-pet-nap .lunar-pet-zzz { display: block; }
+@keyframes lunar-pet-zzz { 50% { transform: translateY(-5px); } }
+.lunar-pet-puff { position: absolute; top: 0; left: calc(50% - 9px); font-size: 17px; }
+.lunar-pet-thing { position: fixed; top: 0; left: 0; z-index: 91; font-size: 22px; line-height: 1; pointer-events: none; }
+.lunar-pet-say { position: absolute; bottom: calc(100% + 8px); left: 50%; translate: -50% 0; width: max-content; max-width: 200px; padding: 5px 12px; border-radius: 14px 14px 14px 4px; font-size: 13px; font-weight: 600; color: var(--lunar-on, #101114); background: linear-gradient(120deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); animation: lunar-pop 0.16s ease-out; }
+.lunar-popup.lunar-pet-menu { position: fixed; z-index: 1000; display: grid; padding: 8px; min-width: 170px; }
+.lunar-pet-menu strong { padding: 6px 10px; }
+.lunar-pet-menu button { all: unset; padding: 8px 10px; border-radius: 10px; cursor: pointer; }
+.lunar-pet-show { width: 120px; height: 120px; margin: 0 auto; }
+.lunar-pet-show svg, .lunar-pet-grid svg { width: 100%; height: 100%; overflow: visible; }
+.lunar-pet-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.lunar-pet-grid button { all: unset; box-sizing: border-box; aspect-ratio: 1; padding: 6px; border-radius: 14px; cursor: pointer; background: var(--background-mod-subtle); transition: transform 0.14s; }
+.lunar-pet-grid button:hover { transform: scale(1.1); }
+.lunar-pet-grid button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--lunar-a, #c7d2fe); }
+@media (prefers-reduced-motion: reduce) { .lunar-pet svg, .lunar-pet-zzz { animation: none !important; } }

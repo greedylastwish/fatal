@@ -1,0 +1,20 @@
+.lunar-cookie { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 12px; width: 100%; padding: 24px; font-weight: 700; cursor: pointer; }
+.lunar-cookie-art { justify-self: center; overflow: visible; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 35%)); }
+.lunar-cookie-art g { transform-origin: 60px 20px; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.lunar-cookie:hover .lunar-cookie-left { transform: rotate(4deg); }
+.lunar-cookie:hover .lunar-cookie-right { transform: rotate(-4deg); }
+.lunar-cookie-art[data-cracked] .lunar-cookie-left { animation: fortune-left 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+.lunar-cookie-art[data-cracked] .lunar-cookie-right { animation: fortune-right 0.5s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+@keyframes fortune-left { to { transform: translate(-13px, 3px) rotate(-14deg); } }
+@keyframes fortune-right { to { transform: translate(13px, 3px) rotate(14deg); } }
+.lunar-fortune p { margin: -14px 0 0; padding: 16px 18px; border-radius: calc(5px * var(--lunar-k, 1)); font-size: 16px; font-weight: 600; line-height: 1.4; text-align: center; color: #26211c; background: #f8f3e8; box-shadow: 0 8px 20px rgb(0 0 0 / 30%); animation: fortune-slip 0.45s 0.12s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
+@keyframes fortune-slip { from { opacity: 0; transform: translateY(-22px) scaleX(0.55); } }
+.lunar-luck { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.lunar-luck i { width: 9px; height: 9px; transform: rotate(45deg); background: var(--t-chip, rgb(128 128 128 / 30%)); }
+.lunar-luck i[data-on] { background: var(--lunar-a, #c7d2fe); }
+.lunar-luck small { flex-basis: 100%; text-align: center; }
+.lunar-fortune small { font-size: 13px; color: var(--text-muted); }
+.lunar-fortune .lunar-dot { display: inline-block; width: 11px; height: 11px; margin-right: 7px; border-radius: 50%; vertical-align: -1px; box-shadow: 0 0 0 1px rgb(128 128 128 / 50%); }
+.lunar-fortune .lunar-button { width: 100%; }
+.lunar-left { text-align: center; }
+@media (prefers-reduced-motion: reduce) { .lunar-fortune :is(p, g) { animation-duration: 1ms !important; animation-delay: 0s !important; } }

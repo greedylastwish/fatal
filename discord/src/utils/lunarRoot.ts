@@ -1,0 +1,79 @@
+/*
+ * Fatal for Desktop, a fork of Vencord
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import "./lunar.css";
+
+import { managedStyleRootNode } from "@api/Styles";
+
+import { setCssFlags } from "./lunarCss";
+
+// Discord rewrites the class and style of <html>, so flags live in an
+// attribute of our own and variables in a stylesheet.
+const flags = new Set<string>();
+const vars = new Map<string, string>();
+let style: HTMLStyleElement | undefined;
+let observer: MutationObserver | undefined;
+let waiting = false;
+
+function writeFlags() {
+    const root = document.documentElement;
+    const value = [...flags].join(" ");
+    if ((root.getAttribute("data-lunar") ?? "") !== value) root.setAttribute("data-lunar", value);
+}
+
+/** Turns CSS under [data-lunar~="name"] on or off */
+export function setFlag(name: string, on: boolean) {
+    on ? flags.add(name) : flags.delete(name);
+    writeFlags();
+    setCssFlags(flags);
+    if (!observer) {
+        observer = new MutationObserver(writeFlags);
+        observer.observe(document.documentElement, { attributeFilter: ["data-lunar"] });
+    }
+}
+
+export const hasFlag = (name: string) => flags.has(name);
+
+let plain = false;
+const plainers = new Set<(on: boolean) => void>();
+/** Whether Discord is shown the way it comes, without any of Fatal's styling */
+export const isPlain = () => plain;
+export function setPlain(on: boolean) {
+    if (plain === on) return;
+    plain = on;
+    plainers.forEach(f => f(on));
+}
+/** Runs when that's switched, and right away if it's on */
+export function whenPlain(f: (on: boolean) => void) {
+    plainers.add(f);
+    if (plain) f(true);
+    return () => void plainers.delete(f);
+}
+
+/** Sets a CSS variable everywhere. Pass null to remove it */
+export function setVar(name: `--lunar-${string}`, value: string | null) {
+    if ((vars.get(name) ?? null) === value) return;
+    value === null ? vars.delete(name) : vars.set(name, value);
+    if (waiting) return;
+    waiting = true;
+    // Changing one of these makes the browser look at the whole page again, so a group of changes goes in together
+    queueMicrotask(() => {
+        waiting = false;
+        if (!style?.isConnected) managedStyleRootNode.append(style ??= document.createElement("style"));
+        style.textContent = `:root{${[...vars].map(([k, v]) => `${k}:${v}`).join(";")}}`;
+    });
+}
+
+/** The current accent colors, for things drawn on a canvas */
+export const accents = () => [vars.get("--lunar-a") || "#c7d2fe", vars.get("--lunar-b") || "#818cf8"];
+
+/** Near black or white, whichever reads better on these colors */
+export function textOn(...colors: string[]) {
+    const light = colors.map(c => {
+        const n = parseInt(c.slice(1), 16);
+        return (n >> 16) * 0.299 + (n >> 8 & 255) * 0.587 + (n & 255) * 0.114;
+    });
+    return light.reduce((a, b) => a + b) / light.length > 140 ? "#101114" : "#ffffff";
+}
