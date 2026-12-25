@@ -1,9 +1,9 @@
 {
-  "version": "12.13.1",
-  "discord": "9.12.1",
+  "version": "12.13.2",
+  "discord": "9.12.2",
   "notes": [
-    "The background check was done again with every picture large enough to judge. 405 more that are AI-made, look AI-made or have that glossy look are gone; 5,896 are left.",
-    "If you used one that's gone, a close one takes its place, and saved looks and favorites still work.",
-    "Three whole looks that used one of them have a new background: The Last Duel, Cold Steel and Violet Street."
+    "The background check was done again at a size where faces, hands and details can be judged. 407 more that are AI-made, look AI-made or have that glossy look are gone; 5,894 are left.",
+    "539 older pictures from one site couldn't be checked that way yet. They stay in for now.",
+    "If you used one that's gone, a close one takes its place, and saved looks and favorites still work."
   ]
 }
