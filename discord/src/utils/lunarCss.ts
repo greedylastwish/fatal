@@ -24,11 +24,6 @@ let flags = new Set<string>();
 let queued = false;
 /** Set when the names came from last time, so there's no need to wait for Discord's stylesheets */
 let ready = false;
-/** Patterns that something new belongs to since the last time everything was written, and those new names */
-const turnedUp = new Map<string, Set<string>>();
-/** While only the additions are written: the names to use, and nothing else */
-let adding: Map<string, Set<string>> | undefined;
-
 function split(s: string, separator = ",") {
     const out: string[] = [];
     let depth = 0, from = 0, quote = "";
@@ -144,8 +139,6 @@ function expand(s: string, room = 90): string[] {
 }
 
 function classFor(token: string) {
-    const extra = adding?.get(token);
-    if (extra) return extra.size === 1 ? `.${CSS.escape([...extra][0])}` : `:is(${[...extra].map(c => `.${CSS.escape(c)}`).join(",")})`;
     let found = names.get(token);
     if (found) return found;
     // A leading space in the pattern means the name has to start like that
@@ -192,20 +185,13 @@ export function tighten(css: string): string {
         }
         const head = css.slice(i, j).trim();
         if (css[j] !== "{") {
-            if (head && !adding) out += `${head};`;
+            if (head) out += `${head};`;
             i = j + 1;
             continue;
         }
         const end = block(css, j);
         const body = css.slice(j + 1, end);
         i = end + 1;
-        if (adding && !/^@(media|supports|layer|container)/.test(head)) {
-            if (head.startsWith("@")) continue;
-            const some = split(head.replace(/\/\*.*?\*\//gs, "")).filter(part => [...part.matchAll(TOKEN)].some(([, a, b, c]) => adding!.has(a ?? b ?? c)));
-            const only = some.length ? selector(some.join(",")) : "";
-            if (only) out += `${only}{${body}}\n`;
-            continue;
-        }
         if (/^@(media|supports|layer|container)/.test(head)) {
             const inside = tighten(body);
             if (inside.trim()) out += `${head}{${inside}}\n`;
@@ -232,52 +218,17 @@ function block(css: string, at: number) {
     return css.length;
 }
 
-/** The rules that were added next to a stylesheet since it was written */
-const added = new Map<HTMLStyleElement, HTMLStyleElement[]>();
-function dropAdded(node: HTMLStyleElement) {
-    added.get(node)?.forEach(p => p.remove());
-    added.delete(node);
-}
 const write = (node: HTMLStyleElement, css: string) => {
     restore();
     const text = tighten(css);
     if (node.textContent !== text) node.textContent = text;
-    dropAdded(node);
 };
 
 function rewrite() {
     queued = false;
-    turnedUp.clear();
     for (const [node, css] of live) write(node, css);
-}
-
-/**
- * Discord loads a stylesheet with nearly everything you open for the first time. Writing all of Fatal's rules again for
- * it made the browser look at every element on the page, right while something was opening. So only the rules for what's
- * new are added, next to the ones already there. The next start has them all in their proper place
- */
-function addNew() {
-    if (!turnedUp.size) return;
-    const fresh = adding = new Map(turnedUp);
-    turnedUp.clear();
-    let redo = false;
-    for (const [node, css] of live) {
-        const text = tighten(css);
-        if (text) {
-            // Each time in an element of its own, so what's there already isn't read again
-            const part = document.createElement("style"), all = added.get(node) ?? [];
-            part.textContent = text;
-            (all.at(-1) ?? node).after(part);
-            added.set(node, [...all, part]);
-        }
-        // "Everything but this" can't be put right by adding something
-        redo ||= [...fresh.keys()].some(t => css.includes(`:not([class*="${t}"]`));
-    }
-    adding = undefined;
     keepNames();
-    if (redo) clearTimeout(redoTimer), redoTimer = setTimeout(() => requestIdleCallback(rewrite), 60_000);
 }
-let redoTimer: ReturnType<typeof setTimeout> | undefined;
 
 /** The names Fatal's rules turned out to need, kept for as long as Discord stays the same version */
 const KEPT = "FatalNames";
@@ -319,10 +270,8 @@ function learn(css: string) {
         if (c === "_off" || c === "_" || known.has(c)) continue;
         known.add(c);
         // Something Fatal styles has just turned up
-        for (const token of [...names.keys(), ...turnedUp.keys()]) if (token.startsWith(" ") ? c.startsWith(token.trim()) : c.includes(token)) {
+        for (const token of names.keys()) if (token.startsWith(" ") ? c.startsWith(token.trim()) : c.includes(token)) {
             names.delete(token);
-            const now = turnedUp.get(token) ?? turnedUp.set(token, new Set()).get(token)!;
-            now.add(c);
             more = true;
         }
     }
@@ -382,9 +331,9 @@ export function readSheets() {
     let more = false;
     for (const sheet of document.styleSheets)
         if ((sheet.ownerNode as Element | null)?.localName === "link") more = readSheet(sheet) || more;
-    if (before <= 400 && known.size > 400 && !ready) queue();
-    else if (more && (ready || before > 400)) addNew();
-    else if (more) queue();
+    // Everything is written again in its own order: some rules only work because they come after another one. The names
+    // are kept, so this is over after the first time you open something on a new version of Discord
+    if (more || before <= 400 && known.size > 400 && !ready) queue();
     if (known.size > before) keepNames();
     if (fresh) {
         fresh = false;
@@ -399,10 +348,7 @@ export function setCss(node: HTMLStyleElement, css: string) {
     for (const name of css.match(/\.(?:vc|lunar|messagelogger)-[\w-]+/g) ?? []) known.add(name.slice(1));
     write(node, css);
 }
-export function dropCss(node: HTMLStyleElement) {
-    live.delete(node);
-    dropAdded(node);
-}
+export const dropCss = (node: HTMLStyleElement) => void live.delete(node);
 
 export function setCssFlags(now: Set<string>) {
     if (now.size === flags.size && [...now].every(f => flags.has(f))) return;

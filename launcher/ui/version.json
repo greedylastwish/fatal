@@ -1,8 +1,6 @@
 {
-  "version": "12.6.3",
+  "version": "12.6.4",
   "notes": [
-    "Moody scenery is its own type now: 169 glowing trees, big moons, rainy neon streets, torii gates and night cities. Pick it in the Type list on the Themes page.",
-    "The newest ones, like Blue Glowing Tree and Violet Tree on the Water, are first in the list.",
-    "Videos from Pinterest are fetched in the biggest size there is, so they look sharper."
+    "Fixed: the bar with your picture, mute, deafen and settings was sitting above your DM list. It's back at the bottom"
   ]
 }
