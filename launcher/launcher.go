@@ -789,6 +789,12 @@ func (l *launcher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			w.Write(files().thumbs().data[at[0] : at[0]+at[1]])
 			return
 		}
+		if b := l.preview(r.Context(), strings.TrimPrefix(p, "/thumb/")); b != nil {
+			head.Set("Content-Type", "image/jpeg")
+			head.Set("Cache-Control", "max-age=86400")
+			w.Write(b)
+			return
+		}
 		http.NotFound(w, r)
 	case strings.HasPrefix(p, "/picture/"):
 		if f := l.pictureFile(strings.TrimPrefix(p, "/picture/")); f != "" {

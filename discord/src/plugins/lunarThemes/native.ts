@@ -168,6 +168,21 @@ export async function readThumbs(_: IpcMainInvokeEvent, names: string[]) {
     }));
 }
 
+/** A small copy of a theme's picture, for the ones that don't come with it. It's fetched once and kept */
+export async function smallPicture(_: IpcMainInvokeEvent, name: string, link: string) {
+    if (!/^(wh|zc)[a-z\d]{3,12}$/.test(name) || !/^https:\/\/(s1\.zerochan\.net|th\.wallhaven\.cc)\//.test(link)) return null;
+    const folder = join(DATA_DIR, "previews"), path = join(folder, `${name}.jpg`);
+    const had = await readFile(path).catch(() => null);
+    if (had?.length) return new Uint8Array(had);
+    const got = await media(link).catch(() => null);
+    if (!got) return null;
+    const picture = nativeImage.createFromBuffer(Buffer.from(got.data)), { width, height } = picture.getSize();
+    if (!width) return null;
+    const small = width > 440 ? picture.resize({ width: 440, height: Math.round(440 * height / width), quality: "best" }) : picture, data = small.toJPEG(84);
+    await mkdir(folder, { recursive: true }).then(() => writeFile(path, data)).catch(() => { });
+    return new Uint8Array(data);
+}
+
 /** Puts backgrounds nobody uses any more in a folder called removed. Nothing is deleted, so you can always take one back */
 export async function putAway(_: IpcMainInvokeEvent, names: string[]) {
     const wanted = new Set(names.filter(n => /^[a-z]{3,30}$/.test(n)));

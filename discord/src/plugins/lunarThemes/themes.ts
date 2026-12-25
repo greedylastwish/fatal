@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { FRESH } from "./fresh.data";
 import { allRows, isLater, isMoving, isOpen, onClose, rowOf } from "./later";
 import { SOURCES } from "./sources.data";
 import type { Scene } from "./scenes";
@@ -1223,6 +1224,13 @@ export function linkOf(picture: string) {
     }
     return (pin === "-" ? "built-in" : pin && `https://www.pinterest.com/pin/${pin}/`);
 }
+/** A small copy of a picture, straight from the site it's on. Only some themes need it: the rest come with one */
+export function smallOf(picture: string) {
+    const row = rowOf(picture);
+    if (!row) return;
+    const link = row.slice(row.lastIndexOf("|") + 1), at = link.slice(2);
+    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : undefined;
+}
 /** Where the pictures are, and the page to name as the source */
 const SITES: Record<string, [(at: string) => string, string]> = {
     w: [at => `https://w.wallhaven.cc/full/${at.slice(0, 2)}/wallhaven-${at}`, "wallhaven.cc/w/"],
@@ -1250,7 +1258,6 @@ function fromRow(row: string): Theme {
 }
 const made = new Map<string, Theme>();
 let list: Theme[] | undefined;
-let place: Map<string, number> | undefined;
 function later(id: string) {
     const had = made.get(id);
     if (had) return had;
@@ -1262,7 +1269,8 @@ function later(id: string) {
     return theme;
 }
 onClose(() => {
-    list = place = undefined;
+    list = undefined;
+    spots.clear();
     made.clear();
 });
 
@@ -1272,16 +1280,21 @@ export const MOVED: Record<string, string> = Object.fromEntries("embercrown:fata
 /** Pictures and videos that were too small or too compressed to look good on a big window. Their themes are gone too */
 export const BLURRY = "embercrown ashandblade beachdusk bluerain bluewind bunnyhood burningstare cityharbor crimsonsmoke crossedout drawnblade earthrise festivalstar firewalk flowerfieldtwo gardenkitten glitch highstakes hillsidelights laceveil lakelights lamplitplaza lanterngate lanternwings leathercouch maidgarden meteor moonlitblade nightcat openarms palewings pinkribbon shuttered silveriris skygoddess snow snowcat snowkittens spotlitmeadow stargazer starlittears stoneangel streetlamp summoningcircle swordpair twobunnies violetcurse webslinger whitedress wishingstar wolves".split(" ");
 
-/** The newest ones, for "Recently added" */
-const NEW = new Set("fatal wyachiyorunami2 wyachiyorunami14 wkaguya7 wyukinoyukinoshit21 wriasgremory30 wisseiandrias24 wmaple54 wmaple56 wkayanonagisaandk60 wclasse65 wrutiaandhiraku80 wkeyaruandfreia92 wfreiakeyaruandse93 wshinandsizilien94 wcainvonsilford108 wcainvonsilford107 wmiyosasaki111 wthecatisland115 wlichtbach125 wikkiandstella132 wanosandmisha143 wryomatakebayashi150 wryomatakebayashi149 wangelwhite161 wangelwhite156 wryotakise167 wdaikiaomine169 wthegenerationofm174 wtatsuyashiba191 wtatsuyashiba192 wfalmademedicis199 wirisandmathias211 wmionaruse224 wseiyaryuuguuin244 wfategraphite251 wraywhite263 wkirishimaandyaek268 wsistinefibel288 wglennandalbert286 wmakototomoeandmi299 wtomoe302 wtsukasatsukuyomi321 wnasaandtsukasa318 whayasenagatoro326 whayasenagatoro333 wnagisaandsaki343 wiskaandalice350 wiska351 wmizutoandyume358 wdesirherrman365 wfran372 wseikalamprogue387 wyifaseikaandamyu391 wthecorpsegod396 wpolkashinoyama403 wireenaandard408 wryotaandhisparty413 wseiichiandfriend415 wsatou424 wsatouandhisparty426 wfenrys431 wluxarcadia456 wmamakooosuki467 wmamakooosuki473 wleonisandriselia475 wruitachibana481 wruitachibana488 wakiandmasamune493 wlughdiaandtarte505 wceliaclaire511 wrioandlatifa510 wyuyatenjo514 wyuyalexiaandluna218 wsaitamaandgarou520 wgarou521 takakitohno0 takakiandkanae2 shineinouzen4 shineinouzen5 yukianditsuomi7 itsuominagi8 kuroyukihime10 kuroyukihime11 komichiakebi12 komichiakebi13 kanadetachibana16 kanadetachibana17 meimisaki21 meimisaki22 sho24 arriettyandsho25 seishuhanda26 akihitokanbara29 yuno30 asta31 yamisukehiro32 sayakisaragi33 taikiandchinatsu36 thetruecrosstrio38 yoichiisagi41 hitorigotoh43 ikuyokita44 hibiki45 uta46 caroleandtuesday51 sheeta54 nagisafurukawa56 clare61 allenwalker63 kyokokirigiri66 nagitokomaeda68 ichigo69 marcilledonato71 vegeta73 goku75 gohan76 celtysturluson77 izayaorihara78 lucy82 satoruandkayo83 satoruandkayo85 harukananase91 kyosohma94 tohruandkyo95 yunogasai98 gintokisakata100 kaguraandsadahar102 ninaiseri104 ritsukauenoyama106 goblinslayer109 victoriquedebloi111 victoriquedebloi112 inoriyuzuriha115 tobiokageyama116 xielian122 huacheng123 isakiandganta136 isakiandganta137 josee139 yuihirasawa143 kaguyashinomiya146 kikorushinomiya149 kafkahibino150 tomoe152 tomoeandnanami153 satsukikiryuin154 ryukomatoi156 kinoandhermes159 norikosonozaki160 norikosonozaki161 tohru162 megumin166 aqua168 shiroeandakatsuk170 kleinmoretti171 rikkatakanashi174 mamitomoe179 homuraakemi180 sinbad181 reikiriyama182 reikiriyama183 mashburnedead184 lancecrown185 mashandfriends186 erisboreasgreyra190 erisboreasgreyra191 kiyokaandmiyo194 kiyokaandmiyo195 totoro199 nanaandren202 natsumeandmadara203 nanoshinonome206 sora208 shanks211 shanks212 nahotakamiya215 xerxesbreak217 isla222 gengar223 theeeveelutions225 granmamare231 theinnerpalace236 kenshinhimura239 kenshinhimura240 rikkatakarada243 sailorsaturn245 sailormars246 yoichinagumo247 sunraku252 kumikoandreina258 yorforger266 shizukakuze268 takagiandnishika270 takagiandnishika271 rimurutempest272 rimurutempest273 diablo274 diablo275 jinshi280 thewhaleofshibuy283 kumatetsu284 vanitas285 annayamada288 yamadaandichikaw289 kyotaroichikawa290 takaoakizuki294 emma299 mikunakano302 itsukinakano303 raphtalia309 tanyadegurechaff310 meliodas314 hikaruandyoshiki315 hikaruandyoshiki316 manjirosano317 manjirosano320 akanemizuno326 hinaandhodaka331 hinaandhodaka332 harukasakura333 yuki336 yona339 yonaandhak340 thecometoveritom343 yuriandvictor344 nadeshikokagamih347 akiratendo349 kazumasatov2 thesuperpeacebusv10 shov12 arriettyv13 astav15 sayakisaragiv16 seishironagiv20 brolyv22 atsushiandkyokav26 tuesdayv29 caroleandtuesdayv31 carolev32 chikafujiwarav34 honamiichinosev36 kiyotakaayanokojv40 kiyotakaayanokojv41 hirov45 gokuv51 natsudragneelv54 shoyohinatav55 gintokisakatav61 mafuyusatov62 mafuyusatov63 goblinslayerv64 kirukov71 eruchitandav74 kafkahibinov87 tohruv89 shoukokomiv90 meguminv91 kleinmorettiv93 chisatonishikigiv100 madokaandhomurav102 michikov107 roxymigurdiav108 schwidolav117 roronoazorov122 roronoazorov124 monkeydluffyv123 portgasdacev125 trafalgarlawv127 whitebeardv130 charizardv135 ponyoandsosukev136 osaragiv144 mahirushiinav149 jinshiv150 vanitasv151 thegardenintherav155 taigaaisakav165 takitachibanav172 toyroom bamboolantern snowtemple owlhouse redroses bunnyfactory sakuraline neonblocks undertree petaltrain blanketcat whitehot akame antlers legoshi senku nightqueen zagreus sebastian moriarty foghill violetsmoke gabimaru whiteblade rudo skychildren frisk medicineseller vash comet howl violetcat alucard elrics wolf makoto moro kikinight revy ergo rel paprika journey morningforest celeste possumpond traintrestle ashen ldn blackmore hunters saberlily tsushima cuphead kurisu amadeus miku crimsoncitadel inkwell kiki gojohand okamitree sunkencity meadowcat jellysea ginko casshern caiman togame vivy leonardo motoko vampired phos boogiepop nanashi abel yuichiro psychopass ogata fushi shinpei nazuna nightsky vampgarden redline ruka yakumo penguindrum escaflowne bebop meadowsword midnightblade nightsmoke raindistrict redtrain platform oldcrossing lasttram quietroom moonroom mistwood ruralstation rainbench pavilion noodlestand autumnumbrella ashlilies blossomcanal koipond gothicdoll higanbana endofeva carriage unit01 kamina lelouch orvwings decim sesshomaru bananafish drifter gris elster redsea lucia ramlethal lanternshrine thehunter ladymaria silky chihiro bunnyflock yinyangkoi deepbench firebutterflies stormdragon whitedragon fawn greenrain redsamurai acheron jinwoo guts kokushibo itachi twob lucymoon levi ainz albedo moonfan hibana nelliel tsaritsa starequation fishwindow skywhales twinfox crimsoncourt goldenstare fallencaptain chainlightning neoncrosses redtorii velvetbunny burningshore lastfireworks lettersinwind tomori pumpkinwitch catpaw circlewitch fireflygrass nightblossom meteorfall starsilhouette foxspring rainfox redleaffox goldfox shattered bluesky balcony androidsleep marblesteps lavenderhair lilybed streamfox poolside phosphor olddesktop chrome2000 vapormall ink newsprint zengarden poster concrete neonnoir liquid hologram staratlas oldlibrary fallenkingdom".split(" "));
-export const isNew = (t: Theme) => isLater(t.id) || NEW.has(t.id);
-const ORDER = new Map([...NEW].map((id, i) => [id, i]));
-/** Newest first: the higher, the more recent */
-export const freshness = (t: Theme) => {
-    if (!isLater(t.id)) return ORDER.has(t.id) ? NEW.size - ORDER.get(t.id)! : 0;
-    place ??= new Map([...allRows().keys()].map((id, i, all) => [id, NEW.size + all.length - i]));
-    return place.get(t.id) ?? 0;
-};
+/** What this update brought. The release script writes the list anew each time, so the ones from the update before leave it */
+const NEWEST = new Set(FRESH.split(" ").filter(Boolean));
+export const isNew = (t: Theme) => NEWEST.has(t.id);
+export const anyNew = NEWEST.size > 0;
+const spots = new Map<string, number>();
+/** A mixed order for the whole list, so one show doesn't fill the screen. It stays the same until the next update */
+export function spot(id: string) {
+    let n = spots.get(id);
+    if (n === undefined) {
+        n = FRESH.length | 0;
+        for (let i = 0; i < id.length; i++) n = Math.imul(n ^ id.charCodeAt(i), 0x01000193) >>> 0;
+        spots.set(id, n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d) >>> 0);
+    }
+    return n;
+}
 
 /** Themes the person made. own.ts keeps this filled */
 export const OWN: Theme[] = [];

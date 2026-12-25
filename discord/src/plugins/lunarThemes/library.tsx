@@ -26,7 +26,7 @@ import { Section, SECTIONS, Stage } from "./stage";
 import { SELECTS } from "./select";
 import { passes, Picks, tagFor, tagsOf } from "./tags";
 import { Filters, fits, TagList, TagSearch } from "./tagsearch";
-import { allThemes, byId, freshness, kindOf, OWN, Theme, THEMES } from "./themes";
+import { allThemes, anyNew, byId, isNew, kindOf, OWN, spot, Theme, THEMES } from "./themes";
 import { withUndo } from "./undo";
 import { pictureUrl, usePictures, WallPicker } from "./wall";
 
@@ -43,7 +43,7 @@ const GROUPS = [["All", "Every mood", ""], ["Made by me", "Made by me", ""], ["F
 const groupName = (id: string) => GROUPS.find(g => g[0] === id)?.[1] ?? id;
 /** "Frieren — Frieren: Beyond Journey's End" is a character and where they're from */
 const split = (name: string) => name.split(" — ") as [string, string?];
-const SORTS = [["new", "Recently added"], ["name", "A to Z"], ["series", "By series"]] as const;
+const SORTS = [["all", "All themes"], ...anyNew ? [["new", "Recently added"] as const] : [], ["name", "A to Z"], ["series", "By series"]] as const;
 const kindName = { moving: "A video, in the colors above", still: "A picture, in the colors above", plain: "A soft glow in its colors, or your own picture" };
 
 /** What the stage needs from the person's own settings, so a preview matches what they'd get */
@@ -134,7 +134,7 @@ function Shelf({ list, card, again }: { list: Theme[]; card(t: Theme): any; agai
 function Library({ store, edit, start }: { store: any; edit(t: Theme): void; start?: string; }) {
     const [tags, setTags] = useState<string[]>([]);
     const [picks, setPicks] = useState<Picks>({});
-    const [sort, setSort] = useState("new");
+    const [sort, setSort] = useState("all");
     const [query, setQuery] = useState(start ?? ""), [q, setQ] = useState((start ?? "").toLowerCase());
     const [look, setLook] = useState(store.theme as string);
     const [section, setSection] = useState<Section>("chat");
@@ -155,7 +155,7 @@ function Library({ store, edit, start }: { store: any; edit(t: Theme): void; sta
         const parts = q[0] === "-" ? [] : q.split(/\s+/).filter(Boolean);
         const shown = parts.length ? tagged.filter(t => { const own = tagsOf(t, store), text = `${t.name} ${t.blurb}`.toLowerCase(); return parts.every(w => text.includes(w) || own.some(x => x.startsWith(tagFor(w)))); }) : [...tagged];
         const from = (t: Theme) => split(t.name)[1] ?? "~";
-        return shown.sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "series" ? from(a).localeCompare(from(b)) || a.name.localeCompare(b.name) : freshness(b) - freshness(a));
+        return (sort === "new" ? shown.filter(isNew) : shown).sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "series" ? from(a).localeCompare(from(b)) || a.name.localeCompare(b.name) : Number(OWN.includes(b)) - Number(OWN.includes(a)) || spot(a.id) - spot(b.id));
     }, [tagged, sort, q]);
 
     const card = (t: Theme) => {

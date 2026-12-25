@@ -11,7 +11,7 @@ import { chooseFile } from "@utils/web";
 import { showToast, useEffect, useReducer, useState } from "@webpack/common";
 
 import { enhance, type Playing } from "./enhance";
-import { BLURRY, byId, linkOf, OWN, type Theme } from "./themes";
+import { BLURRY, byId, linkOf, smallOf, OWN, type Theme } from "./themes";
 
 const Native = VencordNative.pluginHelpers.LunarThemes as PluginNative<typeof import("./native")>;
 
@@ -161,12 +161,31 @@ async function readWanted() {
     });
     for (const [old, link] of thumbs) {
         if (thumbs.size <= MOST) break;
-        if (!packed.has(old) || ids.includes(old)) continue;
+        if (!packed.has(old) && !old.startsWith("file:zc") && !old.startsWith("file:wh") || ids.includes(old)) continue;
         thumbs.delete(old);
         if (link) setTimeout(() => URL.revokeObjectURL(link), 8000);
     }
     listeners.forEach(l => l());
     if (wanted.size) asking ??= setTimeout(readWanted);
+}
+/** Previews that are still on the site they came from. They're kept on this PC after the first look */
+const far = new Set<string>();
+let fetching = 0;
+async function fetchFar() {
+    while (fetching < 4 && far.size) {
+        // The last one asked for is the one being looked at
+        const id = [...far].at(-1)!, name = id.slice(5), from = smallOf(name);
+        far.delete(id);
+        if (!from) continue;
+        fetching++;
+        void Native.smallPicture(name, from).catch(() => null).then(data => {
+            fetching--;
+            if (data) thumbs.set(id, URL.createObjectURL(new Blob([data as BlobPart], { type: "image/jpeg" })));
+            else setTimeout(() => thumbs.get(id) === null && thumbs.delete(id), 30_000);
+            listeners.forEach(l => l());
+            fetchFar();
+        });
+    }
 }
 /** The address of a preview. The oldest are closed again once there are many */
 function thumb(id: string) {
@@ -189,7 +208,18 @@ async function makeThumbs() {
     await readyThumbs();
     for (let s: Saved | undefined; s = waiting.shift();) {
         let source: ImageBitmap | HTMLVideoElement | undefined, link = "";
-        if (thumbs.get(s.id) || packed.has(s.id) || s.link) continue;
+        if (thumbs.get(s.id) || packed.has(s.id)) continue;
+        if (s.link) {
+            // Scrolled past before its turn came
+            if (far.size > 40) {
+                const old = far.values().next().value!;
+                far.delete(old);
+                thumbs.delete(old);
+            }
+            far.add(s.id);
+            fetchFar();
+            continue;
+        }
         try {
             const got = s.file ? { data: s.file } : await Native.readBackground(s.source!);
             if (!got) continue;
