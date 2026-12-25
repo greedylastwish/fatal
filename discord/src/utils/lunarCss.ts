@@ -10,6 +10,8 @@
  * leaves out every rule that belongs to something that's switched off.
  */
 
+import { localStorage } from "./localStorage";
+
 const TOKEN = /\[class\*=(?:"([^"]+)"|'([^']+)'|([^\]\s]+))\]/g;
 const FLAG = /\[data-lunar~=(?:"([^"]+)"|'([^']+)'|([^\]\s]+))\]/g;
 /** Stands for something that can't match right now. Rules that need it are dropped */
@@ -22,6 +24,12 @@ const read = new WeakSet<CSSStyleSheet>();
 const names = new Map<string, string>();
 let flags = new Set<string>();
 let queued = false;
+/** Set when the names came from last time, so there's no need to wait for Discord's stylesheets */
+let ready = false;
+/** Patterns that something new belongs to since the last time everything was written, and those new names */
+const turnedUp = new Map<string, Set<string>>();
+/** While only the additions are written: the names to use, and nothing else */
+let adding: Map<string, Set<string>> | undefined;
 
 function split(s: string, separator = ",") {
     const out: string[] = [];
@@ -138,6 +146,8 @@ function expand(s: string, room = 90): string[] {
 }
 
 function classFor(token: string) {
+    const extra = adding?.get(token);
+    if (extra) return extra.size === 1 ? `.${CSS.escape([...extra][0])}` : `:is(${[...extra].map(c => `.${CSS.escape(c)}`).join(",")})`;
     let found = names.get(token);
     if (found) return found;
     // A leading space in the pattern means the name has to start like that
@@ -150,7 +160,7 @@ function classFor(token: string) {
 }
 
 function selector(text: string) {
-    const exact = known.size > 400;
+    const exact = ready || known.size > 400;
     const swapped = text
         .replace(FLAG, (all, a, b, c) => flags.has(a ?? b ?? c) ? all : OFF)
         .replace(TOKEN, (all, a, b, c) => exact ? classFor(a ?? b ?? c) : all);
@@ -184,13 +194,20 @@ export function tighten(css: string): string {
         }
         const head = css.slice(i, j).trim();
         if (css[j] !== "{") {
-            if (head) out += `${head};`;
+            if (head && !adding) out += `${head};`;
             i = j + 1;
             continue;
         }
         const end = block(css, j);
         const body = css.slice(j + 1, end);
         i = end + 1;
+        if (adding && !/^@(media|supports|layer|container)/.test(head)) {
+            if (head.startsWith("@")) continue;
+            const some = split(head.replace(/\/\*.*?\*\//gs, "")).filter(part => [...part.matchAll(TOKEN)].some(([, a, b, c]) => adding!.has(a ?? b ?? c)));
+            const only = some.length ? selector(some.join(",")) : "";
+            if (only) out += `${only}{${body}}\n`;
+            continue;
+        }
         if (/^@(media|supports|layer|container)/.test(head)) {
             const inside = tighten(body);
             if (inside.trim()) out += `${head}{${inside}}\n`;
@@ -217,14 +234,77 @@ function block(css: string, at: number) {
     return css.length;
 }
 
+/** The rules that were added next to a stylesheet since it was written */
+const added = new Map<HTMLStyleElement, HTMLStyleElement[]>();
+function dropAdded(node: HTMLStyleElement) {
+    added.get(node)?.forEach(p => p.remove());
+    added.delete(node);
+}
 const write = (node: HTMLStyleElement, css: string) => {
+    restore();
     const text = tighten(css);
     if (node.textContent !== text) node.textContent = text;
+    dropAdded(node);
 };
 
 function rewrite() {
     queued = false;
+    turnedUp.clear();
     for (const [node, css] of live) write(node, css);
+}
+
+/**
+ * Discord loads a stylesheet with nearly everything you open for the first time. Writing all of Fatal's rules again for
+ * it made the browser look at every element on the page, right while something was opening. So only the rules for what's
+ * new are added, next to the ones already there. The next start has them all in their proper place
+ */
+function addNew() {
+    if (!turnedUp.size) return;
+    const fresh = adding = new Map(turnedUp);
+    turnedUp.clear();
+    let redo = false;
+    for (const [node, css] of live) {
+        const text = tighten(css);
+        if (text) {
+            // Each time in an element of its own, so what's there already isn't read again
+            const part = document.createElement("style"), all = added.get(node) ?? [];
+            part.textContent = text;
+            (all.at(-1) ?? node).after(part);
+            added.set(node, [...all, part]);
+        }
+        // "Everything but this" can't be put right by adding something
+        redo ||= [...fresh.keys()].some(t => css.includes(`:not([class*="${t}"]`));
+    }
+    adding = undefined;
+    keepNames();
+    if (redo) clearTimeout(redoTimer), redoTimer = setTimeout(() => requestIdleCallback(rewrite), 60_000);
+}
+let redoTimer: ReturnType<typeof setTimeout> | undefined;
+
+/** The names Fatal's rules turned out to need, kept for as long as Discord stays the same version */
+const KEPT = "FatalNames";
+const build = () => String((window as any).GLOBAL_ENV?.BUILD_NUMBER ?? "");
+let restored = false, keepTimer: ReturnType<typeof setTimeout> | undefined;
+function restore() {
+    if (restored || !build()) return;
+    restored = true;
+    try {
+        const kept = JSON.parse(localStorage.getItem(KEPT) ?? "null");
+        if (kept?.build !== build() || !(kept.names?.length > 40)) return;
+        for (const name of kept.names) known.add(name);
+        for (const side of ["dark", "light"] as const) for (const [name, value] of kept[side]) discord[side].set(name, value);
+        names.clear();
+        ready = true;
+    } catch { /* They're read from the page again */ }
+}
+function keepNames() {
+    clearTimeout(keepTimer);
+    keepTimer = setTimeout(() => requestIdleCallback(() => {
+        if (!build() || known.size <= 400 && !ready) return;
+        const tokens = [...names.keys()].map(t => t.trim());
+        const wanted = [...known].filter(n => !/^(?:vc|lunar|messagelogger)-/.test(n) && tokens.some(t => n.includes(t)));
+        try { localStorage.setItem(KEPT, JSON.stringify({ build: build(), names: wanted, dark: [...discord.dark], light: [...discord.light] })); } catch { /* No room, so it learns them again */ }
+    }), 5000);
 }
 const queue = () => {
     if (queued) return;
@@ -239,8 +319,10 @@ function learn(css: string) {
         if (c === "_off" || c === "_" || known.has(c)) continue;
         known.add(c);
         // Something Fatal styles has just turned up
-        for (const token of names.keys()) if (c.includes(token.trim())) {
+        for (const token of [...names.keys(), ...turnedUp.keys()]) if (token.startsWith(" ") ? c.startsWith(token.trim()) : c.includes(token)) {
             names.delete(token);
+            const now = turnedUp.get(token) ?? turnedUp.set(token, new Set()).get(token)!;
+            now.add(c);
             more = true;
         }
     }
@@ -295,11 +377,15 @@ function readSheet(sheet: CSSStyleSheet) {
 
 /** Discord loads more stylesheets as you open more of it */
 export function readSheets() {
+    restore();
     const before = known.size;
     let more = false;
     for (const sheet of document.styleSheets)
         if ((sheet.ownerNode as Element | null)?.localName === "link") more = readSheet(sheet) || more;
-    if (more || before <= 400 && known.size > 400) queue();
+    if (before <= 400 && known.size > 400 && !ready) queue();
+    else if (more && (ready || before > 400)) addNew();
+    else if (more) queue();
+    if (known.size > before) keepNames();
     if (fresh) {
         fresh = false;
         waiting.forEach(f => f());
@@ -313,7 +399,10 @@ export function setCss(node: HTMLStyleElement, css: string) {
     for (const name of css.match(/\.(?:vc|lunar|messagelogger)-[\w-]+/g) ?? []) known.add(name.slice(1));
     write(node, css);
 }
-export const dropCss = (node: HTMLStyleElement) => void live.delete(node);
+export function dropCss(node: HTMLStyleElement) {
+    live.delete(node);
+    dropAdded(node);
+}
 
 export function setCssFlags(now: Set<string>) {
     if (now.size === flags.size && [...now].every(f => flags.has(f))) return;
