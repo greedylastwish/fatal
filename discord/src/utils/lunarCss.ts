@@ -10,8 +10,6 @@
  * leaves out every rule that belongs to something that's switched off.
  */
 
-import { localStorage } from "./localStorage";
-
 const TOKEN = /\[class\*=(?:"([^"]+)"|'([^']+)'|([^\]\s]+))\]/g;
 const FLAG = /\[data-lunar~=(?:"([^"]+)"|'([^']+)'|([^\]\s]+))\]/g;
 /** Stands for something that can't match right now. Rules that need it are dropped */
@@ -283,13 +281,15 @@ let redoTimer: ReturnType<typeof setTimeout> | undefined;
 
 /** The names Fatal's rules turned out to need, kept for as long as Discord stays the same version */
 const KEPT = "FatalNames";
+// Discord hides this from pages soon after it starts, so it's taken now. The launcher reads this file without a page at all
+const store = typeof window === "undefined" ? undefined : window.localStorage;
 const build = () => String((window as any).GLOBAL_ENV?.BUILD_NUMBER ?? "");
 let restored = false, keepTimer: ReturnType<typeof setTimeout> | undefined;
 function restore() {
     if (restored || !build()) return;
     restored = true;
     try {
-        const kept = JSON.parse(localStorage.getItem(KEPT) ?? "null");
+        const kept = JSON.parse(store?.getItem(KEPT) ?? "null");
         if (kept?.build !== build() || !(kept.names?.length > 40)) return;
         for (const name of kept.names) known.add(name);
         for (const side of ["dark", "light"] as const) for (const [name, value] of kept[side]) discord[side].set(name, value);
@@ -303,7 +303,7 @@ function keepNames() {
         if (!build() || known.size <= 400 && !ready) return;
         const tokens = [...names.keys()].map(t => t.trim());
         const wanted = [...known].filter(n => !/^(?:vc|lunar|messagelogger)-/.test(n) && tokens.some(t => n.includes(t)));
-        try { localStorage.setItem(KEPT, JSON.stringify({ build: build(), names: wanted, dark: [...discord.dark], light: [...discord.light] })); } catch { /* No room, so it learns them again */ }
+        try { store?.setItem(KEPT, JSON.stringify({ build: build(), names: wanted, dark: [...discord.dark], light: [...discord.light] })); } catch { /* No room, so it learns them again */ }
     }), 5000);
 }
 const queue = () => {
