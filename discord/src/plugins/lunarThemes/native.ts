@@ -170,7 +170,7 @@ export async function readThumbs(_: IpcMainInvokeEvent, names: string[]) {
 
 /** A small copy of a theme's picture, for the ones that don't come with it. It's fetched once and kept */
 export async function smallPicture(_: IpcMainInvokeEvent, name: string, link: string) {
-    if (!/^(wh|zc|mb)[a-z\d]{1,12}$/.test(name) || !/^https:\/\/(s1\.zerochan\.net|th\.wallhaven\.cc|motionbgs\.com\/i\/c)\//.test(link)) return null;
+    if (!/^(wh|zc|mb|kc|sb|yd|gs|ac)[a-z\d]{1,12}$/.test(name) || !/^https:\/\/(s1\.zerochan\.net|th\.wallhaven\.cc|motionbgs\.com\/i\/c|konachan\.net\/(?:sample|jpeg|image)|safebooru\.org\/samples|images\d?\.alphacoders\.com|files\.yande\.re\/(?:sample|jpeg|image)|shared\.fastly\.steamstatic\.com\/store_item_assets\/steam\/apps)\//.test(link)) return null;
     const folder = join(DATA_DIR, "previews"), path = join(folder, `${name}.jpg`);
     const had = await readFile(path).catch(() => null);
     if (had?.length) return new Uint8Array(had);

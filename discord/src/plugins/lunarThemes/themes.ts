@@ -1098,12 +1098,16 @@ export function linkOf(picture: string) {
     }
     return (pin === "-" ? "built-in" : pin && `https://www.pinterest.com/pin/${pin}/`);
 }
+/** A game's own screenshot in its shop. The newer ones sit in a folder of their own */
+const steam = (at: string, size: string) => { const [app, shot] = at.split(/[/.]/); return `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${app}/${at.endsWith(".n") ? `${shot}/` : ""}ss_${shot}.${size}.jpg`; };
+/** Alpha Coders spreads its pictures over a few numbered hosts */
+const alpha = (at: string, size: string) => at.replace(/^(\d)\/(\d+)\//, (_, host, folder) => `https://images${+host || ""}.alphacoders.com/${folder}/${size}`);
 /** A small copy of a picture, straight from the site it's on. Only some themes need it: the rest come with one */
 export function smallOf(picture: string) {
     const row = rowOf(picture);
     if (!row) return;
     const link = row.slice(row.lastIndexOf("|") + 1), at = link.slice(2);
-    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : link[0] === "m" && at.includes("/") ? `https://motionbgs.com/i/c/546x308/media/${at}.jpg` : undefined;
+    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : link[0] === "m" && at.includes("/") ? `https://motionbgs.com/i/c/546x308/media/${at}.jpg` : link[0] === "g" ? steam(at, "600x338") : link[0] === "a" ? alpha(at, "thumbbig-") : link[0] === "n" || link[0] === "y" ? `https://${link[0] === "n" ? "konachan.net" : "files.yande.re"}/${/\.s/.test(at) ? "sample" : at.endsWith("png") ? "jpeg" : "image"}/${at.split(".")[0]}/Fatal.jpg` : link[0] === "s" ? `https://safebooru.org/samples/${at.replace("/", "/sample_").replace(/\.\w+$/, ".jpg")}` : undefined;
 }
 /** Where the pictures are, and the page to name as the source */
 const SITES: Record<string, [(at: string) => string, string]> = {
@@ -1111,6 +1115,11 @@ const SITES: Record<string, [(at: string) => string, string]> = {
     p: [at => `https://i.pinimg.com/originals/${at}`, "Pinterest"],
     z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"],
     m: [at => `https://motionbgs.com/dl/hd/${at.split("/")[0]}`, "motionbgs.com"],
+    n: [at => `https://konachan.net/${at.endsWith("png") ? "jpeg" : "image"}/${at.replace(/\..*/, "")}/Fatal.jpg`, "konachan.net/post/show?md5="],
+    y: [at => `https://files.yande.re/${at.endsWith("png") ? "jpeg" : "image"}/${at.replace(/\..*/, "")}/Fatal.jpg`, "yande.re/post/show?md5="],
+    a: [at => alpha(at, "thumb-1920-"), "alphacoders.com"],
+    g: [at => steam(at, "1920x1080"), "store.steampowered.com/app/"],
+    s: [at => `https://safebooru.org/images/${at}`, "safebooru.org/index.php?page=post&s=view&id="],
     k: [at => `https://assets.mixkit.co/videos/${at}/${at}-1080.mp4`, "mixkit.co"],
     q: [at => `https://www.pinterest.com/pin/${at}/`, "Pinterest"],
     b: [() => "built-in", "Pinterest"]
@@ -1121,10 +1130,10 @@ const hexes = (s: string) => s.split(" ").map(x => `#${x}`);
 function fromRow(row: string): Theme {
     const [id, name, series, type, , group, motifs, accent, surface, words, look, link] = row.split("|");
     const [layout, select, font, scene, move, intro, light] = look.split(" "), [text, muted] = hexes(words), kinds = motifs.split(" ");
-    const at = link.slice(2), number = at.split(".")[0], from = SITES[link[0]];
+    const at = link.slice(2), number = link[0] === "s" ? id.slice(2) : at.split(link[0] === "g" ? "/" : ".")[0], from = SITES[link[0]];
     return {
         id, name: series ? `${name} — ${series}` : name, mark: kinds[0], group: group as Group,
-        blurb: `${series ? `From ${series}.` : isMoving(id) ? id.startsWith("mx") ? "Real footage." : "A moving scene." : type.startsWith("Moody photos") ? "A real photo." : type.startsWith("Moody") ? "Scenery." : `${type.split(";")[0]}.`} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${from[1].endsWith("/") ? number : ""}.`,
+        blurb: `${series ? `From ${series}.` : isMoving(id) ? id.startsWith("mx") ? "Real footage." : "A moving scene." : type.startsWith("Moody photos") ? "A real photo." : type.startsWith("Moody") ? "Scenery." : `${type.split(";")[0]}.`} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${/[/=]$/.test(from[1]) ? number : ""}.`,
         accent: hexes(accent) as Theme["accent"], surface: hexes(surface) as Theme["surface"], text, muted,
         layout: layout as Theme["layout"], select: select as Theme["select"], trim: "none", pattern: "plain", scene: scene as Scene, edge: "run",
         drift: [[...kinds].reverse(), move as Theme["drift"][1]], intro: intro as Theme["intro"], font: FACES[font], picture: id, ...light ? { light: true } : {}

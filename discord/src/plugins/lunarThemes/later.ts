@@ -13,7 +13,7 @@ import { MORE } from "./more.data";
 let open: Map<string, string> | undefined;
 const closers = new Set<() => void>();
 
-export const isLater = (id: string) => /^(wh|zc|pn|mb|mx|mp)[a-z\d]+$/.test(id);
+export const isLater = (id: string) => /^(wh|zc|pn|mb|mx|mp|kc|sb|yd|gs|ac)[a-z\d]+$/.test(id);
 /** These are videos */
 export const isMoving = (id: string) => /^m[bpx]\d+$/.test(id);
 export const allRows = () => open ??= new Map(MORE.split("\n").filter(Boolean).map(row => [row.slice(0, row.indexOf("|")), row]));

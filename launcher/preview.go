@@ -14,11 +14,11 @@ import (
 )
 
 var (
-	previewName = regexp.MustCompile(`^(?:wh[a-z\d]{3,12}|zc\d{3,12}|mb\d{1,8})$`)
+	previewName = regexp.MustCompile(`^(?:wh[a-z\d]{3,12}|zc\d{3,12}|mb\d{1,8}|(?:kc|sb|yd|ac)\d{1,8}|gs[a-f\d]{8})$`)
 	previewTurn = make(chan struct{}, 4) // so a long scroll doesn't ask a site for hundreds at once
 )
 
-// moving is what the preview of each moving picture is called on its site
+// moving is what the preview is called on its site, for the sites that need more than a number
 var moving = sync.OnceValue(func() map[string]string {
 	all := map[string]string{}
 	for _, line := range strings.Fields(string(files().file("ui/moving.txt"))) {
@@ -38,6 +38,36 @@ func previewLink(name string) string {
 	if name[:2] == "mb" {
 		if at := moving()[id]; at != "" {
 			return "https://motionbgs.com/i/c/546x308/media/" + id + "/" + at + ".jpg"
+		}
+		return ""
+	}
+	if name[:2] == "sb" {
+		if at := moving()["s"+id]; at != "" {
+			return "https://safebooru.org/samples/" + strings.Replace(at, "/", "/sample_", 1) + ".jpg"
+		}
+		return ""
+	}
+	if name[:2] == "ac" {
+		if at := strings.Split(moving()["a"+id], "/"); len(at) == 3 { // the host, the folder, the kind of picture
+			return "https://images" + strings.Trim(at[0], "0") + ".alphacoders.com/" + at[1] + "/thumbbig-" + id + "." + at[2]
+		}
+		return ""
+	}
+	if name[:2] == "gs" {
+		if at := moving()["g"+id]; at != "" {
+			return "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/" + at + ".600x338.jpg"
+		}
+		return ""
+	}
+	if name[:2] == "yd" {
+		if at := moving()["y"+id]; at != "" {
+			return "https://files.yande.re/" + at + "/Fatal.jpg"
+		}
+		return ""
+	}
+	if name[:2] == "kc" {
+		if at := moving()["k"+id]; at != "" {
+			return "https://konachan.net/" + at + "/Fatal.jpg"
 		}
 		return ""
 	}
@@ -77,7 +107,7 @@ func (l *launcher) preview(ctx context.Context, name string) []byte {
 	defer res.Body.Close()
 	const most = 2 << 20
 	b, err := io.ReadAll(io.LimitReader(res.Body, most+1))
-	if err != nil || res.StatusCode != 200 || len(b) > most || !bytes.HasPrefix(b, []byte("\xff\xd8\xff")) {
+	if err != nil || res.StatusCode != 200 || len(b) > most || !bytes.HasPrefix(b, []byte("\xff\xd8\xff")) && !bytes.HasPrefix(b, []byte("\x89PNG")) {
 		return nil
 	}
 	if os.MkdirAll(filepath.Dir(file), 0o755) == nil {

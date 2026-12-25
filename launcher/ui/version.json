@@ -1,9 +1,10 @@
 {
-  "version": "12.13.2",
-  "discord": "9.12.2",
+  "version": "12.14.0",
+  "discord": "9.13.0",
   "notes": [
-    "The background check was done again at a size where faces, hands and details can be judged. 407 more that are AI-made, look AI-made or have that glossy look are gone; 5,894 are left.",
-    "539 older pictures from one site couldn't be checked that way yet. They stay in for now.",
-    "If you used one that's gone, a close one takes its place, and saved looks and favorites still work."
+    "2,549 new themes. 547 of the 605 anime, games and shows now have at least 10, up from 130",
+    "Pictures now also come from Alpha Coders, Konachan, yande.re, Safebooru and the games' own screenshots on Steam",
+    "Previews work for all of the new picture sites, in Discord and in the launcher",
+    "Recently added only shows what this update brought"
   ]
 }
