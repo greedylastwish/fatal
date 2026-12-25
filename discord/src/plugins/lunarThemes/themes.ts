@@ -1443,7 +1443,8 @@ const SITES: Record<string, [(at: string) => string, string]> = {
     z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"],
     m: [at => `https://motionbgs.com/dl/hd/${at}`, "motionbgs.com"],
     k: [at => `https://assets.mixkit.co/videos/${at}/${at}-1080.mp4`, "mixkit.co"],
-    q: [at => `https://www.pinterest.com/pin/${at}/`, "Pinterest"]
+    q: [at => `https://www.pinterest.com/pin/${at}/`, "Pinterest"],
+    b: [() => "built-in", "Pinterest"]
 };
 const FACES: Record<string, string | undefined> = { R: ROUND, M: MONO, G: SERIF, B: BOOK, P: ENGRAVED, I: NARROW, H: HUMANIST, T: CLASSIC };
 const hexes = (s: string) => s.split(" ").map(x => `#${x}`);
