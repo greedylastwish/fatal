@@ -9,6 +9,257 @@ pn88c153f25b37|Blue Glowing Tree||Moody scenery;Nature;scenery,moody,atmospheric
 pnd2a2b73f4548|Violet Tree on the Water||Moody scenery;Nature;scenery,moody,atmospheric,night,violet,tree,water|blue|Scenery|drop bubble|4590ff 6ad5db c7deff|05090e 0a1018 151d2a|edf1f7 a0a9b8|islands double H forest fall rise|p:d2/a2/b7/d2a2b73f454812b483faf7bcc6638e7b.jpg
 mp868842953096679798|Full Moon in the Branches||Moody scenery;Nature;scenery,moody,atmospheric,night,full,moon,branches|black gray|Scenery|moon star|f5faef dbd8d3 fefffc|0d0e0d 171816 292a27|f3f7ed adb8a0|glass double B forest rise glitch|q:868842953096679798
 pn2f3bbbd9af91|Purple Night by the Overpass||Moody scenery;Nature;scenery,moody,atmospheric,night,purple,night,overpass|blue|Scenery|star comet|7a85ff db9089 d7daff|0e080c 180e15 2a1b25|edeef7 a0a2b8|paper fade G forest fall bloom|p:2f/3b/bb/2f3bbbd9af91b7787c48f44b4fa8179f.jpg
+wh2ej166|Canaan|Canaan|Anime;Action|orange|Cinematic|sun flame|93e0ff 75dba8 dff6ff|070e0e 0e1818 1a292a|edf5f7 a0b1b8|glass bracket B horizon fall rise|w:2ej166.jpg
+mp784330091383019958|Black Rock Shooter in the Ruins|Black Rock Shooter|Anime;Action|gray|Melancholic|feather streak|ffbfa3 9ec0db ffece3|0e0b0b 181413 2a2322|f7f0ed b8a7a0|glass double I storm float rise|q:784330091383019958
+zc201701|Saya Up Close|Blood+|Anime;Horror|orange red|Cinematic|flame leaf|ffa967 db427b ffe5d1|0e0708 180c0f 2a181c|f7f2ed b8aaa0|paper invert H horizon twinkle fall|z:201701.jpg
+whkx996m|Lucy in the Helmet|Cyberpunk: Edgerunners|Anime;Sci-fi|yellow blue|Cinematic|sun spark|fae554 7c73db fff9cc|09080e 110f18 1f1c2a|f7f6ed b8b5a0|islands invert H horizon float curtain|w:kx996m.jpg
+wh1jyd13|Kagura II|Gintama|Anime;Comedy|orange red|Cinematic|sun flame|ffac8b a19edb ffe6dc|0e090a 181112 2a1f20|f7f0ed b8a7a0|islands notch H horizon float glitch|w:1jyd13.png
+zc3518050|Destiny Up Close|Takt Op. Destiny|Anime;Action|pink white|Dreamy|petal star|9e5366 65748c d9bac2|f0dfe3 f9f0f2 ffffff|381f25 73565e|glass ring G clouds float fall 1|z:3518050.jpg
+zc2314567|Yayaka in the Rain|Flip Flappers|Anime;Fantasy|gray|Melancholic|drop streak|fff4f5 d3d6db fffcfc|0e0d0e 181618 29272a|f7edef b8a0a3|paper notch I storm twinkle bloom|z:2314567.jpg
+whr7z631|Yuko's Parlour|xxxHOLiC|Anime;Supernatural|red pink|Crimson|rose spark|ff6271 dbbc8c ffd0d4|0e0608 180c0e 2a181b|f7edee b8a0a2|outline notch P bloodmoon twinkle curtain|w:r7z631.png
+wh73og3v|Hecatia Lapislazuli|Touhou|Game;Fantasy|red blue|Crimson|flame petal|ff7f94 6d9cdb ffd9df|0d080e 170f18 281c2a|f7edef b8a0a4|neon fade I bloodmoon float rise|w:73og3v.jpg
+whw5xemq|Hitagi in the Car|Monogatari|Anime;Supernatural|red|Crimson|slash flame|ffa68b dbcb94 ffe4dc|0e0908 18100e 2a1e1b|f7f0ed b8a5a0|neon underline G bloodmoon rise rise|w:w5xemq.jpg
+whe7g32o|The Winter Throne|The Case Study of Vanitas|Anime;Supernatural|purple blue|Dreamy|butterfly star|ba88ff db70c4 eadbff|0b060e 130b18 23172a|f2edf7 aaa0b8|velvet plate H clouds fall fall|w:e7g32o.png
+whlyd89q|Koyomi and Hitagi|Monogatari|Anime;Supernatural|red pink|Crimson|slash flame|ffb7a0 db9eb0 ffe9e2|0e0a08 18120e 2a201b|f7f0ed b8a6a0|velvet underline P bloodmoon float rise|w:lyd89q.jpg
+mp707417053968705602|Madoka in the Pink Sky|Madoka Magica|Anime;Magical girl|pink white|Dreamy|petal blossom|9e6574 8a5e8c d9c1c7|f0dfe3 f9f0f2 ffffff|381f25 73565d|velvet notch H clouds rise rise 1|q:707417053968705602
+zc205230|Kallen in the Cockpit|Code Geass|Anime;Sci-fi|red|Crimson|slash flame|ff6b7a dbcd9e ffd3d7|0e070a 180d12 2a1921|f7edee b8a0a2|outline pill P bloodmoon twinkle bloom|z:205230.jpg
+whj3lppy|Homura and Madoka|Madoka Magica|Anime;Magical girl|blue pink|Celestial|star drop|838eff db9eb9 daddff|09070e 100e18 1e1a2a|edeef7 a0a2b8|glass plate H galaxy twinkle glitch|w:j3lppy.jpg
+wh83192j|Koto|Kyousougiga|Anime;Fantasy|teal blue|Celestial|feather drop|4f969e 8c6039 b8d5d9|dfeef0 f0f8f9 ffffff|1f3538 567073|glass underline H galaxy twinkle glitch 1|w:83192j.jpg
+wh8ole72|Phosphophyllite Under the Veil|Land of the Lustrous|Anime;Fantasy|blue|Celestial|feather drop|6ab7ff 80dbd6 d2e9ff|070b0e 0c1318 18222a|edf3f7 a0acb8|glass invert I galaxy float curtain|w:8ole72.jpg
+zc3547360|Hei and Yin Falling|Darker than Black|Anime;Action|gray|Melancholic|feather streak|c1a3ff dbb79e ece3ff|0c0b0e 161418 26232a|f1edf7 a7a0b8|outline fade H storm float glitch|z:3547360.jpg
+whexow8o|Homura in the Ruins|Madoka Magica|Anime;Magical girl|gray|Melancholic|feather streak|b0a3ff 9eb6db e7e3ff|0b0a0e 131218 22202a|efedf7 a3a0b8|paper plate I storm float fall|w:exow8o.jpg
+whq6k8zq|Yin Under the Moon|Darker than Black|Anime;Action|blue|Celestial|star drop|a3adff 9ec6db e3e6ff|09090e 101018 1e1e2a|edeff7 a0a2b8|glass fade H galaxy float rise|w:q6k8zq.jpg
+zc95723|The Count of Monte Cristo|Gankutsuou|Anime;Drama|orange|Cinematic|flame leaf|9e7657 8c8b60 d9c8bc|f0e6df f9f4f0 ffffff|382a1f 736256|paper bracket H horizon rise fall 1|z:95723.jpg
+wh9d785w|Guideau|The Witch and the Beast|Anime;Fantasy|yellow|Cinematic|star spark|facf44 52bfdb fff2c7|050d0e 0a1618 15272a|f7f5ed b8b2a0|glass notch B horizon rise fall|w:9d785w.jpg
+wh21o2q9|Olivier in the Snow|Fullmetal Alchemist|Anime;Adventure|black gray|Dark|ring slash|f5f4ff dbdbd3 fcfcff|0d0d0e 171618 27272a|efedf7 a4a0b8|paper notch G crescent rise fall|w:21o2q9.png
+mp326862885477507508|David and Lucy on the Moon|Cyberpunk: Edgerunners|Anime;Sci-fi|teal|Celestial|feather drop|9efbff 4256db e2feff|070b0e 0d1418 19242a|edf7f7 a0b7b8|glass double H galaxy twinkle curtain|q:326862885477507508
+wh4xkz6o|Father and the Homunculi|Fullmetal Alchemist|Anime;Adventure|black gray|Dark|moon spark|ffa17c dbcd8b ffe3d8|0e0807 180f0e 2a1d1a|f7f0ed b8a6a0|gilded ring G crescent rise bloom|w:4xkz6o.jpg
+wh0q6vzr|The Whole Crowd|Baccano!|Anime;Mystery|red blue|Crimson|flame petal|ffac94 6494db ffe6df|0e090a 181012 2a1d20|f7f0ed b8a5a0|outline underline G bloodmoon float fall|w:0q6vzr.jpg
+zc486497|Hei on the Balcony|Darker than Black|Anime;Action|orange|Cinematic|flame leaf|ffd4a3 bedb74 fff2e3|0e0b09 181411 2a241f|f7f3ed b8aca0|paper fade H horizon float rise|z:486497.jpg
+pn5e4793e3702d|Kanzaki and the Moon|A Certain Magical Index|Anime;Sci-fi|blue|Celestial|star drop|3884ff 6752db c3daff|05080e 0a0e18 151b2a|edf1f7 a0a9b8|crystal invert H galaxy twinkle glitch|b:-
+zc542367|Nana and the Butterflies|Nana|Anime;Drama|yellow white|Cinematic|star spark|9b9763 2a648c d9d7c1|f0eedf f9f8f0 ffffff|38361f 737156|islands notch B horizon rise fall 1|z:542367.jpg
+whk9kmd1|Yin in White Flowers|Darker than Black|Anime;Action|gray|Melancholic|drop streak|b3a3ff 9eb5db e8e3ff|0c0b0e 141318 24232a|efedf7 a4a0b8|glass ring B storm fall curtain|w:k9kmd1.jpg
+zc1038627|Ganta in the Dark|Deadman Wonderland|Anime;Horror|black|Dark|moon spark|fadfa0 dba89e fff7e3|0e0e0b 181814 2a2923|f7f4ed b8b0a0|paper fade G crescent float glitch|z:1038627.jpg
+whlmedm2|Kaori Kanzaki|A Certain Magical Index|Anime;Sci-fi|blue|Celestial|cloud star|6ed6ff 8392db d4f3ff|060a0e 0b1218 16212a|edf5f7 a0b1b8|islands ring G galaxy twinkle rise|w:lmedm2.jpg
+whmp7659|C.C. and Kallen|Code Geass|Anime;Sci-fi|green red|Fantasy|leaf drop|effa65 db6857 fcffd1|0e0706 180d0c 2a1918|f7f7ed b6b8a0|glass ring B gilded twinkle rise|w:mp7659.jpg
+whm9dm9k|Ai Enma IV|Hell Girl|Anime;Horror|red orange|Crimson|slash flame|ff9f7a db8a9f ffe2d7|0e0707 180c0c 2a1818|f7f0ed b8a6a0|neon ring I bloodmoon fall glitch|w:m9dm9k.jpg
+mp806214770816575970|Lucy and the Cat|Cyberpunk: Edgerunners|Anime;Sci-fi|blue|Celestial|cloud star|7a99ff db9198 d7e0ff|07070e 0d0d18 19192a|edf0f7 a0a5b8|crystal double H galaxy fall fall|q:806214770816575970
+zc3533382|Destiny|Takt Op. Destiny|Anime;Action|red|Crimson|slash flame|ff564e db6fa5 ffccca|0e0805 180f0a 2a1c15|f7eeed b8a1a0|neon plate I bloodmoon fall rise|z:3533382.jpg
+wh4vqmln|Suigintou VII|Rozen Maiden|Anime;Supernatural|blue black|Celestial|cloud star|749eff 87cedb d5e2ff|07090e 0e1018 1a1d2a|edf0f7 a0a7b8|crystal ring G galaxy fall bloom|w:4vqmln.jpg
+wh76p2vy|Balalaika III|Black Lagoon|Anime;Action|pink|Dreamy|petal blossom|ffa3b1 9ea6db ffe3e7|0e0b0c 181316 2a2226|f7edef b8a0a3|velvet notch H clouds fall curtain|w:76p2vy.jpg
+wh0q3275|Anemone III|Eureka Seven|Anime;Sci-fi|yellow orange|Cinematic|sun spark|9b8d58 8c6565 d9d3bd|f0ecdf f9f7f0 ffffff|38331f 736d56|paper ring I horizon rise bloom 1|w:0q3275.jpg
+wh3k5ej3|Roberta, Revy and Balalaika|Black Lagoon|Anime;Action|orange red|Cinematic|flame leaf|ffb681 dbd88e ffe9d9|0e0807 180f0d 2a1b1a|f7f2ed b8aaa0|paper plate H horizon rise fall|w:3k5ej3.jpg
+whyq5vdk|Tomie Kawakami|Tomie|Anime;Horror|black gray|Dark|ring slash|fff4f7 d3dbd9 fffcfd|0e0d0d 181617 2a2728|f7edf1 b8a0a7|velvet fade P crescent fall rise|w:yq5vdk.jpg
+pn5e47ef3bf103|The Red Fox||Moody scenery;Nature;scenery,moody,atmospheric,night,red,fox|red orange|Scenery|flame petal|ffa78f dbca97 ffe4dd|0e0a0a 181112 2a1f20|f7f0ed b8a5a0|glass ring H forest rise fall|b:-
+whk9mkom|Faye Up Close|Cowboy Bebop|Anime;Sci-fi|orange white|Cinematic|sun flame|ffbb8d 7964db ffebdd|0e070b 180e13 2a1a22|f7f1ed b8a9a0|islands notch B horizon twinkle curtain|w:k9mkom.jpg
+whmlzzl1|Rukia's Blade|Bleach|Anime;Action|white gray|Minimal|dot feather|b5a3ff dba59e e9e3ff|0b0a0e 141218 23202a|efedf7 a4a0b8|paper double I silk rise rise|w:mlzzl1.jpg
+whod9me9|Saki Morimi|Eden of the East|Anime;Mystery|white|Minimal|feather flake|979b63 65868c d7d9c1|eff0df f8f9f0 ffffff|36381f 717356|outline plate I silk twinkle rise 1|w:od9me9.jpg
+mp1056657131295378370|Yor Forger From Behind|Spy x Family|Anime;Comedy|black gray|Dark|ring slash|fff6f4 dbd3d8 fffcfc|0e0d0d 181716 2a2827|f7f0ed b8a5a0|velvet invert P crescent rise bloom|q:1056657131295378370
+whj38kkm|Faye Valentine|Cowboy Bebop|Anime;Sci-fi|red black|Crimson|rose spark|ffad83 dbd290 ffe6da|0e0c0b 181413 2a2422|f7f1ed b8a8a0|islands underline G bloodmoon rise fall|w:j38kkm.jpg
+zc4564243|Sheryl in the Stars|Macross Frontier|Anime;Sci-fi|pink purple|Dreamy|petal blossom|c87fff db8fb0 eed9ff|0d070e 170d18 27192a|f3edf7 ada0b8|glass double G clouds float glitch|z:4564243.jpg
+zc2439879|Kanzaki and the Flames|A Certain Magical Index|Anime;Sci-fi|blue orange|Celestial|feather drop|ffc87c 9ba9db ffefd8|0c0a0e 151118 25202a|f7f3ed b8aea0|crystal fade H galaxy twinkle rise|z:2439879.png
+wh4owjwm|The Quiet Forest|Mushishi|Anime;Supernatural|yellow|Cinematic|star spark|fadd83 9cdb49 fff6db|0d0e05 17180a 282a15|f7f5ed b8b2a0|islands invert I horizon rise fall|w:4owjwm.jpg
+zc1022432|Ririchiyo at Night|Inu x Boku SS|Anime;Supernatural|blue|Celestial|star drop|3b90ff 63d8db c4deff|05080e 0a0f18 151c2a|edf2f7 a0aab8|glass notch G galaxy float glitch|z:1022432.jpg
+whp9jz3e|Watanuki in the Lotus Pond|xxxHOLiC|Anime;Supernatural|yellow|Cinematic|sun spark|fae8a0 a79edb fffae3|0d0b0e 171318 28222a|f7f5ed b8b3a0|islands bracket H horizon twinkle curtain|w:p9jz3e.jpg
+wh95wryk|Lain by the Window|Serial Experiments Lain|Anime;Psychological|black gray|Dark|moon spark|fad08b a79edb fff2dd|0e0c0a 181412 2a2420|f7f4ed b8afa0|gilded pill P crescent float bloom|w:95wryk.jpg
+whexkqk8|Lain Among the Screens|Serial Experiments Lain|Anime;Psychological|blue|Celestial|feather drop|a0a4ff 9ec2db e2e4ff|0a0a0e 111118 201f2a|edeef7 a0a1b8|glass pill G galaxy fall glitch|w:exkqk8.jpg
+zc376262|Whale in the City|Dennou Coil|Anime;Sci-fi|blue|Celestial|moon star|a2dcff 9ea3db e3f5ff|090c0e 101518 1e262a|edf4f7 a0afb8|crystal fade H galaxy rise fall|z:376262.jpg
+zc4007252|Yoruichi's Thunder|Bleach|Anime;Action|blue|Celestial|feather drop|84cdff dbd684 daf0ff|080a0e 0e1218 1b202a|edf3f7 a0aeb8|islands plate I galaxy rise glitch|z:4007252.jpg
+mp936185841272869564|Scene in Black and White||Moody scenery;Nature;scenery,moody,atmospheric,night,scene,black,white|black|Scenery|moon spark|ff8861 dbc77b ffdbd0|0e0a09 181211 2a211e|f7f0ed b8a6a0|paper bracket B forest rise rise|q:936185841272869564
+whnr561j|Misa Amane II|Death Note|Anime;Thriller|blue|Celestial|feather drop|ffa8a3 9ea0db ffe5e3|0e0a0d 181216 2a2127|f7eeed b8a1a0|islands double H galaxy fall fall|w:nr561j.jpg
+whr7z7jw|Mine|Akame ga Kill!|Anime;Action|pink|Dreamy|petal blossom|ff52d4 db7288 ffcbf2|0e0609 180c10 2a181d|f7edf5 b8a0b2|velvet ring R clouds twinkle rise|w:r7z7jw.jpg
+zc1210751|Ganta and Shiro|Deadman Wonderland|Anime;Horror|orange red|Cinematic|sun flame|ffbc92 dbd699 ffebde|0e0605 180b0b 2a1615|f7f1ed b8a9a0|glass pill H horizon rise bloom|z:1210751.jpg
+zc4007269|Yoruichi Dancing|Bleach|Anime;Action|orange purple|Cinematic|flame leaf|ffcd8f a969db fff0dd|0e070d 180c16 2a1827|f7f3ed b8ada0|paper pill B horizon fall glitch|z:4007269.jpg
+who5zrj7|The Blue Moon Weed Ruins|Frieren: Beyond Journey's End|Anime;Fantasy|orange blue|Cinematic|maple spark|ffdaa3 93b4db fff4e3|0c0e0b 161813 262a22|f7f3ed b8aea0|glass double B horizon twinkle fall|w:o5zrj7.jpg
+zc203846|Ran|Texhnolyze|Anime;Sci-fi|green teal|Fantasy|clover leaf|d7faa0 9edbcc f4ffe3|0b0e08 14180f 232a1d|f4f7ed aeb8a0|velvet double B gilded twinkle fall|z:203846.jpg
+zc2067264|Cocona and Papika|Flip Flappers|Anime;Fantasy|blue|Celestial|star drop|65819e 658c8b c1cdd9|dfe7f0 f0f4f9 ffffff|1f2b38 566473|crystal underline H galaxy float curtain 1|z:2067264.jpg
+whm9vrj8|Ai Enma by Candlelight|Hell Girl|Anime;Horror|black gray|Dark|feather slash|a3adff 9ecedb e3e6ff|0a0a0e 121218 20202a|edeff7 a0a2b8|outline underline G crescent fall rise|w:m9vrj8.jpg
+zc2646442|Ririchiyo Shirakiin|Inu x Boku SS|Anime;Supernatural|pink white|Dreamy|petal star|9e5580 7a598c d9bbcc|f0dfe9 f9f0f5 ffffff|381f2e 735667|velvet invert G clouds fall glitch 1|z:2646442.jpg
+zc4452932|Rukia in Ribbons|Bleach|Anime;Action|gray|Melancholic|feather streak|f4f4ff d3d7db fcfcff|0d0d0e 161618 27272a|eeedf7 a2a0b8|paper plate B storm float fall|z:4452932.jpg
+mb1541|David and Lucy in Orbit|Cyberpunk: Edgerunners|Anime;Sci-fi|blue|Celestial|moon star|97bcff 9bd5db e0ebff|090b0e 101318 1e222a|edf1f7 a0a8b8|islands underline H galaxy float bloom|m:1541
+zc571562|Yoko in the Chair|Gurren Lagann|Anime;Sci-fi|red pink|Crimson|flame petal|ff8a83 c27ddb ffdcda|0e060a 180c12 2a1821|f7eeed b8a1a0|neon fade I bloodmoon rise rise|z:571562.jpg
+whe77dzw|Inori in Red|Guilty Crown|Anime;Sci-fi|pink blue|Dreamy|petal blossom|ff76b7 9ec1db ffd6e9|0e060a 180c12 2a1720|f7edf2 b8a0ab|glass notch G clouds twinkle fall|w:e77dzw.jpg
+whvg8gvm|Touka Kirishima|Tokyo Ghoul|Anime;Horror|black gray|Dark|ring slash|fff7f4 d4d3db fffcfc|0d0d0e 171618 28272a|f7f0ed b8a6a0|paper notch G crescent float rise|w:vg8gvm.png
+wh0jrdmm|Hei and Yin|Darker than Black|Anime;Action|white gray|Minimal|feather flake|fef4ff dbdbd3 fffcff|0e0d0e 181618 2a2729|f6edf7 b5a0b8|outline bracket H silk twinkle fall|w:0jrdmm.jpg
+zc336478|Karas|Karas|Anime;Action|red|Crimson|rose spark|ff9473 7793db ffdfd5|0e0809 180f11 2a1c1f|f7f0ed b8a5a0|neon ring P bloodmoon float bloom|z:336478.jpg
+whe7k8dl|Loose Threads|Akudama Drive|Anime;Action|blue black|Celestial|feather drop|384dff 65dba8 c3caff|090a0e 111218 1f202a|edeef7 a0a2b8|crystal pill I galaxy twinkle curtain|w:e7k8dl.png
+whmdz9gm|Shinku and Suigintou|Rozen Maiden|Anime;Supernatural|red orange|Crimson|rose spark|ffa182 db78aa ffe3da|0e0607 180c0d 2a1719|f7f0ed b8a6a0|velvet underline P bloodmoon rise curtain|w:mdz9gm.jpg
+zc443464|Saya Otonashi|Blood+|Anime;Horror|red|Crimson|flame petal|ff9795 dbbe9b ffe0df|0e0a0a 181213 2a2121|f7eeed b8a0a0|velvet underline I bloodmoon rise glitch|z:443464.jpg
+whvg69p3|Hina and Hodaka III|Weathering with You|Anime;Romance|orange red|Cinematic|sun flame|ffc398 98b0db ffede0|0e0d0a 181712 2a2920|f7f2ed b8aaa0|paper double B horizon twinkle fall|w:vg69p3.jpg
+zc3998895|Kikuri Hiroi II|Bocchi the Rock!|Anime;Music|white gray|Minimal|feather flake|fff9f4 d9dbd3 fffdfc|0e0d0d 181716 2a2927|f7f2ed b8aba0|paper ring I silk fall rise|z:3998895.png
+mb4065|Frieren in the Flowers|Frieren: Beyond Journey's End|Anime;Fantasy|blue white|Celestial|star drop|65879e 6b658c c1cfd9|dfe9f0 f0f5f9 ffffff|1f2e38 566773|glass ring I galaxy fall rise 1|m:4065
+zc4270043|C.C. at the Harbour|Code Geass|Anime;Sci-fi|blue orange|Celestial|moon star|ffcca3 9ca3db fff0e3|0c0a0e 141118 241f2a|f7f2ed b8aaa0|glass pill I galaxy float rise|z:4270043.jpg
+zc3781895|Riza Taking Aim|Fullmetal Alchemist|Anime;Adventure|white|Minimal|feather flake|ffbea3 9eabdb ffebe3|0d0a0e 161218 27212a|f7f0ed b8a7a0|outline ring H silk float glitch|z:3781895.png
+whnrpvq0|Miyuki and Tatsuya Shiba|The Irregular at Magic High School|Anime;Sci-fi|blue|Celestial|star drop|4d5c9e 88658c b7bed9|dfe2f0 f0f2f9 ffffff|1f2438 565b73|crystal fade G galaxy twinkle bloom 1|w:nrpvq0.jpg
+whp28g5j|Sheryl Nome|Macross Frontier|Anime;Sci-fi|pink red|Dreamy|blossom butterfly|ff476f a175db ffc8d4|0a070e 120c18 20182a|f7edf0 b8a0a5|velvet double H clouds float curtain|w:p28g5j.jpg
+wh4553y1|Masane Amaha|Witchblade|Anime;Action|orange|Cinematic|sun flame|ffd4a3 db9e9e fff2e3|0e0a08 18120f 2a211c|f7f3ed b8ada0|glass notch H horizon float curtain|w:4553y1.jpg
+whk8kmo6|The Medicine Seller's Battle|Mononoke|Anime;Horror|red|Crimson|flame petal|ff6f76 dbbb70 ffd4d6|0e080e 180e18 2a1b2a|f7edee b8a0a1|islands pill G bloodmoon float glitch|w:k8kmo6.png
+wh8o2p5y|Takina Inoue|Lycoris Recoil|Anime;Action|gray|Melancholic|drop streak|fad6a0 9edbc3 fff4e3|0b0e0c 131814 232a24|f7f3ed b8aea0|paper notch H storm float rise|w:8o2p5y.jpg
+zc979432|Ririchiyo in Blossoms|Inu x Boku SS|Anime;Supernatural|pink red|Dreamy|blossom butterfly|9e5d6d 8c6f63 d9bec5|f0dfe3 f9f0f2 ffffff|381f25 73565d|glass double G clouds rise fall 1|z:979432.jpg
+zc4492405|Jinshi Under Wisteria|The Apothecary Diaries|Anime;Mystery|pink|Dreamy|petal star|9e7365 6f598c d9c7c1|f0e3df f9f2f0 ffffff|38251f 735d56|velvet plate G clouds rise rise 1|z:4492405.jpg
+whqzgqdd|Kimihiro Watanuki|xxxHOLiC|Anime;Supernatural|pink|Dreamy|petal blossom|ffa3b8 d59edb ffe3ea|0e0c0d 181417 2a2428|f7edf0 b8a0a5|glass pill G clouds float glitch|w:qzgqdd.jpg
+mb6330|Lucy in Neon|Cyberpunk: Edgerunners|Anime;Sci-fi|blue|Celestial|moon star|5e85ff a464db cfdaff|07050e 0d0a18 19152a|edf0f7 a0a6b8|crystal underline H galaxy twinkle bloom|m:6330
+whyx5mol|Lum in the Stars|Urusei Yatsura|Anime;Comedy|blue green|Celestial|moon star|417aff 72db91 c6d7ff|07050e 0d0a18 18152a|edf0f7 a0a7b8|crystal ring G galaxy twinkle rise|w:yx5mol.png
+wh3l62wd|Inori in Blue Flowers|Guilty Crown|Anime;Sci-fi|blue|Celestial|star drop|88bfff db798e dbecff|08070e 0f0d18 1d182a|edf2f7 a0abb8|islands notch H galaxy fall fall|w:3l62wd.jpg
+zc4532556|Ranka Lee|Macross Frontier|Anime;Sci-fi|pink|Dreamy|blossom butterfly|ffbca3 db97d5 ffebe3|0c0e08 15180f 262a1d|f7f0ed b8a6a0|bubbles ring H clouds twinkle fall|z:4532556.jpg
+zc3957689|Rukia in the Cell|Bleach|Anime;Action|gray|Melancholic|feather streak|aba3ff db9eac e6e3ff|0b0a0e 141318 23212a|eeedf7 a2a0b8|outline ring B storm float bloom|z:3957689.png
+zc2726197|Riza and Black Hayate|Fullmetal Alchemist|Anime;Adventure|gray|Melancholic|feather streak|fff8f4 d6d3db fffdfc|0e0d0d 181617 2a2728|f7f1ed b8a9a0|outline fade H storm fall curtain|z:2726197.jpg
+wheo213w|Mine Up Close|Akame ga Kill!|Anime;Action|purple black|Dreamy|star spark|cea0ff 9eb2db f0e2ff|0b0a0e 141218 24202a|f2edf7 aba0b8|glass notch G clouds twinkle glitch|w:eo213w.png
+zc968502|Ririchiyo's Naginata|Inu x Boku SS|Anime;Supernatural|white|Minimal|dot feather|ff96a3 dbd59e ffdfe3|0e0a0c 181115 2a2025|f7edef b8a0a3|outline pill I silk fall fall|z:968502.jpg
+zc4473630|Jinshi in the Light|The Apothecary Diaries|Anime;Mystery|white|Minimal|dot feather|cba3ff 7f98db efe3ff|0b090e 131018 231e2a|f2edf7 aaa0b8|paper notch I silk fall fall|z:4473630.png
+wh3kw2qd|Shana With Wings of Fire|Shakugan no Shana|Anime;Action|pink red|Dreamy|petal blossom|ff7283 7d96db ffd5da|09060e 110c18 1f182a|f7edef b8a0a3|velvet ring G clouds float bloom|w:3kw2qd.jpg
+whqd8dll|Mine and Pumpkin|Akame ga Kill!|Anime;Action|orange|Cinematic|flame leaf|ffd9a3 db9eac fff4e3|0e0b0e 181318 2a2229|f7f3ed b8aea0|paper bracket I horizon twinkle curtain|w:qd8dll.jpg
+mb6814|Rukia's Bankai|Bleach|Anime;Action|blue|Celestial|feather drop|a3c8ff 9ed8db e3efff|09090e 111018 1f1e2a|edf1f7 a0a9b8|islands bracket G galaxy fall rise|m:6814
+whnew9wl|Akashi|The Tatami Galaxy|Anime;Psychological|orange|Cinematic|sun flame|ffc9a3 dbd89e ffefe3|0e0a09 181210 2a211e|f7f2ed b8aaa0|glass ring H horizon rise fall|w:new9wl.png
+zc4485401|Hecatia in Spring|Touhou|Game;Fantasy|blue|Celestial|cloud star|37709e 4b8c86 aec6d9|dfe8f0 f0f5f9 ffffff|1f2d38 566673|islands double G galaxy fall fall 1|z:4485401.png
+wh7jrdwv|Lust and Mustang|Fullmetal Alchemist|Anime;Adventure|black gray|Dark|moon spark|f5f4ff dbd3d5 fcfcff|0d0d0e 171618 28272a|efedf7 a3a0b8|outline fade H crescent rise fall|w:7jrdwv.png
+wh0ppv3j|Yasako and Friends|Dennou Coil|Anime;Sci-fi|orange|Cinematic|sun flame|ffd5a3 db9ea6 fff2e3|0e0908 18110f 2a1f1d|f7f3ed b8ada0|islands invert H horizon float rise|w:0ppv3j.jpg
+whp2gxlj|Mine in the Dark|Akame ga Kill!|Anime;Action|purple|Dreamy|star spark|cca3ff da9edb f0e3ff|0b090e 131018 221e2a|f2edf7 aaa0b8|bubbles underline R clouds rise rise|w:p2gxlj.png
+zc122982|Rakka in the Attic|Haibane Renmei|Anime;Mystery|red orange|Crimson|slash flame|ffad90 db97aa ffe7de|0e0707 180d0d 2a191a|f7f0ed b8a6a0|outline invert G bloodmoon fall fall|z:122982.jpg
+zc103568|Yoko at Sunset|Gurren Lagann|Anime;Sci-fi|red orange|Crimson|slash flame|ff4666 dbb28b ffc7d1|0e0609 180c0f 2a171d|f7edef b8a0a4|outline double P bloodmoon twinkle rise|z:103568.jpg
+wh3qk619|Chito and Yuuri IV|Girls' Last Tour|Anime;Slice of life|red|Crimson|flame petal|ffbea3 db9ead ffece3|0e0c0b 181513 2a2623|f7f0ed b8a7a0|outline invert P bloodmoon fall bloom|w:3qk619.jpg
+whgj1jwl|Washu Hakubi|Tenchi Muyo!|Anime;Comedy|blue|Celestial|star drop|ff4c75 8a9cdb ffc9d6|09090e 111118 1f1f2a|f7edf0 b8a0a5|glass bracket I galaxy fall bloom|w:gj1jwl.jpg
+whm9dmo9|Mei Misaki VIII|Another|Anime;Horror|white gray|Minimal|dot feather|f4f4ff dad3db fcfcff|0d0d0e 171618 28272a|eeedf7 a1a0b8|outline pill H silk rise fall|w:m9dmo9.png
+mb7971|Lucy on the Moon|Cyberpunk: Edgerunners|Anime;Sci-fi|gray|Melancholic|drop streak|a3c9ff b29edb e3efff|0a0b0e 121318 21222a|edf2f7 a0aab8|paper invert I storm fall fall|m:7971
+zc2220919|Riza in the Embers|Fullmetal Alchemist|Anime;Adventure|red black|Crimson|flame petal|ffba9c dbd29e ffeae1|0e0c0b 181413 2a2423|f7f0ed b8a7a0|neon pill G bloodmoon twinkle glitch|z:2220919.png
+wh1krep1|Suigintou in the Garden|Rozen Maiden|Anime;Supernatural|blue|Celestial|feather drop|8fdeff b89edb ddf5ff|080b0e 0f1418 1c242a|edf4f7 a0b1b8|glass invert G galaxy twinkle bloom|w:1krep1.jpg
+zc171932|Faye in the Mask|Cowboy Bebop|Anime;Sci-fi|red|Crimson|rose spark|ffbda3 c398db ffebe3|0e080b 180e14 2a1b24|f7f0ed b8a6a0|islands fade P bloodmoon twinkle fall|z:171932.jpg
+whoxk6k7|Falling Through the Sky|Weathering with You|Anime;Romance|blue|Celestial|feather drop|345d9e 49878c adbed9|dfe5f0 f0f3f9 ffffff|1f2938 566173|islands invert I galaxy fall bloom 1|w:oxk6k7.jpg
+zc2588|Violin in the Desert|RahXephon|Anime;Sci-fi|orange white|Cinematic|sun flame|9e8665 646d8c d9cfc1|f0e9df f9f5f0 ffffff|382d1f 736756|glass pill I horizon float fall 1|z:2588.jpg
+pn5e47499cc464|Rukia on a Winter Night|Bleach|Anime;Action|blue|Celestial|star drop|5497ff 8273db cce0ff|05080e 0a0f18 151c2a|edf1f7 a0a9b8|islands invert H galaxy rise curtain|b:-
+whjx8g7p|Saya and Diva|Blood+|Anime;Horror|blue red|Celestial|star drop|8a70ff db8087 dcd4ff|0e070d 180d17 2a1928|efedf7 a4a0b8|crystal ring H galaxy twinkle curtain|w:jx8g7p.png
+pn5e47d68dbe49|Rukia in Ink|Bleach|Anime;Action|white|Minimal|dot feather|fff7f4 dbd3d7 fffdfc|0e0d0d 181617 2a2728|f7f1ed b8a7a0|outline plate I silk fall bloom|b:-
+wh4lkmy2|Esdeath VI|Akame ga Kill!|Anime;Action|blue|Celestial|star drop|7495ff a086db d5dfff|05070e 0a0c18 15182a|edf0f7 a0a5b8|islands ring G galaxy twinkle fall|w:4lkmy2.jpg
+wh4x8eql|Rukia Kuchiki|Bleach|Anime;Action|pink white|Dreamy|petal blossom|ffb9a3 db9eb8 ffeae3|0e0a0a 181212 2a2121|f7f0ed b8a5a0|bubbles ring H clouds float fall|w:4x8eql.jpg
+mb8521|Lucy in Red|Cyberpunk: Edgerunners|Anime;Sci-fi|red blue|Crimson|slash flame|ff386a 8ca5db ffc3d2|0e060c 180b14 2a1624|f7edf0 b8a0a6|islands double P bloodmoon rise curtain|m:8521
+whk886oq|Lain in the Computer Hall|Serial Experiments Lain|Anime;Psychological|teal|Celestial|wave drop|91fff9 dbc183 defffd|090e0d 101816 1e2a27|edf7f7 a0b8b6|crystal bracket I galaxy float rise|w:k886oq.jpg
+wh0qmxqq|Homura by the Lake|Madoka Magica|Anime;Magical girl|black|Dark|moon spark|658bff db89c5 d1dcff|07070e 0e0d18 1a192a|edf0f7 a0a6b8|paper pill H crescent fall glitch|w:0qmxqq.jpg
+zc1541640|The Tiny Room|The Tatami Galaxy|Anime;Psychological|orange|Cinematic|maple spark|ffbe84 db9eb7 ffebda|0e0a07 18120e 2a201a|f7f2ed b8aba0|paper double H horizon fall curtain|z:1541640.jpg
+zc2061361|C.C. and Pizza|Code Geass|Anime;Sci-fi|orange green|Cinematic|maple spark|9e8665 778c5a d9cfc1|f0e9df f9f5f0 ffffff|382d1f 736656|islands pill H horizon float glitch 1|z:2061361.jpg
+whympqr7|Satsuki in Black and White|Kill la Kill|Anime;Action|gray|Melancholic|feather streak|fff4f7 d6dbd3 fffcfd|0e0d0d 181617 2a2728|f7edf1 b8a0a7|paper underline B storm fall glitch|w:ympqr7.jpg
+wh391zd3|Canaan and Alphard|Canaan|Anime;Action|blue teal|Celestial|moon star|89f3ff 8295db dcfcff|080c0e 0e1518 1b262a|edf6f7 a0b5b8|islands bracket H galaxy fall rise|w:391zd3.jpg
+zc67166|Sheryl Among Roses|Macross Frontier|Anime;Sci-fi|blue|Celestial|cloud star|828bff bf7cdb dadcff|07060e 0d0c18 19182a|edeef7 a0a1b8|crystal plate I galaxy twinkle fall|z:67166.jpg
+wh571581|Chisato Nishikigi V|Lycoris Recoil|Anime;Action|red|Crimson|rose spark|ff727e a39edb ffd5d8|0d0a0e 171218 29212a|f7edee b8a0a2|neon notch G bloodmoon fall fall|w:571581.jpg
+wh4o2190|Kurumi Tokisaki|Date A Live|Anime;Sci-fi|red orange|Crimson|rose spark|ff9289 dbc480 ffdedc|0e0909 181010 2a1d1e|f7eeed b8a1a0|velvet underline P bloodmoon fall fall|w:4o2190.jpg
+wh7j1or3|Albedo IV|Overlord|Anime;Fantasy|blue black|Celestial|moon star|a3d8ff db6486 e3f3ff|09090e 111018 1f1e2a|edf3f7 a0adb8|islands plate H galaxy fall curtain|w:7j1or3.jpg
+mb9149|Kagura and Abuto|Gintama|Anime;Comedy|red|Crimson|flame petal|ffafa3 9eafdb ffe7e3|0e0a0c 181216 2a2126|f7efed b8a3a0|outline ring I bloodmoon fall bloom|m:9149
+wh85dm72|Watanuki With Cranes|xxxHOLiC|Anime;Supernatural|white|Minimal|feather flake|ff39ae 9ea5db ffc4e7|0e070b 180c13 2a1823|f7edf3 b8a0ae|paper invert H silk fall rise|w:85dm72.jpg
+whx6g7wl|Cheza|Wolf's Rain|Anime;Fantasy|red orange|Crimson|slash flame|ff9075 dbd694 ffded6|0e0706 180c0b 2a1816|f7efed b8a5a0|velvet invert G bloodmoon fall rise|w:x6g7wl.jpg
+whj8prey|Yoruichi Shihouin|Bleach|Anime;Action|red|Crimson|rose spark|ff8977 a99edb ffdcd6|0e0607 180c0d 2a1819|f7efed b8a3a0|outline plate G bloodmoon rise fall|w:j8prey.jpg
+wh0qjydn|The Blue Room|Kyousougiga|Anime;Fantasy|blue|Celestial|moon star|64c3ff 7c83db d0edff|070b0e 0d1318 19222a|edf4f7 a0aeb8|crystal double H galaxy rise rise|w:0qjydn.jpg
+wh43z73v|Souichirou Mikuni|C: Control|Anime;Supernatural|red|Crimson|flame petal|ff3938 db569d ffc4c3|0e0506 180a0b 2a1517|f7eeed b8a0a0|neon underline P bloodmoon float fall|w:43z73v.jpg
+wh7j3yeo|Marin as Shizuku Kuroe|My Dress-Up Darling|Anime;Romance|green|Fantasy|leaf drop|ffcca3 c19edb fff0e3|0e0a0e 181318 2a222a|f7f2ed b8aaa0|gilded pill B gilded rise rise|w:7j3yeo.jpg
+whexq3q8|Lust|Fullmetal Alchemist|Anime;Adventure|black gray|Dark|feather slash|fff6f4 dbd3d5 fffcfc|0e0d0d 181716 2a2827|f7f0ed b8a5a0|velvet plate H crescent fall bloom|w:exq3q8.jpg
+whvqzgl3|Lum|Urusei Yatsura|Anime;Comedy|blue|Celestial|star drop|5b3fff 7ddb9f cec5ff|07050e 0d0a18 18152a|efedf7 a3a0b8|glass underline G galaxy rise fall|w:vqzgl3.png
+wh1pxyj3|Watanuki Under Wisteria|xxxHOLiC|Anime;Supernatural|blue purple|Celestial|feather drop|b19eff db9edb e8e2ff|0a090e 121018 201d2a|efedf7 a4a0b8|glass invert G galaxy rise curtain|w:1pxyj3.jpg
+whz8m11o|Shiki in the Reeds|The Garden of Sinners|Anime;Mystery|red pink|Crimson|rose spark|ff9388 db9dc6 ffdfdb|0e080c 180e15 2a1b25|f7eeed b8a2a0|outline pill G bloodmoon rise curtain|w:z8m11o.png
+mb9614|Lucy Above the City|Cyberpunk: Edgerunners|Anime;Sci-fi|blue teal|Celestial|moon star|8ad1ff d1db5a dcf1ff|070b0e 0e1418 1a232a|edf3f7 a0aeb8|glass invert H galaxy rise fall|m:9614
+wh2yw1qx|Frieren and Fern by the Fire|Frieren: Beyond Journey's End|Anime;Fantasy|red|Crimson|flame petal|ff8f71 747fdb ffddd5|08070e 0f0d18 1c192a|f7f0ed b8a5a0|islands ring P bloodmoon float curtain|w:2yw1qx.jpg
+wh0wg81r|Teletha Testarossa|Full Metal Panic!|Anime;Sci-fi|blue|Celestial|feather drop|68aeff 867fdb d2e7ff|090e09 101810 1d2a1d|edf2f7 a0abb8|glass underline H galaxy rise curtain|w:0wg81r.jpg
+zc68084|Cafe by the Sea|Yokohama Kaidashi Kikou|Anime;Slice of life|blue yellow|Celestial|moon star|87bdff d8db9b dbebff|0c0e09 151810 262a1d|edf2f7 a0aab8|islands double I galaxy fall glitch|z:68084.jpg
+wh4d3m3m|Satsuki Kiryuin II|Kill la Kill|Anime;Action|blue|Celestial|feather drop|9cbbff ac9edb e1ebff|07080e 0c0e18 181b2a|edf1f7 a0a7b8|crystal plate H galaxy twinkle curtain|w:4d3m3m.jpg
+whx8ev2l|Albedo in Violet|Overlord|Anime;Fantasy|blue|Celestial|star drop|909cff c999db dee1ff|0a080e 120f18 201c2a|edeef7 a0a2b8|glass notch G galaxy rise bloom|w:x8ev2l.jpg
+zc2859591|Rukia in the Cold|Bleach|Anime;Action|white gray|Minimal|feather flake|73659e 65718c c7c1d9|e3dff0 f2f0f9 ffffff|251f38 5d5673|paper pill H silk fall curtain 1|z:2859591.jpg
+wh3kx6o3|Machine at Dusk|Full Metal Panic!|Anime;Sci-fi|blue|Celestial|moon star|ada3ff db9eab e6e3ff|0a090e 121118 201f2a|efedf7 a2a0b8|islands ring I galaxy float bloom|w:3kx6o3.jpg
+whgpzve7|Lucy at the Window|Cyberpunk: Edgerunners|Anime;Sci-fi|gray|Melancholic|drop streak|f5f4ff dad3db fcfcff|0d0d0e 171618 28272a|efedf7 a3a0b8|outline underline H storm rise bloom|w:gpzve7.png
+whvpde65|Olivier Mira Armstrong|Fullmetal Alchemist|Anime;Adventure|yellow blue|Cinematic|star spark|88baff dbd89e dbeaff|090b0e 101318 1e222a|edf2f7 a0aab8|glass invert H horizon float glitch|w:vpde65.png
+wh13dxkw|Ai Enma in the Snow|Hell Girl|Anime;Horror|gray|Melancholic|feather streak|a3b8ff 9ecddb e3eaff|0b0b0e 131318 22232a|edf0f7 a0a5b8|glass bracket H storm float glitch|w:13dxkw.jpg
+mb9703|Lucy and Rebecca|Cyberpunk: Edgerunners|Anime;Sci-fi|blue|Celestial|feather drop|89caff c4db6a dcefff|070a0e 0d1218 19212a|edf3f7 a0adb8|crystal pill G galaxy rise fall|m:9703
+zc1860102|Everyone Asleep|Paranoia Agent|Anime;Psychological|green|Fantasy|leaf drop|90fa68 db5971 dfffd2|080e06 0f180c 1c2a17|f0f7ed a6b8a0|crystal bracket B gilded float curtain|z:1860102.jpg
+whnrkvlj|Shana in the City|Shakugan no Shana|Anime;Action|red blue|Crimson|flame petal|ff5c51 5146db ffcecb|0d050e 160a18 27152a|f7eeed b8a1a0|outline fade G bloodmoon fall fall|w:nrkvlj.jpg
+zc258363|Faye on Stage|Cowboy Bebop|Anime;Sci-fi|purple blue|Dreamy|star spark|775f9e 8c6384 c9bfd9|e5dff0 f3f0f9 ffffff|291f38 615673|glass pill G clouds rise curtain 1|z:258363.jpg
+whp967oe|Fern and Frieren|Frieren: Beyond Journey's End|Anime;Fantasy|white|Minimal|feather flake|a49dff dbad9e e4e2ff|09080e 100e18 1e1b2a|eeedf7 a1a0b8|outline invert H silk float fall|w:p967oe.jpg
+whr7zzp7|Kimono in Pink|Air Gear|Anime;Sports|pink|Dreamy|blossom butterfly|ff6cac db81d9 ffd3e6|0e0509 180a10 2a151e|f7edf2 b8a0aa|glass notch G clouds float fall|w:r7zzp7.jpg
+zc4136325|Yin at the Piano|Darker than Black|Anime;Action|blue white|Celestial|star drop|8da7ff 9ed8db dde4ff|08090e 0f1018 1c1d2a|edf0f7 a0a5b8|islands ring I galaxy rise curtain|z:4136325.jpg
+zc3640861|Faye in a Shootout|Cowboy Bebop|Anime;Sci-fi|red|Crimson|rose spark|ffa893 9eafdb ffe5df|0e0a0a 181112 2a1f21|f7efed b8a4a0|velvet fade I bloodmoon twinkle glitch|z:3640861.jpg
+whz87z9y|The Red Portrait|The Case Study of Vanitas|Anime;Supernatural|black gray|Dark|feather slash|ffa3be d695db ffe3eb|0e0a0c 181115 2a2026|f7edf0 b8a0a7|outline invert P crescent rise bloom|w:z87z9y.png
+wh6o26mx|Homura in White|Madoka Magica|Anime;Magical girl|pink|Dreamy|petal star|ffa3f9 b59edb ffe3fd|0e0a0e 181118 29202a|f7edf7 b8a0b6|glass underline R clouds fall glitch|w:6o26mx.png
+zc2539399|Paradigm City|The Big O|Anime;Sci-fi|pink|Dreamy|petal star|ffa3fd db9eb9 ffe3fe|0e080e 180e18 2a1b29|f7edf7 b8a0b7|bubbles pill G clouds twinkle bloom|z:2539399.jpg
+mb10231|Lucy in the Rain|Cyberpunk: Edgerunners|Anime;Sci-fi|blue|Celestial|cloud star|386bff 7f5adb c3d3ff|05060e 0a0c18 15172a|edf0f7 a0a6b8|islands pill H galaxy rise bloom|m:10231
+zc1082387|Yuuko Amasawa|Dennou Coil|Anime;Sci-fi|blue|Celestial|cloud star|50b2ff 7173db cbe8ff|050a0e 0a1118 151f2a|edf3f7 a0adb8|glass bracket I galaxy twinkle curtain|z:1082387.jpg
+zc1796286|Shiro and the Red Moon|Deadman Wonderland|Anime;Horror|red|Crimson|slash flame|ff686d dbae7f ffd2d3|0e0505 180b0a 2a1615|f7edee b8a0a0|islands notch G bloodmoon rise fall|z:1796286.jpg
+whkwpkx7|Riza Hawkeye|Fullmetal Alchemist|Anime;Adventure|orange|Cinematic|sun flame|ffd39d db9f9e fff2e2|0e0906 18100b 2a1d16|f7f3ed b8ada0|islands fade B horizon fall fall|w:kwpkx7.jpg
+wh4xwlwz|Kurumi Among the Gears|Date A Live|Anime;Sci-fi|red white|Crimson|rose spark|ffb09b db9ebc ffe7e1|0e090a 181111 2a1f20|f7f0ed b8a5a0|outline bracket G bloodmoon fall fall|w:4xwlwz.jpg
+whzxverj|Ikki Minami|Air Gear|Anime;Sports|orange blue|Cinematic|maple spark|a3d8ff dbb992 e3f3ff|090e0c 111815 1f2a26|edf3f7 a0adb8|islands ring I horizon twinkle bloom|w:zxverj.jpg
+zc4671973|Nia Teppelin|Gurren Lagann|Anime;Sci-fi|blue|Celestial|moon star|76b0ff 87d8db d6e7ff|0d0e0e 171718 28292a|edf2f7 a0aab8|crystal plate H galaxy fall curtain|z:4671973.jpg
+whq61g6d|The Homunculi|Fullmetal Alchemist|Anime;Adventure|gray|Melancholic|feather streak|ffd8a3 dba09e fff3e3|0e0c09 181511 2a251f|f7f3ed b8aea0|outline pill H storm float curtain|w:q61g6d.jpg
+zc798585|Dalian Reading|The Mystic Archives of Dantalian|Anime;Mystery|red|Crimson|rose spark|ffbfa3 db96b8 ffece3|0e0a09 181211 2a211f|f7f0ed b8a7a0|velvet plate I bloodmoon float rise|z:798585.jpg
+zc278407|Nana Osaki|Nana|Anime;Drama|red black|Crimson|slash flame|ff3843 db9c60 ffc3c7|0e0506 180a0b 2a1516|f7edee b8a0a1|islands fade P bloodmoon twinkle rise|z:278407.jpg
+wheyg8yk|Ranka Lee on Stage|Macross Frontier|Anime;Sci-fi|blue|Celestial|moon star|a3b6ff 8adbba e3e9ff|090c0e 111518 1f252a|edf0f7 a0a5b8|crystal bracket H galaxy rise curtain|w:eyg8yk.jpg
+mb10648|Kurumi and the Clockwork|Date A Live|Anime;Sci-fi|red orange|Crimson|slash flame|ffb29a db9eb0 ffe8e1|0e0909 181010 2a1e1e|f7f0ed b8a5a0|neon fade P bloodmoon float rise|m:10648
+zc4121696|By the Fence|Heavenly Delusion|Anime;Mystery|orange|Cinematic|flame leaf|ffbea3 9ea6db ffebe3|0e0b0a 181312 2a2221|f7f0ed b8a7a0|islands underline H horizon rise bloom|z:4121696.jpg
+zc203995|Dress of Embers|RahXephon|Anime;Sci-fi|red orange|Crimson|rose spark|ff873f db6679 ffdbc5|0e0705 180d0a 2a1a15|f7f1ed b8a9a0|velvet notch P bloodmoon float fall|z:203995.jpg
+wh9o9xgd|Olivier in Fur|Fullmetal Alchemist|Anime;Adventure|gray|Melancholic|drop streak|a3aaff d2db9e e3e5ff|0a0c0e 121518 20252a|edeef7 a0a1b8|glass plate I storm fall rise|w:9o9xgd.png
+zc1895510|Eto Yoshimura II|Tokyo Ghoul|Anime;Horror|red pink|Crimson|slash flame|ff5f5b dbb077 ffcfce|0e0805 180e0a 2a1b15|f7eeed b8a0a0|islands notch G bloodmoon rise bloom|z:1895510.jpg
+whp9kpp9|Lum in Pink|Urusei Yatsura|Anime;Comedy|orange yellow|Cinematic|flame leaf|9b8143 3b8c86 d9ceb4|f0ebdf f9f6f0 ffffff|38311f 736a56|glass ring B horizon twinkle rise 1|w:p9kpp9.png
+whzyo6xg|Watanuki in Autumn|xxxHOLiC|Anime;Supernatural|red orange|Crimson|rose spark|ff8c41 dbd467 ffddc6|0e0806 180e0c 2a1b17|f7f1ed b8a9a0|islands bracket I bloodmoon twinkle glitch|w:zyo6xg.jpg
+whzxd6dv|Kaname, Sousuke and Teletha|Full Metal Panic!|Anime;Sci-fi|blue pink|Celestial|moon star|9b773e 8c5561 d9cab2|f0e9df f9f5f0 ffffff|382e1f 736856|crystal ring I galaxy rise bloom 1|w:zxd6dv.png
+zc4546331|Hei in the City|Darker than Black|Anime;Action|blue black|Celestial|cloud star|5ad1ff 7789db cef1ff|060b0e 0b1418 17242a|edf5f7 a0b1b8|glass bracket I galaxy rise rise|z:4546331.jpg
+zc737357|The Contractors|Darker than Black|Anime;Action|orange|Cinematic|maple spark|ffbba0 db8ab4 ffeae3|0e0809 180f10 2a1d1e|f7f0ed b8a6a0|islands double I horizon fall curtain|z:737357.jpg
+whlq878p|Ganta Igarashi|Deadman Wonderland|Anime;Horror|pink|Dreamy|petal star|a788ff db77a1 e5dbff|0a080e 110e18 1f1b2a|f0edf7 a6a0b8|bubbles double G clouds float rise|w:lq878p.jpg
+mb3389|Yor and the Broken Mirror|Spy x Family|Anime;Comedy|black gray|Dark|feather slash|f4fdff dbd8d3 fcfeff|0d0e0e 161818 272a2a|edf5f7 a0b2b8|gilded plate H crescent fall fall|m:3389
+zc2917248|Shiki Ichinose|The Idolmaster|Game;Music|white|Minimal|feather flake|9e7465 8c6570 d9c7c1|f0e3df f9f2f0 ffffff|38251f 735e56|paper pill H silk fall glitch 1|z:2917248.jpg
+wh8ovejo|Blue Butterfly|The Case Study of Vanitas|Anime;Supernatural|blue white|Celestial|star drop|78b2ff dbb09e d6e8ff|0a0b0e 121418 21242a|edf2f7 a0aab8|islands notch I galaxy fall rise|w:8ovejo.jpg
+wh8g3v2j|Yuko Ichihara|xxxHOLiC|Anime;Supernatural|black gray|Dark|feather slash|faf7ef dbd3d3 fffefc|0e0e0d 181816 2a2a27|f7f5ed b8b1a0|gilded underline G crescent fall fall|w:8g3v2j.jpg
+zc259637|Ranka in the Field|Macross Frontier|Anime;Sci-fi|blue green|Celestial|star drop|62849e 878c65 c0ced9|dfe8f0 f0f5f9 ffffff|1f2d38 566673|islands underline H galaxy twinkle curtain 1|z:259637.jpg
+whr2l6oq|Re-l Mayer V|Ergo Proxy|Anime;Sci-fi|white gray|Minimal|dot feather|fef4ff dbd3d5 fffcff|0e0d0e 181618 2a272a|f6edf7 b5a0b8|paper plate H silk twinkle rise|w:r2l6oq.png
+wh2k2d29|Dalian|The Mystic Archives of Dantalian|Anime;Mystery|red|Crimson|rose spark|ff6873 9eb0db ffd2d5|0e090c 181015 2a1e25|f7edee b8a0a1|velvet underline P bloodmoon rise glitch|w:2k2d29.jpg
+whp8zr23|Nikaido and Kaiman II|Dorohedoro|Anime;Fantasy|black|Dark|ring slash|ffdaa3 db8c97 fff4e3|0e0c0d 181416 2a2427|f7f3ed b8aea0|velvet ring P crescent rise bloom|w:p8zr23.jpg
+whnkvp6q|Yoruichi and Urahara|Bleach|Anime;Action|blue|Celestial|cloud star|5499ff b29edb cce0ff|05080e 0a0f18 151c2a|edf1f7 a0a9b8|crystal ring I galaxy twinkle curtain|w:nkvp6q.jpg
+wh42lwo9|Falling Money|C: Control|Anime;Supernatural|red|Crimson|rose spark|ff3838 db549d ffc3c3|0e0505 180a0a 2a1515|f7eded b8a0a0|velvet ring P bloodmoon float rise|w:42lwo9.jpg
+zc1998889|Eto and the Pages|Tokyo Ghoul|Anime;Horror|white|Minimal|dot feather|9e5f5e 8c6479 d9bfbe|f0dfdf f9f0f0 ffffff|381f1f 735756|outline plate H silk float fall 1|z:1998889.jpg
+mb9955|Witch Above the Dusk City||Moody scenery;Nature;scenery,moody,atmospheric,night,witch,dusk,city|blue|Scenery|cloud sun|a3afff b79edb e3e7ff|0a0d0e 121618 20272a|edeff7 a0a3b8|islands fade B forest twinkle glitch|m:9955
+zc4156113|Shiro|Deadman Wonderland|Anime;Horror|white gray|Minimal|dot feather|9e9897 8c8a87 d9d6d6|f0e0df f9f1f0 ffffff|38211f 735856|outline ring H silk rise bloom 1|z:4156113.jpg
+wh01rrl3|Inori on the Bridge|Guilty Crown|Anime;Sci-fi|white gray|Minimal|feather flake|fff4f7 d4d3db fffcfc|0e0d0e 181618 29272a|f7edf0 b8a0a6|paper pill I silk rise bloom|w:01rrl3.jpg
+zc4430032|C.C. and Cheese-kun|Code Geass|Anime;Sci-fi|orange green|Cinematic|maple spark|fad38a b9db9e fff3dd|0e0e0b 181814 2a2a23|f7f4ed b8afa0|glass ring H horizon fall bloom|z:4430032.png
+zc4111606|Rukia in Autumn|Bleach|Anime;Action|orange red|Cinematic|maple spark|ffbc8f 9593db ffebdd|0d090e 171118 281f2a|f7f1ed b8a9a0|islands double H horizon float bloom|z:4111606.jpg
+zc1656988|C.C. by the Lake|Code Geass|Anime;Sci-fi|blue green|Celestial|feather drop|a3baff b0db9e e3eaff|0e0a0e 171218 29212a|edf0f7 a0a6b8|crystal bracket H galaxy float fall|z:1656988.jpg
+zc3635147|Destiny's Cannon|Takt Op. Destiny|Anime;Action|pink red|Dreamy|blossom butterfly|ff579d c56edb ffcde2|0e050b 180a13 2a1522|f7edf2 b8a0aa|velvet fade R clouds fall curtain|z:3635147.png
+zc1038686|Prison Concert|Deadman Wonderland|Anime;Horror|gray|Melancholic|drop streak|ffb4a0 9ec2db ffe8e3|0b0c0e 131518 22262a|f7efed b8a5a0|glass double B storm rise rise|z:1038686.jpg
+wh73g6ee|Phosphophyllite II|Land of the Lustrous|Anime;Fantasy|teal|Celestial|drop bubble|4affd9 9eb9db c9fff4|090e0d 101817 1e2a28|edf7f5 a0b8b3|islands ring H galaxy fall bloom|w:73g6ee.jpg
+whnkyqe1|Faye Above the City|Cowboy Bebop|Anime;Sci-fi|black gray|Dark|moon spark|ffb498 d7db9e ffe8e0|0e0a09 181210 2a211d|f7f0ed b8a6a0|gilded pill P crescent twinkle rise|w:nkyqe1.png
+whk9ve9d|Nui Harime|Kill la Kill|Anime;Action|pink|Dreamy|petal blossom|ffa8a3 dbc29e ffe5e3|0e0a0e 181118 2a1f29|f7eeed b8a1a0|bubbles bracket H clouds twinkle fall|w:k9ve9d.jpg
+mb7809|Red Umbrella Above the Town|Witch on the Holy Night|Game;Mystery|gray|Melancholic|drop streak|ff949d 9eb5db ffdfe2|0e0c0d 181517 2a2529|f7edee b8a0a2|outline notch B storm fall rise|m:7809
+wh6okylx|Shiki Ryougi|The Garden of Sinners|Anime;Mystery|blue|Celestial|moon star|6b60ff c764db d3cfff|0c060e 150b18 25172a|eeedf7 a1a0b8|crystal pill H galaxy float curtain|w:6okylx.jpg
+pn5e47022d91dc|Jinshi Dancing Under the Moon|The Apothecary Diaries|Anime;Mystery|blue|Celestial|feather drop|4997ff 6cd8db c8e0ff|05080e 0a0e18 151b2a|edf2f7 a0aab8|glass plate H galaxy float bloom|b:-
+whzxl1ey|Kurumi in Flames|Date A Live|Anime;Sci-fi|red|Crimson|flame petal|ffab86 dbd091 ffe6db|0e0908 18110f 2a1f1c|f7f0ed b8a7a0|islands fade P bloodmoon rise bloom|w:zxl1ey.jpg
+zc1948485|Hecatia Holding the Earth|Touhou|Game;Fantasy|blue|Celestial|moon star|9499ff db888e dfe1ff|0a080e 110f18 1f1b2a|edeef7 a0a1b8|glass invert I galaxy fall curtain|z:1948485.jpg
+zc1036107|Ririchiyo's Charge|Inu x Boku SS|Anime;Supernatural|pink white|Dreamy|petal blossom|9e656a 83658c d9c1c3|f0dfe0 f9f0f1 ffffff|381f21 735658|bubbles fade H clouds rise curtain 1|z:1036107.jpg
+zc769988|Saya and the Red Moon|Blood-C|Anime;Horror|red blue|Crimson|slash flame|ff383d 5c74db ffc3c5|0e050d 180a16 2a1527|f7edee b8a0a0|velvet ring G bloodmoon rise glitch|z:769988.jpg
+zc4589906|Yin and the Black Piano|Darker than Black|Anime;Action|gray|Melancholic|feather streak|f7f4ff dbd3d4 fdfcff|0e0d0e 181618 2a272a|f0edf7 a7a0b8|glass plate I storm fall fall|z:4589906.jpg
+who52zq5|Lum in Shock|Urusei Yatsura|Anime;Comedy|blue|Celestial|moon star|4970ff 6fdbbb c8d4ff|07090e 0d0f18 181d2a|edf0f7 a0a5b8|islands bracket I galaxy rise bloom|w:o52zq5.png
+wh0q3y2d|Yuko in Red|xxxHOLiC|Anime;Supernatural|red|Crimson|slash flame|ff383c db5ba3 ffc3c4|0e0505 180a0b 2a1515|f7edee b8a0a0|neon notch I bloodmoon float curtain|w:0q3y2d.jpg
+zc4512070|Guideau at Dusk|The Witch and the Beast|Anime;Fantasy|pink|Dreamy|petal star|ff98c5 db9dda ffe0ee|0e0607 180c0d 2a1718|f7edf2 b8a0aa|bubbles bracket R clouds fall curtain|z:4512070.jpg
+mb8829|Emma Sakuraba|Magical Girl Witch Trials|Game;Mystery|blue|Celestial|cloud star|9cb8ff db9ecb e1eaff|090b0e 111318 1f222a|edf0f7 a0a7b8|glass notch H galaxy twinkle fall|m:8829
+zc437434|Michiko Malandro IV|Michiko & Hatchin|Anime;Adventure|orange yellow|Cinematic|flame leaf|ffbb6b 9ebadb ffebd3|0e0905 18110a 2a1f15|f7f3ed b8ada0|glass underline I horizon float bloom|z:437434.jpg
+zc465704|The Light Sword|Tenchi Muyo!|Anime;Comedy|blue white|Celestial|feather drop|a3bdff db9da7 e3ebff|0e0a0d 181217 2a2128|edf0f7 a0a6b8|glass bracket I galaxy rise rise|z:465704.jpg
+wh9583ek|Ririchiyo and Soushi|Inu x Boku SS|Anime;Supernatural|red pink|Crimson|flame petal|ff8996 b98ddb ffdcdf|0e080d 180f17 2a1c28|f7edef b8a0a2|neon ring P bloodmoon float fall|w:9583ek.jpg
+zc956904|The Country Road|Dennou Coil|Anime;Sci-fi|blue|Celestial|star drop|b4a3ff dbd59e e9e3ff|0d0e0b 171814 272a23|efedf7 a4a0b8|islands fade G galaxy float fall|z:956904.jpg
+whneypxo|The Flying Pussyfoot|Baccano!|Anime;Mystery|orange red|Cinematic|maple spark|ffa762 dbd97b ffe5d0|0e0807 180f0c 2a1d18|f7f2ed b8aaa0|paper pill I horizon twinkle bloom|w:neypxo.jpg
+zc736265|Hei, Yin, Mao and Huang|Darker than Black|Anime;Action|blue|Celestial|moon star|7696ff 9b61db d6dfff|06050e 0b0a18 16152a|edf0f7 a0a5b8|islands bracket I galaxy fall curtain|z:736265.jpg
+zc3471372|Anthy and Utena Dancing|Revolutionary Girl Utena|Anime;Drama|red pink|Crimson|slash flame|ff8f94 dbb997 ffdddf|0d0b0e 161318 27222a|f7edee b8a0a1|neon double I bloodmoon twinkle rise|z:3471372.jpg
+zc4506145|Utena and Anthy|Revolutionary Girl Utena|Anime;Drama|red|Crimson|flame petal|ff506c db9970 ffcad3|0e0707 180d0e 2a1a1a|f7edef b8a0a4|islands bracket G bloodmoon twinkle curtain|z:4506145.jpg
+zc2280545|Shiki Ichinose in the Alley|The Idolmaster|Game;Music|gray|Melancholic|drop streak|f4f7ff dbd3d5 fcfdff|0d0d0e 161618 27272a|edf0f7 a0a7b8|paper bracket B storm rise bloom|z:2280545.jpg
+zc2659945|C.C. V|Code Geass|Anime;Sci-fi|pink green|Dreamy|petal star|949b63 8c6c65 d6d9c1|eef0df f8f9f0 ffffff|35381f 6f7356|velvet invert R clouds rise curtain 1|z:2659945.png
+mb7802|Maomao VI|The Apothecary Diaries|Anime;Mystery|pink|Dreamy|petal blossom|ff95a3 505cdb ffdfe3|08060e 0e0c18 1b182a|f7edef b8a0a3|glass notch G clouds fall curtain|m:7802
+whyq5ejd|Lain on the Screen|Serial Experiments Lain|Anime;Psychological|blue|Celestial|star drop|575cff a975db cdceff|08080e 0f0f18 1c1b2a|edeef7 a0a0b8|islands pill H galaxy twinkle fall|w:yq5ejd.png
+whgjooee|Red Sofa|Girls' Last Tour|Anime;Slice of life|red|Crimson|slash flame|ff947c dbdb95 ffdfd8|0e0c0a 181511 2a251f|f7efed b8a4a0|neon bracket P bloodmoon fall bloom|w:gjooee.jpg
+zc3203650|The Sword in the Rose|Revolutionary Girl Utena|Anime;Drama|red|Crimson|flame petal|ff7864 db7da4 ffd6d1|0e0706 180e0b 2a1a16|f7efed b8a3a0|velvet ring I bloodmoon fall rise|z:3203650.jpg
+whkxvk96|Guideau's Curse|The Witch and the Beast|Anime;Fantasy|yellow blue|Cinematic|star spark|fadb89 9683db fff5dd|0e0c07 18140d 2a2419|f7f5ed b8b1a0|paper plate B horizon float fall|w:kxvk96.jpg
+whq6gpv7|The Black Crow|Karas|Anime;Action|orange brown|Cinematic|sun flame|ffcf9c d8db9e fff1e1|0e0906 18110b 2a1f16|f7f3ed b8aca0|paper notch I horizon rise bloom|w:q6gpv7.jpg
+zc2582046|Shiki Ichinose in the Sky|The Idolmaster|Game;Music|blue|Celestial|star drop|56719e 665f8c bbc6d9|dfe5f0 f0f3f9 ffffff|1f2838 566173|crystal underline H galaxy twinkle rise 1|z:2582046.png
+wh96lg9d|Shalltear and Albedo|Overlord|Anime;Fantasy|red white|Crimson|slash flame|ff6981 c0db9e ffd2d9|0e090a 181011 2a1e1f|f7edef b8a0a4|velvet invert G bloodmoon float glitch|w:96lg9d.jpg
+zc3866052|Kikuri Hiroi in Neon|Bocchi the Rock!|Anime;Music|pink purple|Dreamy|blossom butterfly|f799ff 7782db fde0ff|0b080e 130e18 221b2a|f7edf7 b6a0b8|bubbles fade G clouds fall fall|z:3866052.png
+wh39oyl6|Kino and Hermes II|Kino's Journey|Anime;Adventure|blue red|Celestial|cloud star|70a8ff dba28f d4e5ff|08090e 0f1118 1c1f2a|edf1f7 a0a9b8|glass ring H galaxy fall glitch|w:39oyl6.jpg
+zc4431180|Under the Light|Heavenly Delusion|Anime;Mystery|red|Crimson|slash flame|ffa78a 8b91db ffe5dc|0e090e 181018 2a1e2a|f7f0ed b8a6a0|outline underline I bloodmoon rise curtain|z:4431180.jpg
+zc278395|Nana in Black and White|Nana|Anime;Drama|black white|Dark|ring slash|fff4f5 d3dbd3 fffcfc|0e0d0d 181716 2a2827|f7edef b8a0a3|outline double P crescent float rise|z:278395.jpg
+wh01j55w|Shana in the Burning Forest|Shakugan no Shana|Anime;Action|red|Crimson|rose spark|ff7c53 dbc472 ffd8cb|0e0705 180e0b 2a1a16|f7f0ed b8a5a0|islands ring P bloodmoon twinkle curtain|w:01j55w.jpg
+zc358561|Chane Laforet|Baccano!|Anime;Mystery|green|Fantasy|leaf feather|dafa6f dbb697 f5ffd5|0e0909 181010 2a1e1e|f5f7ed b2b8a0|gilded invert P gilded float glitch|z:358561.jpg
+whv9j9z3|Kikyo II|Inuyasha|Anime;Adventure|red|Crimson|flame petal|ff8690 db90d2 ffdbde|0e070a 180e11 2a1a1f|f7edee b8a0a2|islands double P bloodmoon rise rise|w:v9j9z3.jpg
+whjxgljm|Azami Kurotani|Uzumaki|Anime;Horror|gray|Melancholic|feather streak|f8faef d5dbd3 fefffc|0e0e0d 181816 2a2a27|f6f7ed b3b8a0|outline ring H storm rise bloom|w:jxgljm.png
+zc1579544|Utena Tenjou|Revolutionary Girl Utena|Anime;Drama|red pink|Crimson|rose spark|ff7275 dbb285 ffd5d6|0e0505 180a0a 2a1515|f7edee b8a0a0|outline ring G bloodmoon rise fall|z:1579544.jpg
+zc3986757|Takt, Anna and Destiny|Takt Op. Destiny|Anime;Action|orange red|Cinematic|sun flame|ffbd7f db7792 ffebd9|0e0a07 18120d 2a2019|f7f2ed b8aba0|glass underline I horizon float fall|z:3986757.jpg
+whnz96j0|Hei|Darker than Black|Anime;Action|white gray|Minimal|dot feather|fff4f5 dbd3d8 fffcfc|0e0d0d 181617 2a2728|f7edef b8a0a3|paper fade I silk fall fall|w:nz96j0.jpg
 pn5e475da558ba|The Ice Blade||Moody scenery;Nature;scenery,moody,atmospheric,night,ice,blade|blue|Scenery|cloud star|829bff 8fc7db dae1ff|05070e 0a0d18 15192a|edeff7 a0a4b8|paper fade H forest fall bloom|b:-
 mp734649758003632244|Violet Falls|League of Legends|Game;Fantasy|blue|Celestial|moon star|949bff 93d1db dfe1ff|08080e 0f0f18 1d1c2a|edeef7 a0a1b8|crystal double H galaxy rise curtain|q:734649758003632244
 mb7788|Samurai in the Fog||Moody scenery;Nature;scenery,moody,atmospheric,night,samurai,fog|gray|Scenery|feather streak|a3dbff 7768db e3f4ff|080a0e 0f1318 1c222a|edf3f7 a0aeb8|glass ring H forest fall fall|m:7788

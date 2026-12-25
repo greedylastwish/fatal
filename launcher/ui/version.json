@@ -1,9 +1,10 @@
 {
-  "version": "12.9.0",
+  "version": "12.10.0",
   "notes": [
-    "2,400 themes taken out: stock photos, AI-looking pictures, plain cut-outs, and the same picture showing up twice",
-    "3,625 stay, and nearly every anime keeps its best ones",
-    "If your theme was taken out, you get a similar one instead",
-    "Smaller download, and the theme list has less to load"
+    "251 new backgrounds from your list, 22 of them moving.",
+    "34 shows that were missing now have themes, including Darker than Black, Wolf's Rain, Texhnolyze, Revolutionary Girl Utena, xxxHOLiC, Blood+, Baccano!, Deadman Wonderland and Urusei Yatsura.",
+    "More for Code Geass, Fullmetal Alchemist, Akame ga Kill!, Bleach, Cyberpunk: Edgerunners, Hell Girl and Rozen Maiden.",
+    "Every new picture was compared with the ones already here, so there are no repeats.",
+    "Opening Fatal is much lighter: one rule was making Discord go over every part of the page each time."
   ]
 }

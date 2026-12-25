@@ -268,7 +268,7 @@ html:not(._):not(#_) [data-lunar-settings], html:not(._):not(#_) [data-lunar-set
 html:not(._) [data-lunar-settings] { background: color-mix(in srgb, var(--t-back) 62%, transparent) !important; border-radius: 18px; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--lunar-line-a, var(--lunar-a)) 62%, transparent) !important; }
 /* While settings are open: the chat behind them isn't drawn at all, and nothing behind them moves */
 [data-lunar-now~="settings-open"] [class*="page_"][data-collapsed] { content-visibility: hidden; }
-[data-lunar-now~="settings-open"] .lunar-sky { display: none; } [data-lunar-now~="settings-open"] .lunar-wall, [data-lunar-now~="settings-open"] .lunar-wall div { animation-play-state: paused !important; }
+[data-lunar-now~="settings-open"] .lunar-sky { display: none; } .lunar-wall div { animation-play-state: inherit !important; } [data-lunar-now~="settings-open"] .lunar-wall { animation-play-state: paused !important; }
 /* The part that scrolls gets a layer of its own, so moving it doesn't draw everything again (index.tsx finds it) */
 [data-lunar-scroller] { will-change: transform; }
 [data-lunar-scrolling] :is(.lunar-frame i, [id^="message-content-"]) { animation-play-state: paused !important; }

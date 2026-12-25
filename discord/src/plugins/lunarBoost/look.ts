@@ -38,6 +38,17 @@ export function readWork(events: any[]) {
         if (!(e.dur > 200) || e.name === "UpdateLayoutTree") continue;
         if (slow.some(u => u.pid === e.pid && u.tid === e.tid && e.ts >= u.ts && e.ts + e.dur <= u.ts + u.dur)) inside[e.name] = (inside[e.name] ?? 0) + e.dur / 1000;
     }
+    // Which part of the page set off each of the slowest ones. Ids and numbers are cut, so nothing says who or what it was
+    const starts = slow.sort((a, b) => b.dur - a.dur).slice(0, 8).map(u => {
+        const before = events.reduce((t, e) => e.name === "UpdateLayoutTree" && e.pid === u.pid && e.ts < u.ts && e.ts > t ? e.ts : t, u.ts - 400000), by: Record<string, number> = {};
+        for (const e of events) {
+            const d = e.args?.data;
+            if (e.pid !== u.pid || e.ts < before || e.ts > u.ts + u.dur || !d?.nodeName || !/Style.*Invalidat/.test(e.name)) continue;
+            const f = d.stackTrace?.[0], key = `${d.subtree ? "ALL " : ""}${d.nodeName.replace(/\d{4,}/g, "#").slice(0, 90)} | ${d.reason ?? ""} ${String(d.extraData ?? d.invalidatedSelectorId ?? "").slice(0, 60)}${d.changedClass || d.changedAttribute || d.changedPseudo ? ` ${d.changedClass ?? d.changedAttribute ?? d.changedPseudo}` : ""}${f ? ` @${f.functionName || "?"}:${f.lineNumber}:${f.columnNumber}` : ""}`;
+            by[key] = (by[key] ?? 0) + 1;
+        }
+        return { ms: Math.round(u.dur / 1000), parts: u.args?.elementCount, from: Object.entries(by).sort((a, b) => +b[0].startsWith("ALL") - +a[0].startsWith("ALL") || b[1] - a[1]).slice(0, 12).map(([k, v]) => `${v}x ${k}`) };
+    });
     const most = (all: Record<string, number>, unit = "") => Object.entries(all).sort((a, b) => b[1] - a[1]).slice(0, 25).map(([k, v]) => `${Math.round(v)}${unit} ${k}`);
     const list = Object.entries(rules).sort((a, b) => b[1][0] - a[1][0]), tidy = (n: number) => Math.round(n * 10) / 10;
     return {
@@ -45,6 +56,7 @@ export function readWork(events: any[]) {
         restyles: sizes,
         inside: most(inside, "ms"),
         asked: most(asked, "x"),
+        starts,
         rulesTotal: tidy(list.reduce((a, r) => a + r[1][0], 0)),
         rules: list.slice(0, 40).map(([k, v]) => `${tidy(v[0])}ms ${v[1]}/${v[2]} ${k.slice(0, 160)}`)
     };
