@@ -1,5 +1,5 @@
 {
-  "version": "12.6.1",
+  "version": "12.6.2",
   "notes": [
     "Opening something new is lighter: each time Discord loaded styles for a menu, profile or window you hadn't opened yet, Fatal wrote all of its own rules again and the whole page had to be checked. Now only the few new rules are added.",
     "Fatal remembers Discord's style names between starts, so from the second start on there's usually nothing left to add."
