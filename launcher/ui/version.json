@@ -1,10 +1,9 @@
 {
-  "version": "12.14.0",
-  "discord": "9.13.0",
+  "version": "12.15.0",
+  "discord": "9.14.0",
   "notes": [
-    "2,549 new themes. 547 of the 605 anime, games and shows now have at least 10, up from 130",
-    "Pictures now also come from Alpha Coders, Konachan, yande.re, Safebooru and the games' own screenshots on Steam",
-    "Previews work for all of the new picture sites, in Discord and in the launcher",
+    "178 new themes from Pinterest, for the series that were still short",
+    "595 of the 605 anime, games and shows now have at least 10 themes",
     "Recently added only shows what this update brought"
   ]
 }

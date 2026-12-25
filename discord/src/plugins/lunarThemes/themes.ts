@@ -1107,7 +1107,7 @@ export function smallOf(picture: string) {
     const row = rowOf(picture);
     if (!row) return;
     const link = row.slice(row.lastIndexOf("|") + 1), at = link.slice(2);
-    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : link[0] === "m" && at.includes("/") ? `https://motionbgs.com/i/c/546x308/media/${at}.jpg` : link[0] === "g" ? steam(at, "600x338") : link[0] === "a" ? alpha(at, "thumbbig-") : link[0] === "n" || link[0] === "y" ? `https://${link[0] === "n" ? "konachan.net" : "files.yande.re"}/${/\.s/.test(at) ? "sample" : at.endsWith("png") ? "jpeg" : "image"}/${at.split(".")[0]}/Fatal.jpg` : link[0] === "s" ? `https://safebooru.org/samples/${at.replace("/", "/sample_").replace(/\.\w+$/, ".jpg")}` : undefined;
+    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : link[0] === "m" && at.includes("/") ? `https://motionbgs.com/i/c/546x308/media/${at}.jpg` : link[0] === "g" ? steam(at, "600x338") : link[0] === "a" ? alpha(at, "thumbbig-") : picture.startsWith("pi") ? `https://i.pinimg.com/736x/${at.replace(/\.\w+$/, ".jpg")}` : link[0] === "n" || link[0] === "y" ? `https://${link[0] === "n" ? "konachan.net" : "files.yande.re"}/${/\.s/.test(at) ? "sample" : at.endsWith("png") ? "jpeg" : "image"}/${at.split(".")[0]}/Fatal.jpg` : link[0] === "s" ? `https://safebooru.org/samples/${at.replace("/", "/sample_").replace(/\.\w+$/, ".jpg")}` : undefined;
 }
 /** Where the pictures are, and the page to name as the source */
 const SITES: Record<string, [(at: string) => string, string]> = {

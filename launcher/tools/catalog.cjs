@@ -12,9 +12,10 @@ fs.writeFileSync(root + "/ui/discord.json", JSON.stringify({ plugins, themes, mo
 fs.writeFileSync(root + "/ui/moving.txt", allThemes().map(t => {
     const at = t.picture && smallOf(t.picture) || "", m = /^https:\/\/motionbgs\.com\/i\/c\/546x308\/media\/(.+)\.jpg$/.exec(at), k = /^https:\/\/(?:konachan\.net|files\.(y)ande\.re)\/(\w+\/\w+)\/Fatal\.jpg$/.exec(at);
     const a = /^https:\/\/images(\d?)\.alphacoders\.com\/(\d+)\/.+\.(\w+)$/.exec(at);
+    const i = /^https:\/\/i\.pinimg\.com\/736x\/([\w/]+)\.jpg$/.exec(at);
     const g = /^https:\/\/shared\.fastly\.steamstatic\.com\/store_item_assets\/steam\/apps\/([\w/]+)\.600x338\.jpg$/.exec(at);
     const b = /^https:\/\/safebooru\.org\/samples\/(\d+)\/sample_(\w+)\.jpg$/.exec(at);
-    return m ? m[1] : k ? `${k[1] ?? "k"}${t.picture.slice(2)}/${k[2]}` : a ? `a${t.picture.slice(2)}/${a[1] || 0}/${a[2]}/${a[3]}` : g ? `g${t.picture.slice(2)}/${g[1]}` : b && `s${t.picture.slice(2)}/${b[1]}/${b[2]}`;
+    return m ? m[1] : k ? `${k[1] ?? "k"}${t.picture.slice(2)}/${k[2]}` : i ? `i${t.picture.slice(2)}/${i[1]}` : a ? `a${t.picture.slice(2)}/${a[1] || 0}/${a[2]}/${a[3]}` : g ? `g${t.picture.slice(2)}/${g[1]}` : b && `s${t.picture.slice(2)}/${b[1]}/${b[2]}`;
 }).filter(Boolean).join("\n") + "\n"); // where the previews of the moving ones are
 const page = root + "/ui/index.html", css = fs.readFileSync(T + "stage.css", "utf8").replace(/\/\*.*?\*\//gs, "").replace(/\n+/g, "\n").trim();
 fs.writeFileSync(page, fs.readFileSync(page, "utf8").replace(/\/\* FRAMES \*\/[\s\S]*?\/\* END FRAMES \*\//, () => `/* FRAMES */\n${fs.readFileSync(T + "frames.css", "utf8").replace(/\/\*.*?\*\//gs, "").replace(/\n+/g, "\n").trim()}\n/* END FRAMES */`).replace(/\/\*FRAMES\*\/.*?\/\*\*\//, () => `/*FRAMES*/${JSON.stringify(load(T + "frames.ts").FRAMES)}/**/`).replace(/\/\* STAGE \*\/[\s\S]*?<\/style>/, () => `/* STAGE */\n${css}\n</style>`));

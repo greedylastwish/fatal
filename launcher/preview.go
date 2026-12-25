@@ -14,7 +14,7 @@ import (
 )
 
 var (
-	previewName = regexp.MustCompile(`^(?:wh[a-z\d]{3,12}|zc\d{3,12}|mb\d{1,8}|(?:kc|sb|yd|ac)\d{1,8}|gs[a-f\d]{8})$`)
+	previewName = regexp.MustCompile(`^(?:wh[a-z\d]{3,12}|zc\d{3,12}|mb\d{1,8}|(?:kc|sb|yd|ac)\d{1,8}|gs[a-f\d]{8}|pi[a-f\d]{12})$`)
 	previewTurn = make(chan struct{}, 4) // so a long scroll doesn't ask a site for hundreds at once
 )
 
@@ -50,6 +50,12 @@ func previewLink(name string) string {
 	if name[:2] == "ac" {
 		if at := strings.Split(moving()["a"+id], "/"); len(at) == 3 { // the host, the folder, the kind of picture
 			return "https://images" + strings.Trim(at[0], "0") + ".alphacoders.com/" + at[1] + "/thumbbig-" + id + "." + at[2]
+		}
+		return ""
+	}
+	if name[:2] == "pi" {
+		if at := moving()["i"+id]; at != "" {
+			return "https://i.pinimg.com/736x/" + at + ".jpg"
 		}
 		return ""
 	}
