@@ -164,7 +164,11 @@ function lookDeeper(what: "work" | "memory") {
     const key = `${what} ${when}`;
     if (!when || key in deep || SelectedChannelStore.getVoiceChannelId()) return;
     deep[key] = "looking";
-    Native.deepLook(what).then(found => { deep[key] = { minutes: Math.round(minutes), at: new Date().toLocaleTimeString(), ...found }; }).catch(() => { delete deep[key]; });
+    Native.deepLook(what).then(found => {
+        // Something else was being looked at just then: try again at the next press
+        if (!found) return void delete deep[key];
+        deep[key] = { minutes: Math.round(minutes), at: new Date().toLocaleTimeString(), ...found };
+    }).catch(() => { delete deep[key]; });
 }
 const onPress = () => {
     lookDeeper("work");

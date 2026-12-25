@@ -63,14 +63,11 @@ whitekitsune|Animals||Nature|pink|still|dark|cat fox fire animals cute
 burningshore|Original art||Cinematic|red pink|still|dark|butterfly water ocean beach fire temple shrine cinematic
 shrineapproach|Scenery||Nature|red pink|still|dark|lanterns temple shrine scenery calm
 circlewitch|Original art||Fantasy|pink purple|moving|dark|witch city fantasy
-autumntemple|Scenery||Nature|red orange|moving|dark|autumn temple scenery calm
 nightblossom|Scenery||Nature|blue|moving|dark|night flowers cherry-blossom forest water scenery calm
 starequation|Original art||Dreamy|black gray|still|dark|stars sky night
 fishwindow|Original art||Melancholy|blue|moving|dark|fish window sad calm
 skywhales|Animals||Dreamy|blue|moving|dark|whale sunset city fish dreamy
-spiral|Scenery||Dreamy|blue black|moving|dark|stars space
 wetcrossing|Scenery||Neon|black|moving|dark|rain city neon
-lanternrise|Scenery||Cinematic|red black|moving|dark|lanterns cinematic
 meteorfall|Scenery||Dreamy|blue|moving|dark|stars sky night
 starsilhouette|Original art||Dreamy|blue|moving|dark|stars
 wyachiyorunami2|Anime|Cosmic Princess Kaguya!|Music|blue pink|still|dark|city dreamy
@@ -499,49 +496,29 @@ citytide|Scenery||Nature|blue|moving|dark|city scenery calm
 toyroom|Scenery||Cute|blue|moving|dark|room cute
 desklamp|Scenery||Abstract|blue black|moving|dark|rain window minimal
 farfireworks|Scenery||Dreamy|blue black|moving|dark|fireworks city
-wisteriatree|Scenery||Dreamy|pink|moving|dark|sunset forest dreamy
 paintedclouds|Scenery||Dreamy|blue|moving|dark|moon sky clouds water
-twomoons|Scenery||Dreamy|blue|moving|dark|moon water
-slowjellies|Animals||Nature|blue|moving|dark|jellyfish animals cute
 fogbranches|Scenery||Dark|blue|moving|dark|forest gothic
 fireflywoods|Scenery||Nature|blue|moving|dark|forest scenery calm
 bamboolantern|Scenery||Nature|blue|moving|dark|lanterns scenery calm
 snowtemple|Scenery||Nature|white|moving|dark|snow leaves lanterns temple cold
 quietpond|Scenery||Nature|teal|moving|dark|rain water scenery calm
 moonfence|Scenery||Fantasy|blue|moving|dark|moon flowers garden fantasy
-latesunflowers|Scenery||Nature|orange blue|moving|dark|sky scenery calm
 owlhouse|Scenery||Fantasy|blue black|moving|dark|window fantasy
 roseshadow|Scenery||Dark|black gray|moving|dark|flowers roses gothic
 redroses|Scenery||Dark|red|moving|dark|flowers roses petals
-greenaurora|Scenery||Dreamy|green|moving|dark|night
 bunnyfactory|Animals||Cute|blue|moving|dark|bunny cute
-heavysnow|Scenery||Nature|blue|moving|dark|snow forest cold
 moonsnow|Scenery||Nature|blue black|moving|dark|moon night snow forest water cold
-smallmoon|Scenery||Dreamy|blue black|moving|dark|moon sky
 whiteforest|Scenery||Nature|blue white|moving|dark|snow forest cold
 sakuraline|Scenery||Neon|blue purple|moving|dark|cherry-blossom forest train pixel-art neon
 neonblocks|Scenery||Neon|red|moving|dark|city neon
 undertree|Original art||Dreamy|black|moving|dark|cherry-blossom forest dreamy
-redlake|Scenery||Nature|blue white|moving|dark|forest leaves water scenery calm
 cloudmoon|Scenery||Dark|black gray|moving|dark|moon sky clouds night gothic
 bluebells|Scenery||Dreamy|blue black|moving|dark|moon night flowers
-koicrowd|Animals||Nature|red|moving|dark|fish water animals cute
 stormcourt|Scenery||Dark|gray|moving|dark|rain gothic
 pinerain|Scenery||Nature|black gray|moving|dark|rain forest scenery calm
-autumnlight|Scenery||Nature|red pink|moving|dark|autumn forest water scenery calm
-farwolf|Animals||Fantasy|blue purple|moving|dark|wolf moon stars fantasy
-snowfox|Animals||Nature|red|moving|dark|fox snow forest animals cute
 bluebutterfly|Animals||Nature|blue|moving|dark|butterfly animals cute
-snowcabin|Scenery||Nature|red blue|moving|dark|snow fire cold
 autumnroom|Scenery||Dark|red|moving|dark|autumn leaves room window gothic
-fallenleaves|Scenery||Nature|orange brown|moving|dark|autumn forest leaves scenery calm
-yellowlane|Scenery||Nature|orange|moving|dark|scenery calm
-lavender|Scenery||Nature|blue white|moving|dark|sky clouds scenery calm
-sunflowersky|Scenery||Dreamy|white|moving|dark|dreamy
 petaltrain|Scenery||Dreamy|purple pink|moving|dark|sky flowers petals train window dreamy
-bluenebula|Scenery||Dreamy|blue|moving|dark|stars sky clouds
-desertstars|Scenery||Dreamy|black gray|moving|dark|stars
-openstars|Scenery||Dreamy|blue|moving|dark|stars forest
 blanketcat|Animals||Nature|red|still|dark|cat animals cute
 whitehot|Original art||Dark|red|still|dark|sky
 akame|Anime|Akame ga Kill!|Action|red|still|dark|sky
@@ -566,7 +543,6 @@ vash|Anime|Trigun|Sci-fi|red|still|dark|
 comet|Scenery||Dreamy|blue|still|dark|sky clouds space
 howl|Anime|Howl's Moving Castle|Fantasy|blue|still|light|dreamy
 violetcat|Animals||Nature|blue|still|dark|cat flowers animals cute
-windowcat|Animals||Nature|blue|still|dark|cat garden castle window animals cute
 alucard|Anime|Hellsing|Horror|red|still|dark|gun
 devilman|Anime|Devilman Crybaby|Horror|red black|still|dark|moon angel wings
 elrics|Anime|Fullmetal Alchemist|Adventure|blue|still|dark|
@@ -609,7 +585,6 @@ tvgraves|Game|Night in the Woods|Mystery|teal|still|dark|forest gothic
 okamitree|Game|Okami|Adventure|pink blue|still|light|wolf cherry-blossom forest fantasy
 sunkencity|Game|Journey|Adventure|orange|still|dark|city cinematic
 starsea|Original art||Dreamy|blue|still|dark|stars sky
-hydrangeacat|Animals||Nature|blue|still|dark|cat flowers animals cute
 sinkingpetals|Scenery||Dark|pink|still|dark|flowers petals water
 meadowcat|Animals||Cute|white gray|still|light|cat flowers cute
 lain|Anime|Serial Experiments Lain|Psychological|blue|still|dark|city sad calm
@@ -673,26 +648,18 @@ noodlestand|Scenery||Neon|blue|moving|dark|night city street pixel-art neon
 autumnumbrella|Original art||Cinematic|orange brown|moving|dark|rain leaves umbrella couple pixel-art cinematic
 ashlilies|Scenery||Dark|black gray|moving|dark|flowers lilies spider-lilies monochrome gothic
 nightblossoms|Scenery||Abstract|black gray|moving|dark|sky flowers monochrome minimal
-moonclouds|Scenery||Dreamy|blue|moving|dark|moon sky clouds
 blossomcanal|Scenery||Dreamy|blue|moving|dark|flowers cherry-blossom forest water dreamy
-bluebellhill|Scenery||Nature|blue green|moving|dark|flowers scenery calm
 fireflydock|Scenery||Fantasy|teal blue|moving|dark|water fantasy
-mapleleaf|Scenery||Nature|gray|moving|dark|autumn leaves water scenery calm
 koipond|Animals||Nature|blue teal|moving|dark|fish flowers petals water animals cute
-clearstream|Scenery||Nature|green yellow|moving|dark|forest water scenery calm
 eaves|Scenery||Melancholy|blue|moving|dark|night rain sad calm
 raincabin|Scenery||Nature|green|moving|dark|rain forest window scenery calm
-undersea|Scenery||Nature|blue|moving|dark|water scenery calm
-clearwater|Scenery||Abstract|blue|moving|dark|water ocean minimal
 gothicdoll|Anime|Rozen Maiden|Supernatural|black gray|moving|dark|gothic
-abovemoon|Scenery||Dreamy|blue|moving|dark|moon sky clouds water ocean
 moonblossoms|Scenery||Dreamy|black gray|moving|dark|moon flowers
 higanbana|Scenery||Dark|red black|moving|dark|flowers lilies spider-lilies
 moonsea|Scenery||Dreamy|gray|moving|dark|moon water ocean
 endofeva|Anime|Neon Genesis Evangelion|Sci-fi|pink|moving|dark|sky
 purplerain|Scenery||Dreamy|black|moving|dark|flowers forest dreamy
 carriage|Scenery||Melancholy|blue|still|dark|night city train sad calm
-starcat|Animals||Nature|blue|still|dark|cat stars sky night flowers lilies animals cute
 lilyfield|Scenery||Dark|red|still|dark|flowers lilies spider-lilies
 unit01|Anime|Neon Genesis Evangelion|Sci-fi|red|still|dark|sunset
 kamina|Anime|Gurren Lagann|Sci-fi|blue red|still|light|cinematic
@@ -716,20 +683,14 @@ atelierroad|Anime|Witch Hat Atelier|Fantasy|orange blue|still|dark|cinematic
 chihiro|Manga|Kagurabachi|Action|red|still|dark|fish abstract
 skylight|Anime|Link Click|Mystery|blue|still|dark|stars sad calm
 bunnyflock|Animals||Cute|pink white|still|light|bunny sky clouds cute
-goldfishspring|Animals||Nature|teal|still|dark|fish spring flowers water animals cute
 yinyangkoi|Animals||Abstract|red black|still|dark|fish abstract
 nightrabbit|Animals||Nature|black gray|still|dark|bunny night animals cute
 deepbench|Scenery||Dreamy|blue|still|dark|water ocean dreamy
 jellies|Animals||Nature|blue|still|dark|jellyfish water animals cute
-jellyhall|Animals||Dreamy|blue|still|dark|jellyfish cathedral dreamy
 firebutterflies|Animals||Dark|black|still|dark|butterfly fire
-blossomdragon|Animals||Fantasy|gray|still|dark|dragon night flowers cherry-blossom forest fantasy
 stormdragon|Animals||Dark|gray|still|dark|dragon rain gothic
 whitedragon|Animals||Fantasy|black gray|still|dark|dragon fantasy
-crescentdragons|Animals||Dreamy|blue|still|dark|dragon moon
 fawn|Animals||Nature|brown black|still|dark|butterfly deer leaves animals cute
-bluepiano|Scenery||Melancholy|blue|still|dark|piano music sad calm
-cathedral|Scenery||Dark|black|still|dark|cathedral gothic
 greenrain|Original art||Melancholy|green|still|dark|rain window sad calm
 redsamurai|Scenery||Dark|red|still|dark|sword
 acheron|Game|Honkai: Star Rail|Sci-fi|blue|still|dark|rain umbrella sad calm

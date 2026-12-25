@@ -98,7 +98,7 @@ export async function deepLook({ sender }: IpcMainInvokeEvent, what: "work" | "m
     if (recording) return null;
     recording = true;
     try {
-        if (what === "work") return readWork(await record({ recording_mode: "record-until-full", included_categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-blink.debug"], excluded_categories: ["*"] }, 5000));
+        if (what === "work") return readWork(await record({ recording_mode: "record-until-full", included_categories: ["devtools.timeline", "disabled-by-default-devtools.timeline", "disabled-by-default-devtools.timeline.invalidationTracking", "blink", "blink.user_timing", "loading"], excluded_categories: ["*"] }, 5000));
         const memory = readMemory(await record({ recording_mode: "record-until-full", included_categories: ["disabled-by-default-memory-infra"], excluded_categories: ["*"], memory_dump_config: { allowed_dump_modes: ["background", "light", "detailed"], triggers: [{ mode: "detailed", type: "periodic_interval", periodic_interval_ms: 1200, min_time_between_dumps_ms: 1200 }] } }, 3200));
         let page: any = null;
         if (!sender.debugger.isAttached()) try {

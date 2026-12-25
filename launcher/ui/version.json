@@ -1,6 +1,8 @@
 {
-  "version": "12.6.4",
+  "version": "12.7.0",
   "notes": [
-    "Fixed: the bar with your picture, mute, deafen and settings was sitting above your DM list. It's back at the bottom"
+    "216 new backgrounds, most from a Pinterest home feed: glowing trees, shrines at night, blossoms, moons and violinists. 75 of them move",
+    "New type in Themes: Moody photos. Snow, fog and faded real photos",
+    "Around 270 scenery and animal themes that looked like stock wallpapers or AI pictures are gone"
   ]
 }
