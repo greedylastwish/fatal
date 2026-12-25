@@ -45,7 +45,10 @@ async function fromPin(link: string) {
         const pin = await get(`https://widgets.pinterest.com/v3/pidgets/pins/info/?pin_ids=${id}`).then(r => r.json()).then(j => j?.data?.[0]).catch(() => null);
         const videos: string[] = Object.values<any>(pin?.videos?.video_list ?? {}).map(v => v?.url).filter(u => /^https:\/\/v\d*\.pinimg\.com\/.+\.mp4$/.test(u ?? ""));
         const seen = Object.values<any>(pin?.images ?? {}).map(p => p?.url).find(u => /^https:\/\/i\.pinimg\.com\//.test(u ?? ""));
-        for (const url of [...videos, ...seen ? sizesOf(seen) : []]) {
+        // What the pin's details name is often only 720 wide. There's usually a bigger one next to it
+        const file720 = videos[0]?.match(/((?:[0-9a-f]{2}\/){3}[0-9a-f]{32})/)?.[1];
+        const bigger = file720 ? ["mc", "iht"].map(k => `https://v1.pinimg.com/videos/${k}/720p/${file720}.mp4`) : [];
+        for (const url of [...bigger, ...videos, ...seen ? sizesOf(seen) : []]) {
             const file = await media(url).catch(() => null);
             if (file) return file;
         }
