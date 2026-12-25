@@ -1,15 +1,15 @@
 1 ICON "fatal.ico"
 1 24 "fatal.manifest"
 1 VERSIONINFO
-FILEVERSION 12,4,0,0
-PRODUCTVERSION 12,4,0,0
+FILEVERSION 12,12,0,0
+PRODUCTVERSION 12,12,0,0
 BEGIN
  BLOCK "StringFileInfo"
  BEGIN
   BLOCK "040904B0"
   BEGIN
    VALUE "FileDescription", "Fatal"
-   VALUE "FileVersion", "12.4.0"
+   VALUE "FileVersion", "12.12.0"
    VALUE "ProductName", "Fatal"
    VALUE "OriginalFilename", "Fatal.exe"
   END
