@@ -1,6 +1,16 @@
 {
-  "version": "12.12.1",
+  "version": "12.13.0",
+  "discord": "9.12.0",
   "notes": [
-    "The Fatal icon has its name in the middle and a red outline right on the edge."
+    "Every one of the 8,052 themes was looked at. 1,812 weak, plain, AI-looking, text-covered or repeated ones are gone, and 61 hand-picked ones came in: gothic, woodblock, stained glass, ink, art nouveau, industrial and old paintings. 6,301 are left.",
+    "If you used one that's gone, a close one takes its place, and saved looks and favorites still work.",
+    "The page name, search and close button now stay put while you scroll, and nothing covers anything anymore.",
+    "Movement page: calm mode, how fast menus open, sliding messages, outlines and drifting things in one place.",
+    "Whole looks: filter by mood, and take only the parts you want, such as just the pointer. Six new looks, two repeats out.",
+    "Font pairs: ten sets with one font for headings and another for reading.",
+    "Every Personalize page can be put back to normal by itself.",
+    "Themes can be sorted by Recently used.",
+    "Home says whether a newer Fatal is out and what it brings.",
+    "Notes, timer, reminders and the other tools match the rest, the fortune cookie is redrawn, and unclear names and texts are fixed."
   ]
 }

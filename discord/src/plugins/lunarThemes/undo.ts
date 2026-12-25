@@ -34,7 +34,7 @@ export function undo() {
         const store = Settings.plugins[plugin] as any;
         const now = PlainSettings.plugins[plugin] as any ?? {};
         for (const key of new Set([...Object.keys(before), ...Object.keys(now)])) {
-            if (["enabled", "own", "looks", "stars", "redrawn"].includes(key) || JSON.stringify(before[key]) === JSON.stringify(now[key])) continue;
+            if (["enabled", "own", "looks", "stars", "recent", "redrawn"].includes(key) || JSON.stringify(before[key]) === JSON.stringify(now[key])) continue;
             if (key in before) store[key] = before[key];
             else delete store[key];
         }

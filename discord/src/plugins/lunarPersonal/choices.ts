@@ -29,6 +29,15 @@ export const FONTS: [string, string, boolean][] = [
 ];
 export const FONT_KINDS = [...new Set(FONTS.map(f => f[1]))];
 
+/** Fonts that go together: name, headings, everything else, and when it suits */
+export const PAIRS: [name: string, head: string, body: string, about: string][] = [
+    ["Editorial", "Playfair Display", "Inter", "A magazine headline over plain text"], ["Cathedral", "Cinzel", "EB Garamond", "Carved capitals and an old book"],
+    ["Blackletter", "UnifrakturCook", "Lora", "Gothic titles you can still read past"], ["Signal", "Oxanium", "Manrope", "Angular titles, calm text"],
+    ["Terminal", "Space Mono", "Space Grotesk", "Typewriter titles, a relative for the text"], ["Paper lantern", "Dela Gothic One", "Zen Maru Gothic", "Heavy Japanese poster type, soft text"],
+    ["Storybook", "Almendra", "Philosopher", "A fairy tale, start to finish"], ["Soft", "Fredoka", "Nunito", "Round, and friendly to read"],
+    ["Quiet", "Marcellus", "Atkinson Hyperlegible", "Roman titles over the clearest text there is"], ["Arcade", "Pixelify Sans", "Rubik", "Pixels where they fit, not in your messages"]
+];
+
 const svg = (body: string, size = 100) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='${size}' height='${size}'>${body}</svg>`)}")`;
 const path = (d: string, round = 0) => svg(`<path d='${d}'${round ? ` stroke='#000' stroke-width='${round}' stroke-linejoin='round'` : ""}/>`);
 const around = (n: number, r: (i: number) => number, turn = -90) => Array.from({ length: n }, (_, i) => {
@@ -148,6 +157,31 @@ const CLICK_MOVED: Record<string, string> = { ghosts: "bats", pumpkins: "leaves"
 export const clickOf = (id: string) => CLICKS[id] ?? CLICKS[CLICK_MOVED[id]];
 
 type Values = Record<string, any>;
+/** What a look is made of, so you can take only some of it. Each is a name, and the settings that belong to it */
+export const PIECES: Record<string, [string, Record<string, string[]>]> = {
+    theme: ["Theme and background", { LunarThemes: ["theme", "backdrop"] }],
+    text: ["Fonts and typing", { LunarPersonal: ["font", "fontFrom", "headFont"], TypingAnimations: ["*"] }],
+    shape: ["Shapes, outlines and icons", { LunarThemes: ["frame", "layout"], LunarPersonal: ["corners", "round", "avatar", "avatarFrame", "parts", "iconPack"] }],
+    pointer: ["Pointer and trail", { LunarPersonal: ["cursor", "cursorFill", "cursorEdge", "click"], CursorTrails: ["*"] }],
+    decor: ["Decorations", { LunarThemes: ["drift"], SeasonalDecor: ["*"] }]
+};
+/** Only the settings of a look that belong to these pieces */
+export function piecesOf(values: Record<string, Values>, keep: string[]) {
+    if (keep.length === Object.keys(PIECES).length) return values;
+    const out: Record<string, Values> = {};
+    for (const id of keep) for (const [plugin, keys] of Object.entries(PIECES[id][1]))
+        for (const [key, value] of Object.entries(values[plugin] ?? {})) if (keys[0] === "*" || keys.includes(key)) (out[plugin] ??= {})[key] = value;
+    return out;
+}
+/** Which looks go together */
+export const LOOK_KINDS: Record<string, string[]> = {
+    Gothic: ["Fatal", "Only Roses", "Opera Ghost", "Mist Wood", "The Last Duel", "Black Gilt"],
+    Night: ["Moon Tree", "Star Chart", "Falling Stars", "Green Night", "Night In", "Rainy Side Street", "Wide Screen"],
+    Japan: ["The Last Duel", "Wisteria", "Shrine Visit", "Infrared Gate", "Petals on the Train", "Snowed In", "Woodblock"],
+    Neon: ["The Red Train", "Endless Neon", "Sakura Line", "Cold Steel"],
+    Playful: ["The Blue Playroom", "The Bunny Factory", "Bottom of the Sea", "The Black Cat", "Sakura Line"],
+    Quiet: ["Ash Lilies", "Snowed In", "Rainy Side Street", "The Night Stand", "Morning Paper", "Clear Glass", "Lightest"]
+};
 /** Whole looks: name, what it's like, theme, font, corners, picture shape, picture frame, pointer, click, outline, trail, typing, decoration, icons, panel style and layout parts */
 const LOOKS = `Fatal|Coal black, bone white, one red and a sword|fatal||sharp|rounded|none|slim|slash|flow|flame|ink|none|gothic|theme|
 Only Roses|Red on black, thorns and a broad pen|redroses|Almendra|sharp|circle|laurel|thorn|roses|breathe|petal|ink|thorns|gothic|gilded|input:line,headers:rule,dividers:double
@@ -172,10 +206,14 @@ The Blue Playroom|Square, loud and full of toys|toyroom|Sniglet|sharp|square|cor
 The Bunny Factory|Round corners and busy paws|bunnyfactory|Mali|round|squircle|bunny|b-bunny|paws|candy|paw|hearts|ribbon|bold|bubbles|input:pill,tips:pill,select:pill
 Bottom of the Sea|Deep blue, slow light|deepbench|Comfortaa|round|scallop|beads|b-fish|bubbles|ripple|bubble|bubbles|abstract|line|bubbles|input:pill,select:fade
 The Black Cat|Dark, soft and half asleep|blanketcat|Nunito|round|squircle|cat|b-cat|paws|breathe|paw|paws|none|bold|velvet|arrange:compact
-Snow on the Roof|Snow outside, one warm lantern|snowtemple|Klee One|soft|circle|line|b-snow|snow|still|snow|fade|frost|sketch|islands|select:underline,tips:small
 Petals on the Train|Violet light, soft lines|petaltrain|Klee One|soft|leaf|laurel|b-butterfly|petals|sunrise|petal|petals|floral|sketch|paper|arrange:spacious,select:underline
 Infrared Gate|Red leaves, thin gold lines|redtorii|Cormorant Garamond|soft|circle|laurel|quill|petals|flow|leaf|rise|floral|ink|gilded|headers:rule
-The Bamboo Path|Snow, faded lists, just the chat|bamboolantern|Marcellus|soft|circle|none|slim|none|still|smoke|fade|none|line|outline|arrange:focus,window:quiet
+Black Gilt|Gold leaf, black wood and candle smoke|whl8y212|Cinzel+EB Garamond|sharp|circle|double|needle|sparkles|sunrise|smoke|rise|vintage|ink|gilded|headers:caps,dividers:double
+Woodblock|Printed waves, cut paper and a seal|whnrd5pw|Dela Gothic One+Zen Maru Gothic|sharp|seal|solid|classic|bubbles|still|none|ink|japanese|ink|paper|headers:rule,input:line
+Cold Steel|Raw concrete, straight lines, no comfort|whk8j68d|Oxanium+Manrope|sharp|octagon|corners|cross|ticks|still|none|terminal|metal|stencil|brutal|select:notch,badges:square,headers:caps
+Wide Screen|One boat, one moon and a lot of black|whlmzkky|Marcellus+Atkinson Hyperlegible|soft|circle|line|slim|pulse|breathe|none|fade|none|line|outline|gaps:wide,select:underline
+Morning Paper|A light page, a headline and room to read|whl391z2|Playfair Display+Inter|sharp|rounded|none|slim|none|still|none|none|none|line|paper|arrange:reader,headers:rule,input:line
+Clear Glass|Light through colored windows|wh5yk289|Outfit|round|squircle|line|soft|ring|flow|sparkle|fade|celestial|line|glass|select:pill,input:pill
 Lightest|For older PCs. Everything holds still|comet||theme|circle|none|normal|none|none|none|none|none||theme|`;
 
 export const PRESETS: [string, string, Record<string, Values>][] = LOOKS.split("\n").map(row => {
@@ -183,7 +221,7 @@ export const PRESETS: [string, string, Record<string, Values>][] = LOOKS.split("
     const light = name === "Lightest";
     return [name, hint, {
         LunarThemes: { theme, frame, backdrop: light ? "still" : "own", layout, drift: light || trail === "none" ? "none" : "few" },
-        LunarPersonal: { font, fontFrom: "web", corners, avatar, avatarFrame, cursor, cursorFill: "", cursorEdge: "", click, iconPack, calm: light, round: -1, parts: Object.fromEntries((parts ?? "").split(",").filter(Boolean).map(p => p.split(":"))) },
+        LunarPersonal: { font: font.split("+").at(-1), headFont: font.includes("+") ? font.split("+")[0] : "", fontFrom: "web", corners, avatar, avatarFrame, cursor, cursorFill: "", cursorEdge: "", click, iconPack, calm: light, round: -1, parts: Object.fromEntries((parts ?? "").split(",").filter(Boolean).map(p => p.split(":"))) },
         CursorTrails: { enabled: trail !== "none", ...trail !== "none" && { shape: trail } },
         TypingAnimations: { enabled: typing !== "none", ...typing !== "none" && { effect: typing } },
         SeasonalDecor: { enabled: decor !== "none", ...decor !== "none" && { kind: "none", corner: decor } }

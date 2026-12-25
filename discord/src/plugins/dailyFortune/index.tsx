@@ -42,8 +42,9 @@ function draw(deck: Deck): Deck {
 
 const Cookie = ({ cracked }: { cracked?: boolean; }) => (
     <svg className="lunar-cookie-art" data-cracked={cracked || undefined} viewBox="0 0 120 84" width="132" height="92" aria-hidden="true">
-        <g className="lunar-cookie-left"><path d="M60 18C38 2 8 16 8 44c0 16 12 28 28 28 10 0 18-6 24-16Z" fill="#e2a45c" /><path d="M60 18C44 14 26 22 22 42c8-12 22-18 38-16Z" fill="#f3c583" /><path d="M36 72c10 0 18-6 24-16v-8C54 60 44 66 30 66c2 4 4 6 6 6Z" fill="#b9793a" /></g>
-        <g className="lunar-cookie-right"><path d="M60 18c22-16 52-2 52 26 0 16-12 28-28 28-10 0-18-6-24-16Z" fill="#dc9b52" /><path d="M60 18c16-4 34 4 38 24-8-12-22-18-38-16Z" fill="#efbd78" /><path d="M84 72c-10 0-18-6-24-16v-8c6 12 16 18 30 18-2 4-4 6-6 6Z" fill="#b07033" /></g>
+        <defs><linearGradient id="lunar-cookie" x2="0.3" y2="1"><stop stopColor="#f6cf8e" /><stop offset="0.55" stopColor="#e0a155" /><stop offset="1" stopColor="#a9682c" /></linearGradient></defs>
+        <g className="lunar-cookie-left"><path d="M61 14C36 12 10 30 7 57c-1 9 8 14 16 10 13-7 25-11 38-11Z" fill="url(#lunar-cookie)" /><path d="M61 14C46 22 36 38 33 62c9-4 18-6 28-6Z" fill="#8a4f1f" opacity="0.26" /><path d="M54 18C35 21 19 33 14 50" fill="none" stroke="#fbe2b4" strokeWidth="3" strokeLinecap="round" opacity="0.75" /></g>
+        <g className="lunar-cookie-right"><path d="M59 14c25-2 51 16 54 43 1 9-8 14-16 10-13-7-25-11-38-11Z" fill="url(#lunar-cookie)" /><path d="M59 14c15 8 25 24 28 48-9-4-18-6-28-6Z" fill="#8a4f1f" opacity="0.38" /><path d="M96 34c5 5 8 11 9 17" fill="none" stroke="#fbe2b4" strokeWidth="3" strokeLinecap="round" opacity="0.5" /></g>
     </svg>
 );
 

@@ -74,7 +74,7 @@ function ElapsedTime({ channelId, connectedAt }: { channelId: string; connectedA
 
 export default definePlugin({
     name: "CallTimer",
-    description: "Adds a timer to vcs",
+    description: "Shows how long you've been in a voice call",
     tags: ["Voice", "Utility"],
     authors: [Devs.Ven],
     managedStyle: alignedChatInputFix,

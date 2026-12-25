@@ -101,7 +101,7 @@ const logger = new Logger("RoleColorEverywhere");
 export default definePlugin({
     name: "RoleColorEverywhere",
     authors: [Devs.KingFish, Devs.lewisakura, Devs.AutumnVN, Devs.Kyuuhachi, Devs.jamesbt365],
-    description: "Adds the top role color anywhere possible",
+    description: "Shows each person's role color in mentions, voice, reactions and more",
     tags: ["Roles", "Appearance"],
     settings,
 

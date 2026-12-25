@@ -43,7 +43,7 @@ const GROUPS = [["All", "Every mood", ""], ["Made by me", "Made by me", ""], ["F
 const groupName = (id: string) => GROUPS.find(g => g[0] === id)?.[1] ?? id;
 /** "Frieren — Frieren: Beyond Journey's End" is a character and where they're from */
 const split = (name: string) => name.split(" — ") as [string, string?];
-const SORTS = [["all", "All themes"], ...anyNew ? [["new", "Recently added"] as const] : [], ["name", "A to Z"], ["series", "By series"]] as const;
+const SORTS = [["all", "All themes"], ...anyNew ? [["new", "Recently added"] as const] : [], ["used", "Recently used"], ["name", "A to Z"], ["series", "By series"]] as const;
 const kindName = { moving: "A video, in the colors above", still: "A picture, in the colors above", plain: "A soft glow in its colors, or your own picture" };
 
 /** What the stage needs from the person's own settings, so a preview matches what they'd get */
@@ -154,9 +154,10 @@ function Library({ store, edit, start }: { store: any; edit(t: Theme): void; sta
         // "-red" being typed is on its way to becoming a tag
         const parts = q[0] === "-" ? [] : q.split(/\s+/).filter(Boolean);
         const shown = parts.length ? tagged.filter(t => { const own = tagsOf(t, store), text = `${t.name} ${t.blurb}`.toLowerCase(); return parts.every(w => text.includes(w) || own.some(x => x.startsWith(tagFor(w)))); }) : [...tagged];
-        const from = (t: Theme) => split(t.name)[1] ?? "~";
+        const from = (t: Theme) => split(t.name)[1] ?? "~", worn: string[] = store.recent ?? [];
+        if (sort === "used") return shown.filter(t => worn.includes(t.id)).sort((a, b) => worn.indexOf(a.id) - worn.indexOf(b.id));
         return (sort === "new" ? shown.filter(isNew) : shown).sort((a, b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "series" ? from(a).localeCompare(from(b)) || a.name.localeCompare(b.name) : Number(OWN.includes(b)) - Number(OWN.includes(a)) || spot(a.id) - spot(b.id));
-    }, [tagged, sort, q]);
+    }, [tagged, sort, q, (store.recent ?? []).join()]);
 
     const card = (t: Theme) => {
         const [name, from] = split(t.name), picture = stageProps(store, t).picture, starred = stars.includes(t.id);
@@ -190,15 +191,15 @@ function Library({ store, edit, start }: { store: any; edit(t: Theme): void; sta
                         <Filters all={everything} picks={picks} set={setPicks} />
                     </div>
                     <div className="lunar-sortline">
-                        <span aria-live="polite">{list.length === everything.length ? `${list.length} themes` : `${list.length} of ${everything.length} themes`}</span>
+                        <span aria-live="polite" data-part={list.length !== everything.length || undefined}>{list.length !== everything.length && `${list.length} of ${everything.length} themes`}</span>
                         {filtered && <button className="lunar-mini" onClick={clearAll}>Clear</button>}
                         <button className="lunar-mini" aria-pressed={loved} onClick={() => setTags(loved ? tags.filter(t => t !== "favorites") : [...tags, "favorites"])}><LunarIcon name="star" size={15} />Favorites</button>
-                        <button className="lunar-mini" aria-expanded={showing} onClick={() => { store.preview = !showing; }}><LunarIcon name={showing ? "hidden" : "image"} size={15} />{showing ? "Hide preview" : "Show preview"}</button>
-                        <button className="lunar-mini" onClick={() => { const t = list[Math.floor(Math.random() * list.length)]; if (t) choose(store, t); }} disabled={!list.length}>Surprise me</button>
+                        <button className="lunar-mini" aria-expanded={showing} onClick={() => { store.preview = !showing; }}><LunarIcon name={showing ? "hidden" : "image"} size={15} />{showing ? "Hide preview" : "Preview"}</button>
+                        <button className="lunar-mini" onClick={() => { const t = list[Math.floor(Math.random() * list.length)]; if (t) choose(store, t); }} disabled={!list.length} title="Puts on one of these at random">Surprise me</button>
                         <div><Picker label="Sort by" options={SORTS.map(([value, label]) => ({ label, value: value as string }))} value={sort} set={setSort} /></div>
                     </div>
                     <Shelf list={list} card={card} again={[list.map(t => t.id).join(), look, store.theme, stars.join(), pictures, store.redrawn, store.plain, showing].join("|")} />
-                    {!list.length && <div className="lunar-empty"><b>{tags.includes("favorites") && !stars.length ? "No favorites yet" : "No themes match"}</b><p>{tags.includes("favorites") && !stars.length ? "Press the star on a theme to keep it here." : tags.length > 1 ? "Take one of the tags off, or try a different one." : "Try another tag or a shorter word."}</p><button className="lunar-button" onClick={() => { clearAll(); }}>Show every theme</button></div>}
+                    {!list.length && <div className="lunar-empty"><b>{tags.includes("favorites") && !stars.length ? "No favorites yet" : sort === "used" && !(store.recent ?? []).length ? "Nothing here yet" : "No themes match"}</b><p>{tags.includes("favorites") && !stars.length ? "Press the star on a theme to keep it here." : sort === "used" && !(store.recent ?? []).length ? "Themes you switch away from show up here, newest first." : tags.length > 1 ? "Take one of the tags off, or try a different one." : "Try another tag or a shorter word."}</p><button className="lunar-button" onClick={() => { clearAll(); setSort("all"); }}>Show every theme</button></div>}
                 </div>
                 {showing && <aside className="lunar-look-at" aria-label="Preview">
                     <figure><Stage {...stageProps(store, theme)} section={section} />{other && <figcaption>{name}</figcaption>}</figure>

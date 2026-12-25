@@ -36,17 +36,25 @@ import { leavePickers, watchPickers } from "./pickers";
 import { wearPlain } from "./plain";
 import { startSlash, stopSlash } from "./slash";
 import { markSelection } from "./select";
-import { byId, MOVED, OWN, Theme, THEMES } from "./themes";
+import { byId, MOVED, standIn, OWN, Theme, THEMES } from "./themes";
 import { BACKDROPS, drawWall, tuneWall } from "./wall";
 
 const toggle = (description: string) => ({ type: OptionType.BOOLEAN as const, description, default: true, onChange: () => apply() });
+
+let worn = "";
+/** Keeps the themes that were on before, whichever way they were changed */
+function remember() {
+    const now = settings.store.theme as string;
+    if (worn && worn !== now) settings.store.recent = [worn, ...(settings.store.recent ?? []).filter(id => id !== worn && id !== now)].slice(0, 24);
+    worn = now;
+}
 
 export const settings = definePluginSettings({
     theme: {
         type: OptionType.SELECT,
         description: "Theme. The Themes page shows them all with previews",
         options: THEMES.map(({ id, name }) => ({ label: name, value: id, default: id === "fatal" })),
-        onChange: () => apply()
+        onChange: () => { remember(); apply(); }
     },
     drift: {
         type: OptionType.SELECT,
@@ -113,6 +121,8 @@ export const settings = definePluginSettings({
     /** Whether the preview beside the themes is open */
     preview: { type: OptionType.BOOLEAN, description: "Show the preview beside the themes", default: true, hidden: true },
     stars: { type: OptionType.CUSTOM, default: [] as string[] },
+    /** Themes that were on before, newest first */
+    recent: { type: OptionType.CUSTOM, default: [] as string[] },
     /** Tags the person put on themes, by theme */
     tags: { type: OptionType.CUSTOM, default: {} as Record<string, string[]> },
     renamed: { type: OptionType.BOOLEAN, description: "Whether the look that came with the new name has been put on", default: false, hidden: true },
@@ -423,10 +433,11 @@ match: /(?<=effectDisplayType:(\i)=.{0,60}?inProfile:(\i)=.{0,460}?)\{useReduced
         startSlash(() => !isPlain() && !document.documentElement.matches('[data-lunar~="calm"]') && !matchMedia("(prefers-reduced-motion: reduce)").matches);
         loadOwn();
         // Themes that were taken out hand over to the closest one that stayed
-        const next = MOVED[settings.store.theme as string];
+        const next = MOVED[settings.store.theme as string] ?? standIn(settings.store.theme as string);
         if (next && !OWN.some(t => t.id === settings.store.theme)) settings.store.theme = next;
-        if (settings.store.stars?.some(id => MOVED[id])) settings.store.stars = [...new Set(settings.store.stars.map(id => MOVED[id] ?? id))];
+        for (const key of ["stars", "recent"] as const) if (settings.store[key]?.some(id => MOVED[id] ?? standIn(id))) settings.store[key] = [...new Set(settings.store[key].map(id => MOVED[id] ?? standIn(id) ?? id))];
         becomeFatal();
+        worn = settings.store.theme as string;
         setPlain(!!settings.store.plain);
         apply();
         // The others start in the same moment, so this waits until they have

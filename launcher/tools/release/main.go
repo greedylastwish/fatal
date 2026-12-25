@@ -48,13 +48,15 @@ func main() {
 	must(z.Close())
 	must(os.WriteFile(filepath.Join(out, "fatal.zip"), b.Bytes(), 0o644))
 	var v struct {
-		Version string `json:"version"`
+		Version string   `json:"version"`
+		Discord string   `json:"discord"` // the half that goes in Discord, which has a number of its own
+		Notes   []string `json:"notes"`
 	}
 	data, err := os.ReadFile("ui/version.json")
 	must(err)
 	must(json.Unmarshal(data, &v))
 	sum := sha256.Sum256(b.Bytes())
-	j, _ := json.MarshalIndent(map[string]any{"version": v.Version, "file": "fatal.zip", "sha256": hex.EncodeToString(sum[:]), "needs": 1}, "", "  ")
+	j, _ := json.MarshalIndent(map[string]any{"version": v.Version, "discord": v.Discord, "notes": v.Notes, "file": "fatal.zip", "sha256": hex.EncodeToString(sum[:]), "needs": 1}, "", "  ")
 	must(os.WriteFile(filepath.Join(out, "update.json"), append(j, '\n'), 0o644))
 	log.Printf("Fatal %s, %d MB", v.Version, b.Len()>>20)
 }

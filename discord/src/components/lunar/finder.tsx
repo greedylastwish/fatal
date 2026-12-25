@@ -17,7 +17,7 @@ const ways: (() => Entry[])[] = [];
 /** Every page brings its own settings, so the search can't fall behind the pages */
 export const addEntries = (list: () => Entry[]) => void ways.push(list);
 
-const words = (name: string) => name.replace(/^Lunar(?=[A-Z])/, "Fatal").replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2");
+const words = (name: string) => name.replace(/^Lunar(?=[A-Z])/, "Fatal").replace(/([a-z\d])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z](?!s(?![a-z]))[a-z])/g, "$1 $2");
 function pluginEntries(): Entry[] {
     const list: Entry[] = [];
     for (const p of Object.values(allPlugins)) {

@@ -17,6 +17,7 @@ import { byId } from "@plugins/lunarThemes/themes";
 import { pictureUrl, usePictures } from "@plugins/lunarThemes/wall";
 import { relaunch } from "@utils/native";
 import { promptToRestart } from "@utils/promptToRestart";
+import { useEffect, useState } from "@webpack/common";
 
 import { openNotificationSettingsModal } from "./NotificationSettings";
 import { WindowsMaterialSettings } from "./WindowsMaterialSettings";
@@ -40,6 +41,24 @@ addEntries(() => [
     ["Restart Discord", "Applies changes that need it", "Home", HOME, "relaunch reload"]
 ]);
 
+const newer = (a: string, b: string) => { const [x, y] = [a, b].map(v => v.split(".").map(Number)); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]; return false; };
+let asked: Promise<any> | undefined;
+/** Whether this is the newest Fatal, and what the newer one brings */
+function Version() {
+    const [found, setFound] = useState<{ version: string; notes: string[]; } | null>();
+    const ask = () => { setFound(undefined); (asked ??= Promise.resolve((VencordNative.pluginHelpers.LunarTheme as any).newest?.() ?? null)).then(setFound, () => setFound(null)); };
+    useEffect(ask, []);
+    const ready = !!found && newer(found.version, VERSION);
+    return (
+        <div className="lunar-update" data-ready={ready || undefined}>
+            <LunarIcon name={ready ? "sparkle" : "check"} />
+            <div role="status"><b>{ready ? `Fatal ${found.version} is ready` : `Fatal ${VERSION}`}</b><small>{ready ? "Open Fatal.exe and press Update. Your settings stay" : found === undefined ? "Looking for updates" : found ? "You have the newest one" : "Couldn't reach GitHub to look for updates"}</small></div>
+            {!ready && found !== undefined && <button className="lunar-mini" onClick={() => { asked = undefined; ask(); }}>Check again</button>}
+            {ready && !!found.notes.length && <details><summary>What's new</summary><ul>{found.notes.map(n => <li key={n}>{n}</li>)}</ul></details>}
+        </div>
+    );
+}
+
 function HomeTab() {
     const settings = useSettings(["useQuickCss", "transparent", "nativeTitleBar", "disableMinSize", "winCtrlQ", "plugins.LunarThemes.*", "plugins.LunarPersonal.calm"] as any) as any;
     const { disableAnalytics } = NoTrack.settings.use(["disableAnalytics"]);
@@ -60,6 +79,7 @@ function HomeTab() {
                 <button onClick={relaunch}><LunarIcon name="power" /><span>Restart Discord<small>Applies changes that need it</small></span></button>
             </div>
 
+            <Version />
             <Fold title="Speed and memory" icon="gauge" about="Turn these down on a slow PC">
                 <FormSwitch title="Calm mode" description="Stops all of Fatal's animations. The lightest way to run it" value={!!personal().calm} hideBorder onChange={v => { personal().calm = v; }} />
                 <FormSwitch title="Sharpen small pictures and videos" description="Uses your graphics card. Turn it off if Discord feels slow with a moving background" value={look().enhance ?? true} hideBorder onChange={v => { look().enhance = v; }} />
@@ -75,12 +95,12 @@ function HomeTab() {
                     title="Block Discord's tracking" description="Stops analytics and crash reports being sent. Needs a restart" value={disableAnalytics} hideBorder
                     onChange={v => { NoTrack.settings.store.disableAnalytics = v; promptToRestart("relaunch"); }}
                 />
+                <BuiltIn name="LunarTheme" skip={["menus", "chat", "scrollbars", "appIcon"]} />
                 <p className="lunar-quiet">To blur chats, pictures or names while you share your screen, see Personalize, then Hide, blur and extras.</p>
             </Fold>
             <Fold title="Fatal's notifications" icon="bell" about="Where they show up, and for how long">
                 <div><button className="lunar-button" onClick={openNotificationSettingsModal}>Change how they look</button></div>
             </Fold>
-            <p className="lunar-version">Fatal {VERSION}</p>
         </SettingsTab>
     );
 }

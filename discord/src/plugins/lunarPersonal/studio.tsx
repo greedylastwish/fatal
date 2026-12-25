@@ -32,7 +32,7 @@ import { accents } from "@utils/lunarRoot";
 import { chooseFile } from "@utils/web";
 import { showToast, useEffect, useRef, useState, UserStore } from "@webpack/common";
 
-import { CLICKS, EXTRAS, FONT_KINDS, FONTS, FRAME_REACH, frameImage, PIC_FRAMES, pointerImages, pointerOf, POINTERS, PRESETS, SHAPES, shapeOf } from "./choices";
+import { CLICKS, EXTRAS, FONT_KINDS, FONTS, FRAME_REACH, frameImage, LOOK_KINDS, PAIRS, PIC_FRAMES, PIECES, piecesOf, pointerImages, pointerOf, POINTERS, PRESETS, SHAPES, shapeOf } from "./choices";
 import { IconsPage, PartsPage } from "./demos";
 import { FOLLOW } from "./follow";
 import { burstAt, clean, copyLook, FILE, googleUrl, loadFile, PairPicker, roundness, TextColors, useLook } from "./index";
@@ -120,6 +120,7 @@ const MENU: [icon: string, name: string, pages: [id: string, tab: string][]][] =
     ["sliders", "Layout", [["Layouts", "Layout"], ["Icons", "Icons"], ["Details", "Details"], ["Decorations", "Decorations"]]],
     ["face", "Profile pictures", [["Profile pictures", "Profile pictures"]]],
     ["pointer", "Pointer", [["Pointers", "Shape"], ["Pointer effects", "Trails and clicks"]]],
+    ["calm", "Movement", [["Motion", "Movement"]]],
     ["bell", "Pings and unread", [["Pings", "Pings and unread"]]],
     ["person", "Names and lists", [["Lists", "Names and lists"]]],
     ["hidden", "Hide, blur and extras", [["Switches", "Hide, blur and extras"]]]
@@ -136,7 +137,7 @@ const INDEX = (): Hit[] => [
     ...TRAILS.map((t): Hit => [t.label, "cursor trail pointer mouse", "Pointer effects", t.value]), ...words(CLICKS, "Pointer effects", "click effect"), ...words(FOLLOW, "Pointer effects", "follows the pointer cursor"),
     ...TYPING.map((t): Hit => [t.name, "typing animation letters", "Typing", t.value]), ...Object.entries(CARETS).map(([id, n]): Hit => [n, "text cursor caret blinking typing", "Typing", id]), ...FONTS.map(([n, kind]): Hit => [n, `font typeface ${kind}`, "Typography"]),
     ...Object.values(EXTRAS).flatMap(([t, list]) => list.map(([, n, about]): Hit => [n, `${t} ${about}`, "Switches"])),
-    ["Clock in the title bar", "time", "Switches"], ["Calm mode", "stop animations motion", "Switches"], ["Turn off all pointer effects", "disable cursor", "Pointer effects"], ["Roundness", "corners radius", "Outlines"], ["Message text size", "font bigger smaller", "Typography"], ["Gradient", "accent colors palette", "Color palettes"], ["Text color", "palette", "Color palettes"]
+    ["Clock in the title bar", "time", "Switches"], ["Calm mode", "stop animations motion", "Motion"], ["How fast menus open", "speed animation duration transition", "Motion"], ["New messages slide in", "animation entrance", "Motion"], ["Server icons lift", "animation hover", "Motion"], ["Light around what you point at", "hover edge", "Motion"], ...PAIRS.map(([n, h, b]): Hit => [`${n} fonts`, `font pair ${h} ${b}`, "Typography"]), ["Turn off all pointer effects", "disable cursor", "Pointer effects"], ["Roundness", "corners radius", "Outlines"], ["Message text size", "font bigger smaller", "Typography"], ["Gradient", "accent colors palette", "Color palettes"], ["Text color", "palette", "Color palettes"]
 ];
 
 const KIND: Record<string, string> = { "icon pack": "A set of icons for calls, the message box and the top bar", "panel outline border": "An animated outline for the panels", "corner ornament decoration": "An ornament in the corners of the chat", "garland hanging decoration": "Hangs along the top of the window", "avatar picture shape": "A shape for profile pictures", "avatar picture frame": "A frame around profile pictures", "cursor pointer mouse": "A mouse pointer", "cursor trail pointer mouse": "A trail behind the pointer", "click effect": "What happens when you click", "follows the pointer cursor": "Follows the pointer around", "typing animation letters": "How letters appear while you type", "text cursor caret blinking typing": "The blinking line in the message box" };
@@ -178,15 +179,34 @@ export function PersonalTab() {
                     {tabs.length > 1 && <div className="lunar-tabs" role="tablist" aria-label={group}>{tabs.map(([id, name]) => <button key={id} role="tab" aria-selected={id === section} onClick={() => go(id)}>{name}</button>)}</div>}
                     {["Color palettes", "Typography", "Outlines", "Profile pictures"].includes(section) && <LivePreview />}
                     <Page {...{ section, s, themes, gradient, trail, typing, decor, find }} />
+                    {OF[section] && <button className="lunar-mini lunar-studio-page" onClick={() => withUndo(`${tabs.find(t => t[0] === section)?.[1] ?? group} is back to normal`, () => resetPage(section))}><LunarIcon name="undo" size={15} />Put this page back to normal</button>}
                 </main>
             </div>
         </SettingsTab>
     );
 }
 
+/** The settings on each page, for putting just that page back */
+const OF: Record<string, Record<string, string[]>> = {
+    "Color palettes": { LunarLook: ["colors", "customColors"], LunarThemes: ["textColor", "quietColor", "linkColor", "lineColors", "boxColors"] },
+    Typography: { LunarPersonal: ["font", "fontFrom", "headFont", "fontWeight", "textSize", "lineGap", "letterGap", "chatWidth", "codeFont"] },
+    Typing: { TypingAnimations: ["effect", "duration", "caret", "blink", "glide", "letters"] },
+    Outlines: { LunarPersonal: ["corners", "round"], LunarThemes: ["frame", "frameSpeed", "frameWidth", "lineAlpha", "clear"], LunarLook: ["edge", "messageEdge"] },
+    Icons: { LunarPersonal: ["iconPack"] }, Decorations: { SeasonalDecor: ["corner", "kind", "cornerSize", "cornerAlpha", "corners"], LunarThemes: ["trim", "drift"] },
+    "Profile pictures": { LunarPersonal: ["avatar", "avatarFrame"] }, Pointers: { LunarPersonal: ["cursor", "cursorFill", "cursorEdge", "cursorSize"] },
+    "Pointer effects": { LunarPersonal: ["follow", "click", "noCursor"], CursorTrails: ["shape", "amount", "size", "length", "speed", "alpha", "color"] },
+    Motion: { LunarPersonal: ["calm", "pace"], LunarLook: ["entrance", "servers", "edgeSpeed"] }, Switches: { LunarPersonal: ["extras", "clock", "seconds", "quiet"] }
+};
+const usual = (o: any) => o.default ?? o.options?.find((x: any) => x.default)?.value;
+function resetPage(section: string) {
+    for (const [plugin, keys] of Object.entries(OF[section])) {
+        const store = Settings.plugins[plugin] as any, def = (plugins[plugin]?.settings?.def ?? {}) as any;
+        for (const k of keys) if (def[k]) store[k] = structuredClone(usual(def[k]));
+        if (["CursorTrails", "TypingAnimations", "SeasonalDecor"].includes(plugin)) { store.enabled = false; if (plugins[plugin].started) stopPlugin(plugins[plugin]); }
+    }
+}
 /** Puts every choice made here back to how a new copy of Fatal starts. The theme stays */
 function resetAll() {
-    const usual = (o: any) => o.default ?? o.options?.find((x: any) => x.default)?.value;
     const back = (plugin: string, keys?: string[]) => { const store = Settings.plugins[plugin] as any, def = (plugins[plugin].settings?.def ?? {}) as any; for (const k of keys ?? Object.keys(def)) if (def[k] && def[k].type !== undefined) store[k] = structuredClone(usual(def[k])); };
     back("LunarPersonal");
     back("LunarThemes", ["frame", "frameSpeed", "frameWidth", "lineAlpha", "lineColors", "boxColors", "textColor", "quietColor", "linkColor", "clear"]);
@@ -197,7 +217,7 @@ const Group = ({ title, about, big, children }: { title: string; about?: string;
 const Chips = ({ list, value, set }: { list: readonly (readonly [string, any])[]; value: any; set(v: any): void; }) => <div className="lunar-chips" style={{ margin: 0 }}>{list.map(([label, v]) => <button key={label} className="lunar-chip" aria-pressed={value === v} onClick={() => set(v)}>{label}</button>)}</div>;
 
 function Page({ section, s, themes, gradient, trail, typing, decor, find }: any) {
-    const [query, setQuery] = useState(""), [kind, setKind] = useState("All"), [code, setCode] = useState(""), [open, setOpen] = useState("");
+    const [query, setQuery] = useState(""), [kind, setKind] = useState("All"), [keep, setKeep] = useState(Object.keys(PIECES)), [code, setCode] = useState(""), [open, setOpen] = useState("");
     const slider = (store: any, key: string, title: string, min: number, max: number, step: number, show: (v: number) => string, usual = 1) => <Range key={key} title={title} value={store[key] ?? usual} min={min} max={max} step={step} show={show} set={v => { store[key] = v; }} />;
     const on = (plugin: string, setting: string, store: any, usual: string) => !isPluginEnabled(plugin) || store.enabled === false ? "none" : store[setting] ?? usual;
     const percent = (v: number) => `${Math.round(v * 100)}%`;
@@ -205,12 +225,14 @@ function Page({ section, s, themes, gradient, trail, typing, decor, find }: any)
 
     if (section === "Whole looks") return (
         <Group big title="Whole looks" about="Each one sets the theme, panels, layout, font, icons, picture shape and frame, pointer, outline, trail, typing effect and decorations together. You can undo it, and change any single part afterwards.">
+                <Chips list={["All", ...Object.keys(LOOK_KINDS)].map(k => [k, k] as const)} value={kind} set={setKind} />
+                <div className="lp-take" role="group" aria-label="What to take from a look"><span>Take</span>{Object.entries(PIECES).map(([id, [name]]) => <button key={id} className="lunar-chip" aria-pressed={keep.includes(id)} onClick={() => setKeep(keep.includes(id) ? keep.filter(k => k !== id) : [...keep, id])}>{keep.includes(id) && <LunarIcon name="check" size={14} />}{name}</button>)}</div>
             <div className="lp-looks">
-                {PRESETS.map(([name, hint, values]) => {
+                {PRESETS.filter(([name]) => kind === "All" || LOOK_KINDS[kind]?.includes(name)).map(([name, hint, values]) => {
                     const v = values.LunarPersonal, theme = byId(values.LunarThemes.theme), [a, b] = theme.accent, pointer = pointerOf(v.cursor), art = frameImage(v.avatarFrame, a, b), shape = shapeOf(v.avatar, !!art);
                     return (
-                        <button key={name} aria-label={`Use the look ${name}`} onClick={() => withUndo(`Look changed to ${name}`, () => {
-                            for (const [plugin, set] of Object.entries(values)) Object.assign(Settings.plugins[plugin], set);
+                        <button key={name} aria-label={`Use the look ${name}`} disabled={!keep.length} onClick={() => withUndo(`Look changed to ${name}`, () => {
+                            for (const [plugin, set] of Object.entries(piecesOf(values, keep))) Object.assign(Settings.plugins[plugin], set);
                             for (const plugin of ["CursorTrails", "TypingAnimations", "SeasonalDecor"]) { const p = plugins[plugin], want = Settings.plugins[plugin].enabled; if (want && !p.started) startPlugin(p); else if (!want && p.started) stopPlugin(p); }
                         })}>
                             <Stage theme={theme} mini layout={values.LunarThemes.layout} clear={themes.clear} picture={pictureUrl(theme.id, { ...themes, backdrop: "own" })} />
@@ -219,7 +241,7 @@ function Page({ section, s, themes, gradient, trail, typing, decor, find }: any)
                                 <i className="lp-pic" style={{ ...picStyle(v.avatar, "none", 22), ...shape.radius && { borderRadius: shape.radius }, margin: "0 8px", background: `linear-gradient(135deg, ${a}, ${b})`, ...art && { borderImage: `${art} 50% / 50% / ${22 * FRAME_REACH}px stretch` } }} />
                                 {pointer && <i className="lp-cur" style={{ backgroundImage: image(pointerImages(pointer[0], pointer[1])[0]) }} />}
                             </div>
-                            <b style={v.font ? { fontFamily: `"${v.font}"` } : undefined}>{name}</b><small>{hint}</small>
+                            <b style={v.font ? { fontFamily: `"${v.headFont || v.font}"` } : undefined}>{name}</b><small>{hint}</small>
                         </button>
                     );
                 })}
@@ -277,6 +299,12 @@ function Page({ section, s, themes, gradient, trail, typing, decor, find }: any)
                         {FONTS.filter(([n, k]) => (kind === "All" || k === kind) && (!f || `${n} ${k}`.toLowerCase().includes(f))).map(([name, k, web]) => <button key={name} aria-pressed={current === name} style={{ fontFamily: `"${name}"` }} onClick={() => { s.fontFrom = web ? "web" : "pc"; s.font = name; }}><b>{name}</b><small>{k}</small></button>)}
                     </div>
                 </Group>
+                <Group title="Pairs" about="One font for headings, another for everything you read. Picking a single font above keeps your heading font.">
+                    <div className="lunar-fontpairs">{PAIRS.map(([name, head, body, about]) => (
+                        <button key={name} aria-pressed={current === body && s.headFont === head} onClick={() => { s.fontFrom = "web"; s.font = body; s.headFont = head; }}><b style={{ fontFamily: `"${head}"` }}>{name}</b><span style={{ fontFamily: `"${body}"` }}>{about}</span><small>{head} and {body}</small></button>
+                    ))}</div>
+                    {!!s.headFont && <div><button className="lunar-mini" onClick={() => { s.headFont = ""; }}>Use one font for everything</button></div>}
+                </Group>
                 <Group title="Size and spacing" about="Of messages.">
                     <Chips list={[["Normal weight", 0], ["Light", 300], ["Medium", 500], ["Bold", 700]]} value={s.fontWeight} set={v => { s.fontWeight = v; }} />
                     {slider(s, "textSize", "Text size", 80, 160, 5, v => `${v}%`)}
@@ -299,6 +327,22 @@ function Page({ section, s, themes, gradient, trail, typing, decor, find }: any)
         <Group big title="Pings and unread" about="Makes them hard to miss. Muted servers and channels stay quiet.">
             {isPluginEnabled("LoudPings") ? <PingOptions /> : <div><button className="lunar-button lunar-button-main" onClick={() => { Settings.plugins.LoudPings.enabled = true; startPlugin(plugins.LoudPings); }}>Turn on loud pings</button></div>}
         </Group>
+    );
+    if (section === "Motion") return (
+        <>
+            <Group big title="Movement" about="Everything Fatal animates, in one place. Windows' own setting for fewer animations is always respected.">
+                <FormSwitch title="Calm mode" description="Nothing of Fatal's moves. Also the lightest way to run it" value={!!s.calm} hideBorder onChange={v => { s.calm = v; }} />
+                <div><b className="lunar-label">How fast menus open</b><Chips list={[["At once", 0], ["Quick", 60], ["Normal", 100], ["Slow", 200]]} value={s.pace ?? 100} set={v => { s.pace = v; }} /></div>
+            </Group>
+            <Group title="In the chat and lists">
+                {([["entrance", "New messages slide in"], ["servers", "Server icons lift when you point at them"]] as const).map(([key, title]) => <FormSwitch key={key} title={title} value={gradient[key] ?? true} hideBorder onChange={v => { gradient[key] = v; }} />)}
+                {slider(gradient, "edgeSpeed", "Light around what you point at, seconds for one lap", 1, 8, 0.5, v => `${v} s`, 3)}
+            </Group>
+            <Group title="Around the panels" about="Which outline runs there is under Corners and outlines.">
+                {slider(themes, "frameSpeed", "Seconds for one round of the outline", 2, 20, 1, v => `${v}`, 6)}
+                <div><b className="lunar-label">Things that drift by</b><Chips list={[["None", "none"], ["A few", "few"], ["Lots", "lots"]]} value={themes.drift ?? "few"} set={v => { themes.drift = v; }} /></div>
+            </Group>
+        </>
     );
     if (section === "Outlines") return (
         <>
@@ -419,10 +463,10 @@ function Page({ section, s, themes, gradient, trail, typing, decor, find }: any)
         <>
             <Group big title="Extras" about="Small things to turn on or off.">
                 <div className="lunar-switches">
-                    {([["clock", "Clock in the title bar", "Next to the inbox and help buttons"], ["seconds", "Show seconds", "On that clock"], ["quiet", "Quieter message box", "Its buttons fade until you point at it"], ["calm", "Calm mode", "Stops Fatal's animations"]] as const).map(([key, title, description]) => <FormSwitch key={key} title={title} description={description} value={s[key]} hideBorder onChange={v => { s[key] = v; }} />)}
+                    {([["clock", "Clock in the title bar", "Next to the inbox and help buttons"], ["seconds", "Show seconds", "On that clock"], ["quiet", "Quieter message box", "Its buttons fade until you point at it"]] as const).map(([key, title, description]) => <FormSwitch key={key} title={title} description={description} value={s[key]} hideBorder onChange={v => { s[key] = v; }} />)}
                 </div>
             </Group>
-            <Group title="Where your colors and round corners show"><div className="lunar-switches"><BuiltIn name="LunarLook" /><BuiltIn name="LunarTheme" /></div></Group>
+            <Group title="Where your colors and round corners show"><div className="lunar-switches"><BuiltIn name="LunarLook" skip={["entrance", "servers"]} /><BuiltIn name="LunarTheme" skip={["report"]} /></div></Group>
             {Object.entries(EXTRAS).map(([id, [title, list]]) => <Group key={id} title={title}><div className="lunar-switches">{list.map(([key, name, description]) => <FormSwitch key={key} title={name} description={description} value={!!s.extras?.[key]} hideBorder onChange={v => { s.extras = { ...s.extras, [key]: v }; }} />)}</div></Group>)}
         </>
     );

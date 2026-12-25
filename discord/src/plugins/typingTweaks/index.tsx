@@ -169,7 +169,7 @@ const TypingUsers = ErrorBoundary.wrap(function TypingUsers({ channel, typingUse
 
 export default definePlugin({
     name: "TypingTweaks",
-    description: "Show avatars and role colours in the typing indicator",
+    description: "Shows who is typing with their picture and role color",
     tags: ["Appearance", "Customisation"],
     authors: [Devs.zt, Devs.sadan],
     settings,

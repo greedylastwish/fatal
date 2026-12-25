@@ -40,6 +40,7 @@ const toggle = (description: string) => ({ type: OptionType.BOOLEAN as const, de
 const settings = definePluginSettings({
     font: text("Font for all of Discord. Empty uses the theme's", ""),
     fontFrom: text("Where the font comes from: web, pc or file", "pc"),
+    headFont: text("Font for headings and names of places. Empty uses the same one as the rest", ""),
     fontWeight: number("How bold ordinary text is. 0 leaves it alone", 0),
     textSize: number("Size of message text, in percent", 100),
     lineGap: number("Space between lines of a message, in percent", 100),
@@ -57,6 +58,7 @@ const settings = definePluginSettings({
     clock: toggle("Clock in the title bar"),
     seconds: toggle("Seconds on that clock"),
     calm: toggle("Stop all of Fatal's animations"),
+    pace: number("How long Fatal's own menus and pages take to open, in percent. 0 is at once", 100),
     quiet: toggle("Fade buttons in the message box until you point at it"),
     avatarFrame: text("Frame around profile pictures in chat", "none"),
     cursorFill: text("Color of the pointer. Empty uses its own", ""),
@@ -105,8 +107,8 @@ function apply() {
     if (!style?.isConnected) managedStyleRootNode.append(style ??= document.createElement("style"));
     const css: string[] = [];
     const font = running ? clean(s.font) : "";
-    const codeFont = running ? clean(s.codeFont) : "";
-    const web = [font && s.fontFrom === "web" && font, FONTS.some(f => f[0] === codeFont && f[2]) && codeFont].filter(Boolean) as string[];
+    const codeFont = running ? clean(s.codeFont) : "", headFont = running ? clean(s.headFont) : "";
+    const web = [FONTS.some(f => f[0] === headFont && f[2]) && headFont, font && s.fontFrom === "web" && font, FONTS.some(f => f[0] === codeFont && f[2]) && codeFont].filter(Boolean) as string[];
     setLink(web.length ? googleUrl(web) : undefined);
 
     if (running) {
@@ -115,6 +117,7 @@ function apply() {
         const root = `html[data-lunar]:not(#_)${themed}, html[data-lunar]:not(#_) ${themed}`;
         const rules: string[] = [];
         if (font) for (const name of ["primary", "headline", "display"]) rules.push(`--font-${name}: "${font}", "Segoe UI", sans-serif !important;`);
+        if (headFont) for (const name of ["headline", "display"]) rules.push(`--font-${name}: "${headFont}", "${font || "Segoe UI"}", sans-serif !important;`);
         if (codeFont) rules.push(`--font-code: "${codeFont}", Consolas, monospace !important;`);
         const round = roundness();
         setFlag("my-round", round >= 0);
@@ -125,6 +128,7 @@ function apply() {
         if (radii) ["xs", "sm", "md", "lg"].forEach((n, i) => rules.push(`--radius-${n}: ${radii[i]}px !important;`));
         if (rules.length) css.push(`${root} { ${rules.join(" ")} }`);
         if (font) css.push("body { font-family: var(--font-primary); }");
+        if (headFont) css.push(".fatal-window :is(h1, h2, h3), .lunar-now h2 { font-family: var(--font-headline); }");
 
         const message: string[] = [];
         if (s.textSize !== 100) message.push(`font-size: ${s.textSize / 100}rem !important;`);
@@ -149,6 +153,7 @@ function apply() {
         if (s.quiet) css.push('[class*="channelTextArea_"] [class*="buttons_"] { opacity: 0.25; transition: opacity 0.15s; } [class*="channelTextArea_"]:is(:hover, :focus-within) [class*="buttons_"] { opacity: 1; }');
     }
     setCss(style, css.join("\n"));
+    setVar("--lu-pace", running && s.pace !== 100 ? `${s.pace / 100}` : null);
     setFlag("calm", running && s.calm);
     setFlag("no-cursor", running && s.noCursor);
     if (document.body) follow(running && !s.noCursor && !s.calm ? s.follow : "none");

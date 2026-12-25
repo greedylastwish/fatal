@@ -8,7 +8,7 @@ import { readColor } from "@utils/lunarColor";
 import { motifName } from "@utils/lunarMotifs";
 
 import { SELECTS } from "./select";
-import { BOOK, byId, CLASSIC, ENGRAVED, HUMANIST, MONO, MOVED, NARROW, OWN, ROUND, SERIF, Theme } from "./themes";
+import { BOOK, byId, CLASSIC, ENGRAVED, HUMANIST, MONO, MOVED, NARROW, OWN, ROUND, SERIF, standIn, Theme } from "./themes";
 
 export const SHAPES: Record<Theme["layout"], [string, string]> = {
     islands: ["Islands", "Floating panels with round corners"], glass: ["Glass", "See-through panels with a bright edge"], bubbles: ["Bubbles", "Messages in bubbles, very round corners"],
@@ -77,7 +77,7 @@ export function readTheme(text: string) {
 }
 
 // ---------- Whole looks: the theme plus fonts, pointer, outlines and trails ----------
-export const SHARED: Record<string, string[]> = { LunarThemes: ["theme", "drift", "backdrop", "layout", "trim", "fonts", "statuses", "dim", "clear", "frame", "frameSpeed", "frameWidth", "lineColors", "lineAlpha", "boxColors", "textColor", "quietColor", "linkColor"], LunarLook: ["colors", "customColors", "edge", "messageEdge", "edgeSpeed"], LunarPersonal: ["font", "fontFrom", "fontWeight", "textSize", "lineGap", "corners", "round", "chatWidth", "avatar", "cursor", "click", "codeFont", "letterGap", "iconPack", "avatarFrame", "cursorFill", "cursorEdge", "cursorSize", "follow"], CursorTrails: ["shape", "amount", "size", "length", "speed", "alpha", "color"], TypingAnimations: ["effect", "duration", "caret", "blink", "glide"], SeasonalDecor: ["corner", "cornerSize", "cornerAlpha", "corners", "kind"] };
+export const SHARED: Record<string, string[]> = { LunarThemes: ["theme", "drift", "backdrop", "layout", "trim", "fonts", "statuses", "dim", "clear", "frame", "frameSpeed", "frameWidth", "lineColors", "lineAlpha", "boxColors", "textColor", "quietColor", "linkColor"], LunarLook: ["colors", "customColors", "edge", "messageEdge", "edgeSpeed"], LunarPersonal: ["font", "fontFrom", "headFont", "pace", "fontWeight", "textSize", "lineGap", "corners", "round", "chatWidth", "avatar", "cursor", "click", "codeFont", "letterGap", "iconPack", "avatarFrame", "cursorFill", "cursorEdge", "cursorSize", "follow"], CursorTrails: ["shape", "amount", "size", "length", "speed", "alpha", "color"], TypingAnimations: ["effect", "duration", "caret", "blink", "glide"], SeasonalDecor: ["corner", "cornerSize", "cornerAlpha", "corners", "kind"] };
 export type Values = Record<string, Record<string, string | number | boolean>>;
 export interface Look { id: string; name: string; star?: boolean; at: number; values: Values; }
 
@@ -88,7 +88,7 @@ export function wear(look: any) {
         for (const key of keys) {
             const value = look[plugin]?.[key];
             // Only plain values of the kind already there
-            if (key === "theme" && typeof value === "string" && MOVED[value]) { s[key] = MOVED[value]; continue; }
+            if (key === "theme" && typeof value === "string" && (MOVED[value] ?? standIn(value))) { s[key] = MOVED[value] ?? standIn(value); continue; }
             if (["string", "number", "boolean"].includes(typeof value) && (s[key] === undefined || typeof s[key] === typeof value) && s[key] !== value) s[key] = value;
         }
     }

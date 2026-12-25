@@ -125,13 +125,13 @@ export function LocalThemesTab() {
     return (
         <Flex flexDirection="column" gap="1em">
             <Card>
-                <Heading className={Margins.bottom8}>External Resources</Heading>
-                <Paragraph>For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.</Paragraph>
-                <Paragraph>Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.</Paragraph>
+                <Heading className={Margins.bottom8}>Your own CSS and theme files</Heading>
+                <Paragraph>Write CSS in the editor, or put .css theme files in the folder and switch them on below. They sit on top of your Fatal theme.</Paragraph>
+                <Paragraph>Pictures and fonts in them only load from GitHub, GitLab, Codeberg, Imgur, Discord and Google Fonts. Discord blocks the rest for safety.</Paragraph>
             </Card>
 
             <section>
-                <Heading className={Margins.bottom8}>Local Themes</Heading>
+                <Heading className={Margins.bottom8}>Theme files</Heading>
                 <QuickActionCard>
                     <>
                         {IS_WEB ?
@@ -156,18 +156,18 @@ export function LocalThemesTab() {
                                 />
                             ) : (
                                 <QuickAction
-                                    text="Open Themes Folder"
+                                    text="Open the folder"
                                     action={() => VencordNative.themes.openFolder()}
                                     Icon={FolderIcon}
                                 />
                             )}
                         <QuickAction
-                            text="Load missing Themes"
+                            text="Look for new files"
                             action={refreshLocalThemes}
                             Icon={RestartIcon}
                         />
                         <QuickAction
-                            text="Edit QuickCSS"
+                            text="Open the CSS editor"
                             action={() => VencordNative.quickCss.openEditor()}
                             Icon={PaintbrushIcon}
                         />
@@ -175,6 +175,7 @@ export function LocalThemesTab() {
                     </>
                 </QuickActionCard>
 
+                {userThemes?.length === 0 && <Paragraph className={Margins.top8}>No theme files yet. Anything ending in .css that you put in the folder shows up here.</Paragraph>}
                 <div className={cl("grid")}>
                     {userThemes?.map(theme => (
                         <ThemeCard

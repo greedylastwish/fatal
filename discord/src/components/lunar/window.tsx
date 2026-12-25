@@ -12,6 +12,7 @@ import { setFlag } from "@utils/lunarRoot";
 import { createRoot, openModal, useEffect, useReducer, useRef } from "@webpack/common";
 import type { ComponentType } from "react";
 
+import { Finder } from "./finder";
 import { LunarIcon } from "./icons";
 import { FatalLogo } from "./logo";
 
@@ -31,6 +32,14 @@ let close: (() => void) | undefined;
 const watching = new Set<() => void>();
 export const isOpen = () => !!close;
 export const shutFatal = () => close?.();
+
+/** What each tool is for, under its name */
+const TOOLS: Record<string, string> = {
+    notes: "Private notes, one page for each chat and one for everything else", timer: "Switches between focus and breaks for you", reminders: "Fatal tells you when it's time",
+    countdowns: "Days left until things you look forward to", fortune: "One cookie at a time. None repeats until you've seen them all", clock: "The time, the date and tonight's real moon",
+    unread: "Every unread chat in one list, pings first", bookmarks: "Messages you kept for later", quickjump: "Chats you can reach with one shortcut", quicksettings: "The settings you change most",
+    pet: "Look after the one on your message box", sounds: "Rain, ocean, fire and more to relax to", hidden: "Channels you took out of your own list", search: "Builds a Discord search from simple boxes", nightlight: "Warmer and dimmer at night"
+};
 
 function Window({ shut }: { shut(): void; }) {
     const [, again] = useReducer((n: number) => n + 1, 0);
@@ -89,8 +98,8 @@ function Window({ shut }: { shut(): void; }) {
             </nav>
             <main ref={main} className="fatal-main">
                 <div className="fatal-in">
-                    {tool && <header className="fatal-tool"><h1>{tool.name}</h1></header>}
-                    {Page && <ErrorBoundary key={page} message="This page didn't load">{tool ? <div className="fatal-tool-in lunar-dock-body"><Page /></div> : <Page />}</ErrorBoundary>}
+                    {tool && <div className="lunar-head"><div className="lunar-head-top"><header><div><h1>{tool.name}</h1>{TOOLS[tool.id] && <p>{TOOLS[tool.id]}</p>}</div></header><Finder /></div></div>}
+                    {Page && <ErrorBoundary key={page} message="This page didn't load">{tool ? <div className="fatal-tool-out"><div className="fatal-tool-in lunar-dock-body"><Page /></div></div> : <Page />}</ErrorBoundary>}
                 </div>
             </main>
             <button className="fatal-close" aria-label="Close Fatal" onClick={shut}><LunarIcon name="close" size={20} /><kbd>Esc</kbd></button>

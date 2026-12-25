@@ -19,14 +19,14 @@ const settings = definePluginSettings({
     scrollbars: toggle("Accent colored scrollbars"),
     appIcon: {
         type: OptionType.BOOLEAN,
-        description: "Use Fatal's eclipse as Discord's taskbar icon",
+        description: "Use the Fatal icon for Discord in the taskbar",
         default: true,
         restartNeeded: true
     },
     report: {
         type: OptionType.BOOLEAN,
         description: "Save a layout report next to Fatal's settings, to help fix styling. It lists the names of page elements, never messages, usernames or IDs, and is never sent anywhere",
-        default: true
+        default: false
     }
 });
 

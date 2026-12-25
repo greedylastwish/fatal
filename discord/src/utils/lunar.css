@@ -87,7 +87,7 @@ li[id^="chat-messages-"] > [class*="message_"]:hover:not([class*="mentioned_"]) 
 
 /* ---------- Building blocks for Fatal's own pages ---------- */
 /* One set of sizes for every page: big boxes, controls and small things */
-:root { --lu-box: 14px; --lu-ctl: 9px; --lu-line: color-mix(in srgb, var(--lunar-a, #c7d2fe) 20%, transparent); --lu-fill: color-mix(in srgb, var(--t-back, #0b0b10) 60%, transparent); --lu-ease: 0.13s ease-out; }
+:root { --lu-box: 14px; --lu-ctl: 9px; --lu-line: color-mix(in srgb, var(--lunar-a, #c7d2fe) 20%, transparent); --lu-fill: color-mix(in srgb, var(--t-back, #0b0b10) 60%, transparent); --lu-ease: calc(0.13s * var(--lu-pace, 1)) ease-out; }
 .lunar-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px; padding: 24px; margin-bottom: 16px; border-radius: var(--lu-box); color: var(--lunar-on, #101114); background: linear-gradient(120deg, var(--lunar-a, #c7d2fe), var(--lunar-b, #818cf8)); }
 .lunar-hero h1 { margin: 0; font-size: 26px; line-height: 1.2; font-weight: 800; }
 .lunar-hero p { margin: 4px 0 0; opacity: 0.8; }

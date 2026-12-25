@@ -1,7 +1,8 @@
 /* ---------- Fatal's own window ---------- */
 .fatal-alone { position: fixed; inset: 0; z-index: 100; }
-.fatal-window { position: fixed; inset: 36px 14px 14px; z-index: 1; box-sizing: border-box; display: grid; grid-template-columns: 216px minmax(0, 1fr); overflow: hidden; border-radius: calc(18px * var(--lunar-k, 1)); outline: none; pointer-events: auto; text-align: left; color: var(--text-default); background: var(--t-back, #111116); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%); animation: fatal-in 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fatal-window { position: fixed; inset: 36px 14px 14px; z-index: 1; box-sizing: border-box; display: grid; grid-template-columns: 216px minmax(0, 1fr); overflow: hidden; border-radius: calc(18px * var(--lunar-k, 1)); outline: none; pointer-events: auto; text-align: left; color: var(--text-default); background: var(--t-back, #111116); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 9%); animation: fatal-in calc(0.2s * var(--lu-pace, 1)) cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes fatal-in { from { opacity: 0; transform: translateY(10px) scale(0.99); } }
+.fatal-window { font-family: var(--font-primary); } .fatal-window :is(h1, .lunar-now h2) { font-family: var(--font-display, var(--font-headline)); }
 .fatal-side { display: flex; flex-direction: column; gap: 2px; min-height: 0; box-sizing: border-box; padding: 18px 12px 14px; overflow: hidden auto; scrollbar-width: none; background: color-mix(in srgb, var(--t-back, #0b0b0e) 45%, transparent) !important; border-right: 1px solid color-mix(in srgb, var(--lunar-a, #fff) 16%, transparent); }
 .fatal-side::-webkit-scrollbar { display: none; }
 .fatal-side .fatal-logo { flex: none; align-self: flex-start; margin: 0 0 14px 8px; }
@@ -12,15 +13,17 @@
 .fatal-side button:focus-visible, .fatal-close:focus-visible { outline: 2px solid var(--lunar-a, #e0233f); outline-offset: -2px; }
 .fatal-side h2 { margin: 16px 11px 5px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-muted); }
 .fatal-side small { margin-top: auto; padding: 14px 11px 0; font-size: 12px; color: var(--text-muted); }
-.fatal-main { position: relative; min-width: 0; overflow: hidden auto; scrollbar-gutter: stable; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--lunar-a, #888) 45%, transparent) transparent; }
-.fatal-in { box-sizing: border-box; max-width: 1180px; margin: 0 auto; padding: 22px 34px 60px; }
-.fatal-window .lunar-head { padding-right: 92px; }
+.fatal-main { min-width: 0; min-height: 0; overflow: hidden; }
+/* The name of the page and the search stay where they are. Only what's under them scrolls */
+.fatal-in, .fatal-in .lunar-page { display: flex; flex-direction: column; box-sizing: border-box; height: 100%; min-height: 0; margin: 0; padding: 0; }
+.fatal-in > .lunar-page { flex: 1; } .fatal-window .lunar-head { z-index: 8; flex: none; box-sizing: border-box; width: 100%; max-width: 1180px; margin: 0 auto; padding: 20px 126px 14px 34px; }
+.fatal-in .lunar-page > :not(.lunar-head), .fatal-in > .fatal-tool-out { position: relative; z-index: 0; flex: 1; min-height: 0; box-sizing: border-box; padding: 4px max(34px, 50% - 556px) 48px; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--lunar-a, #888) 45%, transparent) transparent; }
 .fatal-window .lunar-head-top { padding: 0; background: none; flex-wrap: nowrap; justify-content: space-between; } .fatal-window .lunar-head-top > header { flex: 1; min-width: 0; padding: 0; } .fatal-window .lunar-finder { flex: 0 1 320px; }
 .fatal-window .lunar-head header { display: flex; align-items: center; gap: 12px; } .fatal-window .lunar-head p { margin: 2px 0 0; }
 .fatal-window > .fatal-close { all: unset; position: absolute !important; top: 20px; right: 26px; z-index: 6; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 10px; border-radius: calc(8px * var(--lunar-k, 1)); color: var(--text-default); background: color-mix(in srgb, var(--t-back, #000) 55%, transparent); cursor: pointer; } .fatal-close:hover { background: color-mix(in srgb, var(--lunar-a, #fff) 22%, transparent); }
 .fatal-close kbd { all: unset; font-size: 11px; font-weight: 600; color: var(--text-muted); }
-.fatal-tool h1 { margin: 0 0 16px; font-size: 24px; line-height: 30px; font-weight: 700; } .fatal-tool-in { max-width: 520px; max-height: none !important; }
+.fatal-tool-in { box-sizing: border-box; max-width: 640px; max-height: none !important; padding: 20px; border-radius: var(--lu-box); background: var(--lu-fill); }
 .lunar-peeking.fatal-window { visibility: hidden; }
-@media (max-width: 900px) { .fatal-window { grid-template-columns: 60px minmax(0, 1fr); } .fatal-side { padding-inline: 8px; } .fatal-side :is(button span, h2, small, .fatal-logo) { display: none; } .fatal-side button { justify-content: center; } .fatal-in { padding-inline: 18px; } }
+@media (max-width: 900px) { .fatal-window { grid-template-columns: 60px minmax(0, 1fr); } .fatal-side { padding-inline: 8px; } .fatal-side :is(button span, h2, small, .fatal-logo) { display: none; } .fatal-side button { justify-content: center; } .fatal-window .lunar-head { padding-left: 18px; } .fatal-in .lunar-page > :not(.lunar-head), .fatal-in > .fatal-tool-out { padding-inline: 18px; } }
 @media (prefers-reduced-motion: reduce) { .fatal-window { animation: none; } }
 html[data-lunar]:not(#_):not(#_) .fatal-window > .fatal-close { background: color-mix(in srgb, var(--t-back, #000) 82%, transparent) !important; }
