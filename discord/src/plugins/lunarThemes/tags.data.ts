@@ -117,7 +117,6 @@ clare61|Anime|Claymore|Fantasy|orange|still|dark|window fantasy
 allenwalker63|Anime|D.Gray-man|Action|white gray|still|dark|stars minimal
 nagitokomaeda68|Game|Danganronpa|Mystery|gray|still|dark|gothic
 ichigo69|Anime|Darling in the Franxx|Sci-fi|red orange|still|dark|fantasy
-vegeta73|Anime|Dragon Ball|Action|blue|still|dark|moon
 goku75|Anime|Dragon Ball|Action|blue|still|dark|space
 izayaorihara78|Anime|Durarara!!|Mystery|blue|still|dark|moon city
 satoruandkayo83|Anime|Erased|Mystery|blue|still|dark|snow forest cold
@@ -152,7 +151,6 @@ reikiriyama182|Anime|March Comes In like a Lion|Drama|blue|still|dark|night sad 
 mashandfriends186|Anime|Mashle|Comedy|blue teal|still|light|scenery calm
 erisboreasgreyra190|Anime|Mushoku Tensei|Fantasy|red pink|still|dark|
 kiyokaandmiyo195|Anime|My Happy Marriage|Romance|orange yellow|still|light|autumn scenery calm
-totoro199|Anime|My Neighbor Totoro|Fantasy|green teal|still|dark|scenery calm
 nanaandren202|Anime|Nana|Drama|gray|still|dark|snow monochrome sad calm
 natsumeandmadara203|Anime|Natsume's Book of Friends|Supernatural|blue|still|dark|cold
 sora208|Anime|No Game No Life|Fantasy|blue purple|still|dark|gothic
@@ -160,8 +158,6 @@ shanks211|Anime|One Piece|Adventure|red teal|still|dark|
 shanks212|Anime|One Piece|Adventure|red orange|still|dark|fantasy
 xerxesbreak217|Anime|Pandora Hearts|Mystery|blue|still|dark|gothic
 isla222|Anime|Plastic Memories|Romance|blue|still|dark|fireworks sad calm
-gengar223|Anime|Pokémon|Adventure|blue pink|still|dark|neon
-theeeveelutions225|Anime|Pokémon|Adventure|orange red|still|light|cute
 granmamare231|Anime|Ponyo|Fantasy|red orange|still|dark|water ocean fish fantasy
 theinnerpalace236|Anime|Raven of the Inner Palace|Mystery|blue|still|dark|cherry-blossom forest scenery calm
 kenshinhimura239|Anime|Rurouni Kenshin|Action|red|still|dark|
@@ -224,7 +220,6 @@ madokaandhomurav102|Anime|Madoka Magica|Magical girl|orange|moving|dark|flowers 
 michikov107|Anime|Michiko & Hatchin|Adventure|orange black|moving|dark|cinematic
 roxymigurdiav108|Anime|Mushoku Tensei|Fantasy|gray|moving|dark|rain cold
 schwidolav117|Anime|No Game No Life|Fantasy|purple blue|moving|dark|dreamy
-roronoazorov122|Anime|One Piece|Adventure|teal|moving|dark|fire fantasy
 roronoazorov124|Anime|One Piece|Adventure|purple blue|moving|dark|gothic
 monkeydluffyv123|Anime|One Piece|Adventure|red|moving|dark|
 portgasdacev125|Anime|One Piece|Adventure|red orange|moving|dark|fire
@@ -245,7 +240,6 @@ bunnyfactory|Animals||Cute|blue|moving|dark|bunny cute
 sakuraline|Scenery||Neon|blue purple|moving|dark|cherry-blossom forest train pixel-art neon
 neonblocks|Scenery||Neon|red|moving|dark|city neon
 undertree|Original art||Dreamy|black|moving|dark|cherry-blossom forest dreamy
-petaltrain|Scenery||Dreamy|purple pink|moving|dark|sky flowers petals train window dreamy
 blanketcat|Animals||Nature|red|still|dark|cat animals cute
 whitehot|Original art||Dark|red|still|dark|sky
 akame|Anime|Akame ga Kill!|Action|red|still|dark|sky
@@ -257,18 +251,14 @@ sebastian|Anime|Black Butler|Supernatural|gray|still|dark|gothic
 moriarty|Anime|Moriarty the Patriot|Mystery|red|still|dark|moon
 foghill|Anime|Fog Hill of Five Elements|Action|red orange|still|dark|fire abstract
 violetsmoke|Original art||Melancholy|purple blue|still|dark|smoke sad calm
-gabimaru|Anime|Hell's Paradise|Action|white gray|still|dark|ink minimal
 whiteblade|Anime|Hell's Paradise|Action|blue|still|dark|sword fantasy
 rudo|Anime|Gachiakuta|Action|red|still|dark|
 skychildren|Game|Sky: Children of the Light|Adventure|blue orange|still|light|sky clouds dreamy
-frisk|Game|Undertale|Adventure|blue|still|dark|flowers fantasy
 medicineseller|Anime|Mononoke|Horror|pink red|still|light|abstract
 vash|Anime|Trigun|Sci-fi|red|still|dark|
 comet|Scenery||Dreamy|blue|still|dark|sky clouds space
 howl|Anime|Howl's Moving Castle|Fantasy|blue|still|light|dreamy
-violetcat|Animals||Nature|blue|still|dark|cat flowers animals cute
 alucard|Anime|Hellsing|Horror|red|still|dark|gun
-elrics|Anime|Fullmetal Alchemist|Adventure|blue|still|dark|
 wolf|Game|Sekiro|Action|gray|still|dark|wolf moon night gothic
 makoto|Game|Persona 3|Supernatural|blue|still|dark|sky train sad calm
 moro|Anime|Princess Mononoke|Fantasy|teal|still|dark|wolf forest fantasy
@@ -307,7 +297,6 @@ motoko|Anime|Ghost in the Shell|Sci-fi|teal blue|still|dark|city neon
 vampired|Anime|Vampire Hunter D|Horror|black gray|still|dark|gothic
 phos|Anime|Land of the Lustrous|Fantasy|blue|moving|dark|water ocean beach sword fantasy
 boogiepop|Anime|Boogiepop and Others|Mystery|gray|still|dark|clock gothic
-nanashi|Anime|Sword of the Stranger|Action|yellow|still|dark|sword cinematic
 abel|Anime|Trinity Blood|Action|red|still|dark|scythe angel wings gothic
 yuichiro|Anime|Seraph of the End|Action|white gray|still|dark|angel wings
 psychopass|Anime|Psycho-Pass|Sci-fi|blue|still|dark|city neon
@@ -319,7 +308,6 @@ nightsky|Anime|Call of the Night|Romance|purple|still|dark|stars space night
 vampgarden|Anime|Vampire in the Garden|Drama|gray|still|dark|fantasy
 ruka|Anime|Children of the Sea|Adventure|blue|still|dark|space water fish
 escaflowne|Anime|The Vision of Escaflowne|Fantasy|red orange|still|dark|sky fire angel wings fantasy
-bebop|Anime|Cowboy Bebop|Sci-fi|blue|still|dark|neon
 meadowsword|Scenery||Fantasy|yellow green|moving|dark|flowers forest sword fantasy
 midnightblade|Scenery||Dark|blue|moving|dark|moon night sword city gothic
 nightsmoke|Original art||Melancholy|black gray|moving|dark|night smoke sad calm
@@ -343,7 +331,6 @@ gothicdoll|Anime|Rozen Maiden|Supernatural|black gray|moving|dark|gothic
 higanbana|Scenery||Dark|red black|moving|dark|flowers lilies spider-lilies
 endofeva|Anime|Neon Genesis Evangelion|Sci-fi|pink|moving|dark|sky
 carriage|Scenery||Melancholy|blue|still|dark|night city train sad calm
-unit01|Anime|Neon Genesis Evangelion|Sci-fi|red|still|dark|sunset
 lelouch|Anime|Code Geass|Sci-fi|blue|still|dark|gothic
 orvwings|Manhwa|Omniscient Reader|Fantasy|black gray|still|dark|angel wings monochrome gothic
 decim|Anime|Death Parade|Psychological|blue purple|still|dark|
@@ -367,7 +354,6 @@ stormdragon|Animals||Dark|gray|still|dark|dragon rain gothic
 whitedragon|Animals||Fantasy|black gray|still|dark|dragon fantasy
 fawn|Animals||Nature|brown black|still|dark|butterfly deer leaves animals cute
 greenrain|Original art||Melancholy|green|still|dark|rain window sad calm
-redsamurai|Scenery||Dark|red|still|dark|sword
 acheron|Game|Honkai: Star Rail|Sci-fi|blue|still|dark|rain umbrella sad calm
 jinwoo|Anime|Solo Leveling|Fantasy|blue purple|still|dark|fantasy
 guts|Anime|Berserk|Fantasy|red black|still|dark|armor

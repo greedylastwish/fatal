@@ -177,7 +177,7 @@ export function piecesOf(values: Record<string, Values>, keep: string[]) {
 export const LOOK_KINDS: Record<string, string[]> = {
     Gothic: ["Fatal", "Only Roses", "Opera Ghost", "Mist Wood", "The Last Duel", "Black Gilt"],
     Night: ["Moon Tree", "Star Chart", "Falling Stars", "Green Night", "Night In", "Rainy Side Street", "Wide Screen"],
-    Japan: ["The Last Duel", "Wisteria", "Shrine Visit", "Infrared Gate", "Petals on the Train", "Snowed In", "Woodblock"],
+    Japan: ["The Last Duel", "Wisteria", "Shrine Visit", "Infrared Gate", "Violet Street", "Snowed In", "Woodblock"],
     Neon: ["The Red Train", "Endless Neon", "Sakura Line", "Cold Steel"],
     Playful: ["The Blue Playroom", "The Bunny Factory", "Bottom of the Sea", "The Black Cat", "Sakura Line"],
     Quiet: ["Ash Lilies", "Snowed In", "Rainy Side Street", "The Night Stand", "Morning Paper", "Clear Glass", "Lightest"]
@@ -187,7 +187,7 @@ const LOOKS = `Fatal|Coal black, bone white, one red and a sword|fatal||sharp|ro
 Only Roses|Red on black, thorns and a broad pen|redroses|Almendra|sharp|circle|laurel|thorn|roses|breathe|petal|ink|thorns|gothic|gilded|input:line,headers:rule,dividers:double
 Mist Wood|Old gates, fog and one quiet light|mistwood|Marcellus|sharp|circle|points|needle|bolts|flicker|smoke|ink|gothic|gothic|outline|select:bracket,headers:caps,badges:outline
 Opera Ghost|Velvet and candlelight|crimsoncitadel|Cinzel|sharp|circle|double|quill|bats|breathe|smoke|rise|vintage|ink|velvet|headers:caps,dividers:fade
-The Last Duel|Ink, blades and no wasted space|redsamurai|Zen Maru Gothic|sharp|square|none|blade|slash|still|none|ink|japanese|ink|paper|input:line,select:bracket,headers:rule
+The Last Duel|Ink, blades and no wasted space|whj3gv2w|Zen Maru Gothic|sharp|square|none|blade|slash|still|none|ink|japanese|ink|paper|input:line,select:bracket,headers:rule
 Moon Tree|Deep blue, quiet and round|moontree|Nunito|soft|circle|orbit|classic|ring|orbit|comet|fade|celestial|line|glass|select:fade
 Star Chart|Old serif letters under a night sky|openstars|Cormorant Garamond|soft|circle|ticks|needle|stars|twinkle|stars|fade|celestial|line|outline|headers:caps,dividers:dots,select:underline
 Falling Stars|Cut corners and falling stars|meteorfall|Exo 2|soft|circle|orbit|slim|shards|flow|stars|glow|abstract|line|crystal|input:pill,select:plate
@@ -206,11 +206,11 @@ The Blue Playroom|Square, loud and full of toys|toyroom|Sniglet|sharp|square|cor
 The Bunny Factory|Round corners and busy paws|bunnyfactory|Mali|round|squircle|bunny|b-bunny|paws|candy|paw|hearts|ribbon|bold|bubbles|input:pill,tips:pill,select:pill
 Bottom of the Sea|Deep blue, slow light|deepbench|Comfortaa|round|scallop|beads|b-fish|bubbles|ripple|bubble|bubbles|abstract|line|bubbles|input:pill,select:fade
 The Black Cat|Dark, soft and half asleep|blanketcat|Nunito|round|squircle|cat|b-cat|paws|breathe|paw|paws|none|bold|velvet|arrange:compact
-Petals on the Train|Violet light, soft lines|petaltrain|Klee One|soft|leaf|laurel|b-butterfly|petals|sunrise|petal|petals|floral|sketch|paper|arrange:spacious,select:underline
+Violet Street|Violet light, soft lines|wh5d7991|Klee One|soft|leaf|laurel|b-butterfly|petals|sunrise|petal|petals|floral|sketch|paper|arrange:spacious,select:underline
 Infrared Gate|Red leaves, thin gold lines|redtorii|Cormorant Garamond|soft|circle|laurel|quill|petals|flow|leaf|rise|floral|ink|gilded|headers:rule
 Black Gilt|Gold leaf, black wood and candle smoke|whl8y212|Cinzel+EB Garamond|sharp|circle|double|needle|sparkles|sunrise|smoke|rise|vintage|ink|gilded|headers:caps,dividers:double
 Woodblock|Printed waves, cut paper and a seal|whnrd5pw|Dela Gothic One+Zen Maru Gothic|sharp|seal|solid|classic|bubbles|still|none|ink|japanese|ink|paper|headers:rule,input:line
-Cold Steel|Raw concrete, straight lines, no comfort|whk8j68d|Oxanium+Manrope|sharp|octagon|corners|cross|ticks|still|none|terminal|metal|stencil|brutal|select:notch,badges:square,headers:caps
+Cold Steel|Raw concrete, straight lines, no comfort|whvgwj9m|Oxanium+Manrope|sharp|octagon|corners|cross|ticks|still|none|terminal|metal|stencil|brutal|select:notch,badges:square,headers:caps
 Wide Screen|One boat, one moon and a lot of black|whlmzkky|Marcellus+Atkinson Hyperlegible|soft|circle|line|slim|pulse|breathe|none|fade|none|line|outline|gaps:wide,select:underline
 Morning Paper|A light page, a headline and room to read|whl391z2|Playfair Display+Inter|sharp|rounded|none|slim|none|still|none|none|none|line|paper|arrange:reader,headers:rule,input:line
 Clear Glass|Light through colored windows|wh5yk289|Outfit|round|squircle|line|soft|ring|flow|sparkle|fade|celestial|line|glass|select:pill,input:pill
