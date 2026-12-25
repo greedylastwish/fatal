@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { onStage } from "@utils/lunarStage";
 import { SWORD } from "@utils/fatalArt";
 
 /*
@@ -169,7 +170,7 @@ function play(home: HTMLElement) {
     busy = true;
     const sharp = Math.min(2, devicePixelRatio || 1), canvas = Object.assign(document.createElement("canvas"), { width: SIZE * sharp, height: SIZE * sharp, className: "lunar-slash" });
     canvas.style.cssText = `left:${box.left + box.width / 2 - SIZE / 2}px;top:${box.top + box.height / 2 - SIZE / 2}px;width:${SIZE}px;height:${SIZE}px`;
-    document.body.append(canvas);
+    onStage(canvas);
     home.dataset.lunarSlash = "";
     const c = canvas.getContext("2d")!, bits = sparks(), start = performance.now(), unit = (box.width - 2) / ART;
     const frame = (now: number) => {

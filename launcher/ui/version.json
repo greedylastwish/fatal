@@ -1,9 +1,7 @@
 {
-  "version": "12.11.0",
+  "version": "12.11.1",
   "notes": [
-    "1,117 new backgrounds, so 287 of the 407 anime now have at least 10 themes. It was 103 before.",
-    "Recently added now only shows what the newest update brought. When the next one comes out, these move out of it.",
-    "All themes is the normal view now, in a mixed order so one show doesn't fill the screen.",
-    "Previews for the new backgrounds load from the site they're on and are kept after the first look, so the download stays the same size."
+    "Clicking is lighter. The click effect made Discord redraw the whole window twice on every click, which is part of why opening things felt laggy. It no longer does.",
+    "The sword animation and the undo bar had the same problem and are fixed too."
   ]
 }

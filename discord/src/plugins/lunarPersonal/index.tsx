@@ -11,6 +11,7 @@ import { managedStyleRootNode } from "@api/Styles";
 import { currentTheme } from "@plugins/lunarThemes";
 import { withUndo } from "@plugins/lunarThemes/undo";
 import { setCss } from "@utils/lunarCss";
+import { onStage } from "@utils/lunarStage";
 import { ColorField, GradientEditor } from "@components/lunar/colors";
 import { wrapTab } from "@components/settings/tabs/BaseTab";
 import SettingsPlugin from "@plugins/_core/settings";
@@ -197,7 +198,7 @@ export function burstAt(x: number, y: number, kind: string, into: HTMLElement = 
         const bit = document.createElement("i"), size = (pulse ? 60 : ticks ? 15 : 13 + Math.random() * 6) * scale;
         bit.className = ring ? "lunar-click lunar-click-ring" : pulse ? "lunar-click lunar-click-pulse" : "lunar-click";
         bit.style.cssText = `left:${x}px;top:${y}px;${into === document.body ? "" : "position:absolute;"}${ring ? "" : `width:${size}px;height:${size}px;${pulse ? "" : `background:${motifUrl(shapes[i % shapes.length], i % 3 === 2 ? b : a)} center / contain no-repeat`}`}`;
-        into.append(bit);
+        into === document.body ? onStage(bit) : into.append(bit);
         const angle = i / count * 6.28 + (ticks ? 0 : Math.random() * 0.6), far = (ticks ? 26 : 32 + Math.random() * 24) * scale, dx = Math.cos(angle) * far, dy = Math.sin(angle) * far, spin = ticks ? angle * 57.3 + 90 : Math.random() * 80 - 40;
         const animation = bit.animate(ring
             ? [{ transform: "translate(-50%, -50%) scale(0.2)", opacity: 1 }, { transform: "translate(-50%, -50%) scale(2.4)", opacity: 0 }]

@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { onStage } from "@utils/lunarStage";
 import { PlainSettings, Settings } from "@api/Settings";
 
 /** Everything a theme, a quick look or a shared look can change */
@@ -64,6 +65,6 @@ function show(label: string, again = false) {
     keep.className = "lunar-undo-keep";
     keep.onclick = hide;
     bar.append(text, back, keep);
-    document.body.append(bar);
+    onStage(bar);
     timer = setTimeout(hide, 12_000);
 }
