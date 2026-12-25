@@ -53,15 +53,15 @@ const title = (s: string) => s[0].toUpperCase() + s.slice(1);
 export function Filters({ all, picks, set, extra }: { all: Theme[]; picks: Picks; set(p: Picks): void; extra?: any; }) {
     return (
         <div className="lunar-selects">
-            {SELECTORS.map(s => {
+            {SELECTORS.filter(s => !s.after || picks[s.after] && picks[s.after] !== NONE).map(s => {
                 const n = new Map<string, number>();
-                for (const t of all) if (passes(t, picks, s.id)) for (const v of s.of(factsOf(t))) n.set(v, (n.get(v) ?? 0) + 1);
+                for (const t of all) if (passes(t, picks, s.id)) for (const v of s.of(factsOf(t), t)) n.set(v, (n.get(v) ?? 0) + 1);
                 const chosen = picks[s.id] ?? "";
                 const list = [...n.keys()].sort((a, b) => s.order ? s.order.indexOf(a) - s.order.indexOf(b) : s.id === "series" ? Number(b === NONE) - Number(a === NONE) || a.localeCompare(b) : n.get(b)! - n.get(a)!);
                 if (chosen && !n.has(chosen)) list.unshift(chosen);
                 return (
                     <label key={s.id}><span>{s.label}</span>
-                        <Picker label={s.label} value={chosen} set={v => set({ ...picks, [s.id]: v })} options={[{ label: s.all, value: "" }, ...list.map(v => ({ label: title(v), value: v, dot: DOT[v], count: n.get(v) ?? 0 }))]} />
+                        <Picker label={s.label} value={chosen} set={v => set({ ...picks, ...s.id === "series" ? { character: "" } : {}, [s.id]: v })} options={[{ label: s.all, value: "" }, ...list.map(v => ({ label: title(v), value: v, dot: DOT[v], count: n.get(v) ?? 0 }))]} />
                     </label>
                 );
             })}

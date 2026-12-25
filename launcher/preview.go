@@ -8,13 +8,26 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
+	"sync"
 	"time"
 )
 
 var (
-	previewName = regexp.MustCompile(`^(?:wh[a-z\d]{3,12}|zc\d{3,12})$`)
+	previewName = regexp.MustCompile(`^(?:wh[a-z\d]{3,12}|zc\d{3,12}|mb\d{1,8})$`)
 	previewTurn = make(chan struct{}, 4) // so a long scroll doesn't ask a site for hundreds at once
 )
+
+// moving is what the preview of each moving picture is called on its site
+var moving = sync.OnceValue(func() map[string]string {
+	all := map[string]string{}
+	for _, line := range strings.Fields(string(files().file("ui/moving.txt"))) {
+		if id, at, ok := strings.Cut(line, "/"); ok {
+			all[id] = at
+		}
+	}
+	return all
+})
 
 // previewLink is where the small copy of a theme's picture is, for the ones that don't come with Fatal
 func previewLink(name string) string {
@@ -22,6 +35,12 @@ func previewLink(name string) string {
 		return ""
 	}
 	id := name[2:]
+	if name[:2] == "mb" {
+		if at := moving()[id]; at != "" {
+			return "https://motionbgs.com/i/c/546x308/media/" + id + "/" + at + ".jpg"
+		}
+		return ""
+	}
 	if name[:2] == "zc" {
 		return "https://s1.zerochan.net/Fatal.600." + id + ".jpg"
 	}

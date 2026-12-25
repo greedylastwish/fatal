@@ -1229,14 +1229,14 @@ export function smallOf(picture: string) {
     const row = rowOf(picture);
     if (!row) return;
     const link = row.slice(row.lastIndexOf("|") + 1), at = link.slice(2);
-    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : undefined;
+    return link[0] === "z" ? `https://s1.zerochan.net/Fatal.600.${at.split(".")[0]}.jpg` : link[0] === "w" ? `https://th.wallhaven.cc/lg/${at.slice(0, 2)}/${at.split(".")[0]}.jpg` : link[0] === "m" && at.includes("/") ? `https://motionbgs.com/i/c/546x308/media/${at}.jpg` : undefined;
 }
 /** Where the pictures are, and the page to name as the source */
 const SITES: Record<string, [(at: string) => string, string]> = {
     w: [at => `https://w.wallhaven.cc/full/${at.slice(0, 2)}/wallhaven-${at}`, "wallhaven.cc/w/"],
     p: [at => `https://i.pinimg.com/originals/${at}`, "Pinterest"],
     z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"],
-    m: [at => `https://motionbgs.com/dl/hd/${at}`, "motionbgs.com"],
+    m: [at => `https://motionbgs.com/dl/hd/${at.split("/")[0]}`, "motionbgs.com"],
     k: [at => `https://assets.mixkit.co/videos/${at}/${at}-1080.mp4`, "mixkit.co"],
     q: [at => `https://www.pinterest.com/pin/${at}/`, "Pinterest"],
     b: [() => "built-in", "Pinterest"]
@@ -1250,7 +1250,7 @@ function fromRow(row: string): Theme {
     const at = link.slice(2), number = at.split(".")[0], from = SITES[link[0]];
     return {
         id, name: series ? `${name} — ${series}` : name, mark: kinds[0], group: group as Group,
-        blurb: `${series ? `From ${series}.` : isMoving(id) ? id.startsWith("mx") ? "Real footage." : "A moving scene." : type.startsWith("Moody photos") ? "A real photo." : "Scenery."} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${from[1].endsWith("/") ? number : ""}.`,
+        blurb: `${series ? `From ${series}.` : isMoving(id) ? id.startsWith("mx") ? "Real footage." : "A moving scene." : type.startsWith("Moody photos") ? "A real photo." : type.startsWith("Moody") ? "Scenery." : `${type.split(";")[0]}.`} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${from[1].endsWith("/") ? number : ""}.`,
         accent: hexes(accent) as Theme["accent"], surface: hexes(surface) as Theme["surface"], text, muted,
         layout: layout as Theme["layout"], select: select as Theme["select"], trim: "none", pattern: "plain", scene: scene as Scene, edge: "run",
         drift: [[...kinds].reverse(), move as Theme["drift"][1]], intro: intro as Theme["intro"], font: FACES[font], picture: id, ...light ? { light: true } : {}

@@ -1,7 +1,9 @@
 {
-  "version": "12.11.1",
+  "version": "12.12.0",
   "notes": [
-    "Clicking is lighter. The click effect made Discord redraw the whole window twice on every click, which is part of why opening things felt laggy. It no longer does.",
-    "The sword animation and the undo bar had the same problem and are fixed too."
+    "3,059 new backgrounds, 1,152 of them moving. That's 8,052 themes in all.",
+    "2,000+ aren't anime: moody cities, forests, space, Japan, gothic, cyberpunk, pixel art, cars, animals, flowers and a lot of games.",
+    "Hundreds of side characters, villains and other favorites for the anime you already had, and 50 anime that weren't here before.",
+    "Pick an anime or game and a Character list appears next to it, so you can jump straight to one person."
   ]
 }

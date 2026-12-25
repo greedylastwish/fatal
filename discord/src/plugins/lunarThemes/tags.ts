@@ -41,15 +41,18 @@ export const factsOf = (t: Theme): Facts => facts.get(t.id) ?? factsLater(t.id) 
 
 /** The dropdowns above the themes: what it filters, what it says when nothing is picked, a theme's values for it, and a fixed order if there is one */
 export const NONE = "Not from a series";
-export const SELECTORS: { id: string; label: string; all: string; of(f: Facts): string[]; order?: string[]; }[] = [
+/** Who a theme is about, from its name. The ones without a known character are together under Scenes */
+export const whoOf = (t: Theme) => { const who = t.name.split(" — ")[0].replace(/ [IVX]+$/, ""); return who.startsWith("Scene in ") ? "Scenes" : who; };
+export const SELECTORS: { id: string; label: string; all: string; of(f: Facts, t: Theme): string[]; order?: string[]; /** Only there once this one has something picked */ after?: string; }[] = [
     { id: "color", label: "Color", all: "All", of: f => f.colors, order: Object.keys(DOT) },
     { id: "type", label: "Type", all: "All", of: f => [f.type] },
     { id: "series", label: "Anime or game", all: "All", of: f => [f.series || NONE] },
+    { id: "character", label: "Character", all: "All", of: (_, t) => [whoOf(t)], after: "series" },
     { id: "genre", label: "Genre", all: "All", of: f => [f.genre] },
     { id: "motion", label: "Moving or still", all: "All", of: f => [f.motion], order: ["moving", "still"] }
 ];
 export type Picks = Record<string, string>;
-export const passes = (t: Theme, picks: Picks, but?: string) => { const f = factsOf(t); return SELECTORS.every(s => s.id === but || !picks[s.id] || s.of(f).includes(picks[s.id])); };
+export const passes = (t: Theme, picks: Picks, but?: string) => { const f = factsOf(t); return SELECTORS.every(s => s.id === but || !picks[s.id] || s.of(f, t).includes(picks[s.id])); };
 
 /** What people type for something that's called something else here */
 export const SAME: Record<string, string> = {
