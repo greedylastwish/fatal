@@ -151,10 +151,10 @@ type Values = Record<string, any>;
 /** Whole looks: name, what it's like, theme, font, corners, picture shape, picture frame, pointer, click, outline, trail, typing, decoration, icons, panel style and layout parts */
 const LOOKS = `Fatal|Coal black, bone white, one red and a sword|fatal||sharp|rounded|none|slim|slash|flow|flame|ink|none|gothic|theme|
 Only Roses|Red on black, thorns and a broad pen|redroses|Almendra|sharp|circle|laurel|thorn|roses|breathe|petal|ink|thorns|gothic|gilded|input:line,headers:rule,dividers:double
-Storm Court|Gothic roofs, rain and one flicker of light|stormcourt|Marcellus|sharp|circle|points|needle|bolts|flicker|smoke|ink|gothic|gothic|outline|select:bracket,headers:caps,badges:outline
+Mist Wood|Old gates, fog and one quiet light|mistwood|Marcellus|sharp|circle|points|needle|bolts|flicker|smoke|ink|gothic|gothic|outline|select:bracket,headers:caps,badges:outline
 Opera Ghost|Velvet and candlelight|crimsoncitadel|Cinzel|sharp|circle|double|quill|bats|breathe|smoke|rise|vintage|ink|velvet|headers:caps,dividers:fade
 The Last Duel|Ink, blades and no wasted space|redsamurai|Zen Maru Gothic|sharp|square|none|blade|slash|still|none|ink|japanese|ink|paper|input:line,select:bracket,headers:rule
-Behind the Clouds|Deep blue, quiet and round|cloudmoon|Nunito|soft|circle|orbit|classic|ring|orbit|comet|fade|celestial|line|glass|select:fade
+Moon Tree|Deep blue, quiet and round|moontree|Nunito|soft|circle|orbit|classic|ring|orbit|comet|fade|celestial|line|glass|select:fade
 Star Chart|Old serif letters under a night sky|openstars|Cormorant Garamond|soft|circle|ticks|needle|stars|twinkle|stars|fade|celestial|line|outline|headers:caps,dividers:dots,select:underline
 Falling Stars|Cut corners and falling stars|meteorfall|Exo 2|soft|circle|orbit|slim|shards|flow|stars|glow|abstract|line|crystal|input:pill,select:plate
 Green Night|An aurora over nothing at all|greenaurora|Manrope|soft|circle|line|slim|ring|tide|ribbon|fade|none|line|glass|gaps:wide,select:pill
@@ -162,21 +162,21 @@ Wisteria|Pink branches, petals on everything|nightblossom|Kiwi Maru|soft|scallop
 Shrine Visit|Bamboo, one lantern and leaves|bamboolantern|Zen Maru Gothic|soft|circle|solid|classic|leaves|eclipse|leaf|ink|japanese|ink|paper|select:underline,headers:rule
 Snowed In|A temple roof, red leaves, soft snow|snowtemple|Quicksand|round|circle|line|b-snow|snow|twinkle|snow|snow|frost|line|islands|gaps:wide,dividers:dots
 Night In|A dark room, one window, nowhere to be|quietroom|Lora|soft|rounded|double|quill|snow|flicker|smoke|fade|vintage|sketch|velvet|arrange:spacious,select:plate
-Autumn Room|Candles, tea and red leaves|autumnroom|EB Garamond|soft|leaf|laurel|quill|leaves|sunrise|leaf|ink|vintage|ink|gilded|headers:rule,dividers:double
-Rainy Woods|Pines, rain and a clear page|pinerain|Atkinson Hyperlegible|soft|circle|none|slim|none|still|none|fade|none|regular|glass|arrange:reader
-Gray Window|No color. Nothing in the way|graydrops|Manrope|sharp|circle|none|slim|none|none|none|none|none|line|paper|arrange:minimal,input:line
-Forty Floors Up|Rain, glass and a red light far below|highfloor|Oxanium|sharp|octagon|broken|chrome|shards|glitch|lightning|neon|circuit|metal|neon|select:notch,badges:square
+The Night Stand|A food stall, warm light and nowhere to be|noodlestand|EB Garamond|soft|leaf|laurel|quill|leaves|sunrise|leaf|ink|vintage|ink|gilded|headers:rule,dividers:double
+Rainy Side Street|Streetlights, rain and a clear page|raindistrict|Atkinson Hyperlegible|soft|circle|none|slim|none|still|none|fade|none|regular|glass|arrange:reader
+Ash Lilies|No color. Nothing in the way|ashlilies|Manrope|sharp|circle|none|slim|none|none|none|none|none|line|paper|arrange:minimal,input:line
+The Red Train|Rain, glass and a red light going past|redtrain|Oxanium|sharp|octagon|broken|chrome|shards|glitch|lightning|neon|circuit|metal|neon|select:notch,badges:square
 Endless Neon|Brackets, dials and too many signs|neonblocks|Rajdhani|sharp|octagon|ticks|hud|ticks|scanner|pixel|terminal|circuit|geometric|neon|select:bracket,headers:caps,badges:square
 Sakura Line|Pixels and cherry trees|sakuraline|VT323|sharp|square|corners|pixel|petals|pixels|pixel|terminal|none|pixel|pixel|scroll:block,badges:square
 The Blue Playroom|Square, loud and full of toys|toyroom|Sniglet|sharp|square|corners|pixel|stars|barber|sparkle|pop|geometric|pixel|pixel|menus:roomy,scroll:block
 The Bunny Factory|Round corners and busy paws|bunnyfactory|Mali|round|squircle|bunny|b-bunny|paws|candy|paw|hearts|ribbon|bold|bubbles|input:pill,tips:pill,select:pill
-Slow Jellyfish|Deep blue, slow light|jellies|Comfortaa|round|scallop|beads|b-fish|bubbles|ripple|bubble|bubbles|abstract|line|bubbles|input:pill,select:fade
+Bottom of the Sea|Deep blue, slow light|deepbench|Comfortaa|round|scallop|beads|b-fish|bubbles|ripple|bubble|bubbles|abstract|line|bubbles|input:pill,select:fade
 The Black Cat|Dark, soft and half asleep|blanketcat|Nunito|round|squircle|cat|b-cat|paws|breathe|paw|paws|none|bold|velvet|arrange:compact
 Snow on the Roof|Snow outside, one warm lantern|snowtemple|Klee One|soft|circle|line|b-snow|snow|still|snow|fade|frost|sketch|islands|select:underline,tips:small
 Petals on the Train|Violet light, soft lines|petaltrain|Klee One|soft|leaf|laurel|b-butterfly|petals|sunrise|petal|petals|floral|sketch|paper|arrange:spacious,select:underline
 Infrared Gate|Red leaves, thin gold lines|redtorii|Cormorant Garamond|soft|circle|laurel|quill|petals|flow|leaf|rise|floral|ink|gilded|headers:rule
-Fog|Bare trees, faded lists, just the chat|fogbranches|Marcellus|soft|circle|none|slim|none|still|smoke|fade|none|line|outline|arrange:focus,window:quiet
-Lightest|For older PCs. Everything holds still|desklamp||theme|circle|none|normal|none|none|none|none|none||theme|`;
+The Bamboo Path|Snow, faded lists, just the chat|bamboolantern|Marcellus|soft|circle|none|slim|none|still|smoke|fade|none|line|outline|arrange:focus,window:quiet
+Lightest|For older PCs. Everything holds still|comet||theme|circle|none|normal|none|none|none|none|none||theme|`;
 
 export const PRESETS: [string, string, Record<string, Values>][] = LOOKS.split("\n").map(row => {
     const [name, hint, theme, font, corners, avatar, avatarFrame, cursor, click, frame, trail, typing, decor, iconPack, layout, parts] = row.split("|");
