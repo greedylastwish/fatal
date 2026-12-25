@@ -1,6 +1,7 @@
 {
-  "version": "12.5.4",
+  "version": "12.6.0",
   "notes": [
-    "Fatal now checks itself: a few minutes after you start Discord, and again after an hour, it notes which styles are slow and what the memory is made of, to track down why Discord gets slower over an evening. Only totals are kept, on your PC. Nothing from your chats is in there."
+    "1,431 moving themes: 1,265 loops from 174 anime and games, and 166 moving scenes such as glowing trees, big moons, rainy neon streets, fog, jellyfish and auroras. Pick Moving in the Moving or still list. Each video is only downloaded when you use it.",
+    "New scenery all round: the bright photos that looked like a new computer's desktop are gone. The 169 darkest and moodiest stayed."
   ]
 }

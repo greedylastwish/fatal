@@ -1481,7 +1481,8 @@ const SITES: Record<string, [(at: string) => string, string]> = {
     p: [at => `https://i.pinimg.com/originals/${at}`, "Pinterest"],
     z: [at => `https://static.zerochan.net/Fatal.full.${at}`, "zerochan.net/"],
     m: [at => `https://motionbgs.com/dl/hd/${at}`, "motionbgs.com"],
-    k: [at => `https://assets.mixkit.co/videos/${at}/${at}-1080.mp4`, "mixkit.co"]
+    k: [at => `https://assets.mixkit.co/videos/${at}/${at}-1080.mp4`, "mixkit.co"],
+    q: [at => `https://www.pinterest.com/pin/${at}/`, "Pinterest"]
 };
 const FACES: Record<string, string | undefined> = { R: ROUND, M: MONO, G: SERIF, B: BOOK, P: ENGRAVED, I: NARROW, H: HUMANIST, T: CLASSIC };
 const hexes = (s: string) => s.split(" ").map(x => `#${x}`);
@@ -1492,7 +1493,7 @@ function fromRow(row: string): Theme {
     const at = link.slice(2), number = at.split(".")[0], from = SITES[link[0]];
     return {
         id, name: series ? `${name} — ${series}` : name, mark: kinds[0], group: group as Group,
-        blurb: `${series ? `From ${series}.` : isMoving(id) ? "Real footage." : "A real photo."} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${from[1].endsWith("/") ? number : ""}.`,
+        blurb: `${series ? `From ${series}.` : isMoving(id) ? id.startsWith("mx") ? "Real footage." : "A moving scene." : from[1] === "Pinterest" ? "Scenery." : "A real photo."} The ${isMoving(id) ? "video" : "picture"} is fetched the first time you use it, from ${from[1]}${from[1].endsWith("/") ? number : ""}.`,
         accent: hexes(accent) as Theme["accent"], surface: hexes(surface) as Theme["surface"], text, muted,
         layout: layout as Theme["layout"], select: select as Theme["select"], trim: "none", pattern: "plain", scene: scene as Scene, edge: "run",
         drift: [[...kinds].reverse(), move as Theme["drift"][1]], intro: intro as Theme["intro"], font: FACES[font], picture: id, ...light ? { light: true } : {}
